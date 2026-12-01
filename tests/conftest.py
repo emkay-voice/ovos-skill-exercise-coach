@@ -95,6 +95,8 @@ def skill():
     s.speak = lambda text, *a, **k: s.said.append(text)
     s.get_response = lambda *a, **k: s.answers.pop(0) if s.answers else None
     s.gui.show_page = lambda page, **k: s.pages.append(page)
+    # no jam band on the fake bus unless a test brings one: don't wait for it
+    s._band_here = lambda: False
 
     def release():
         s.released += 1

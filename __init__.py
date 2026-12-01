@@ -17,11 +17,15 @@
 Chair exercises, an exercise band, dumbbells, balance by a chair,
 stretching, a standing workout and breathing, with a moving picture of
 every exercise on the screen and, if you like, the jam band playing along.
-Made for Emkay, works on any OpenVoiceOS. See README.md.
+It keeps a log, so it can tell you how your week is going, and it can remind
+you to move every day. Made for Emkay, works on any OpenVoiceOS.
+See README.md.
 """
 import base64
+import datetime
 import json
 import math
+import random
 import threading
 import time
 from pathlib import Path
@@ -41,18 +45,26 @@ from .coach import Coach, Controls, Stopped, find_routine, join_list
 
 HERE = Path(__file__).resolve().parent
 IMAGES = HERE / "images"
-STEP_MSG = "ovos.exercise_coach.step"
-ENDED_MSG = "ovos.exercise_coach.ended"
+BUS = "ovos.exercise_coach."
+STEP_MSG = BUS + "step"
+ENDED_MSG = BUS + "ended"
 WORKOUTS = ("chair", "band", "dumbbells", "balance", "standing", "stretching", "office_break", "morning")
 BREATHING = ("calm_breathing", "box_breathing", "sleep_breathing")
+#: what "surprise me" picks from: nothing that needs a band or weights
+SURPRISES = ("chair", "standing", "stretching", "office_break", "morning")
+#: after these, the coach offers a minute of calm breathing
+COOL_DOWN_AFTER = ("chair", "band", "dumbbells", "balance", "standing", "morning")
 DEFAULTS = {
     "level": "normal",
     "rest_seconds": 5,
     "count_aloud": True,
     "show_pictures": True,
     "safety_note": True,
-    "music": "off",
+    "music": "ask",
     "music_volume": 45,
+    "cool_down": True,
+    "reminder_time": "",
+    "reminder_routine": "morning",
 }
 #: the music to choose from: the jam band's style and who plays. Every
 #: workout is counted at 120 beats a minute; breathing at 60, a beat a second.
@@ -62,9 +74,11 @@ MUSIC = {
     "funk": ("funk", ["drums", "bass", "guitar", "piano", "brass"]),
     "jazz": ("swing", ["drums", "bass", "piano", "sax"]),
 }
+DEFAULT_MUSIC = "piano"
 WORKOUT_TEMPO, BREATHING_TEMPO = 120, 60
 BREATHING_MUSIC = ("pop", ["strings"])
 CONTROLS = ("resume", "pause", "skip", "again", "left")
+HISTORY_KEEP = 1000
 
 
 def _load(name):
@@ -96,6 +110,26 @@ def overlay(svg, countdown=None, step=None, paused=False):
     return svg.replace("</svg>", extra + "</svg>")
 
 
+def week_stats(history, now=None):
+    """This week's workouts (Monday first), their minutes, the days in a row
+    up to today (or yesterday) with one, and all of them."""
+    now = now or datetime.datetime.now().astimezone()
+    monday = (now - datetime.timedelta(days=now.weekday())).date()
+    done = [h for h in history if h.get("completed")]
+    days = {datetime.datetime.fromtimestamp(h["when"]).astimezone().date() for h in done}
+    this_week = [h for h in done if datetime.datetime.fromtimestamp(h["when"]).astimezone().date() >= monday]
+    streak, day = 0, now.date()
+    if day not in days:
+        day -= datetime.timedelta(days=1)
+    while day in days:
+        streak += 1
+        day -= datetime.timedelta(days=1)
+    return {"week_count": len(this_week),
+            "week_minutes": round(sum(h.get("seconds", 0) for h in this_week) / 60),
+            "streak": streak, "total": len(done),
+            "last": max((h["when"] for h in done), default=None)}
+
+
 class ExerciseCoachSkill(ConversationalSkill):
 
     @classproperty
@@ -115,11 +149,20 @@ class ExerciseCoachSkill(ConversationalSkill):
         self._gui_shown = False
         self._shown = 0
         self._clock = time.monotonic          # the coach's clock (the tests use their own)
+        self._music = None                    # what plays: {"choice", "base", "beat", "bar", "volume"}
         super().__init__(*args, **kwargs)
 
     def initialize(self):
         self.exercises = _load("exercises.json")
         self.routines = _load("routines.json")
+        for msg_type, handler in (("stats", self.handle_panel_stats),
+                                  ("history", self.handle_panel_history),
+                                  ("routines", self.handle_panel_routines),
+                                  ("start", self.handle_panel_start),
+                                  ("stop", self.handle_panel_stop)):
+            self.add_event(BUS + msg_type, handler)
+        self.settings_change_callback = self._schedule_reminder
+        self._schedule_reminder()
 
     # -- settings and language --------------------------------------------
 
@@ -141,6 +184,12 @@ class ExerciseCoachSkill(ConversationalSkill):
     def _texts(self):
         return self.resources.load_json_file("coach.json")
 
+    def _say_text(self, texts, key, **values):
+        text = texts["say"][key]
+        if isinstance(text, list):
+            text = random.choice(text)
+        return text.format(**values)
+
     def _number(self, n):
         try:
             from ovos_number_parser import pronounce_number
@@ -150,6 +199,18 @@ class ExerciseCoachSkill(ConversationalSkill):
 
     def _names(self, texts, ids):
         return [texts["routines"][i]["name"] for i in ids]
+
+    def _yes(self, texts, question):
+        """Ask a yes/no question: True, False, or None (no answer)."""
+        self.speak(question, wait=True)
+        answer = self.get_response()
+        if not answer:
+            return None
+        if self.voc_match(answer, "no"):
+            return False
+        if self.voc_match(answer, "yes"):
+            return True
+        return None
 
     # -- what the coach does through OVOS ----------------------------------
 
@@ -182,7 +243,7 @@ class ExerciseCoachSkill(ConversationalSkill):
             self._gui_shown = True
 
     def _keep_active(self):
-        """What is said goes to the coach first (pause, skip, ...) while it runs."""
+        """What is said goes to the coach first (pause, skip, music...) while it runs."""
         activate = getattr(self, "activate", None)
         if activate:
             try:
@@ -190,86 +251,203 @@ class ExerciseCoachSkill(ConversationalSkill):
             except Exception:
                 pass
 
-    def _end_screen(self):
-        self.bus.emit(Message(ENDED_MSG, {"routine": self._running}))
+    def _end_screen(self, routine_id):
+        self.bus.emit(Message(ENDED_MSG, {"routine": routine_id}))
         if self._gui_shown:
             self._gui_shown = False
             self.gui.release()
 
     # -- music: the jam band plays along -----------------------------------
 
-    def _music_start(self, routine_id, texts):
-        """Ask the jam band for music under the routine; the function that
-        puts a time on its beat, or None (no music)."""
-        choice = str(self._setting("music")).lower()
-        if choice not in MUSIC:
+    def _band_here(self):
+        """Is the jam band installed? It answers its status at once."""
+        answer = self.bus.wait_for_response(Message("ovos.jamband.background.status"),
+                                            "ovos.jamband.background.status.response", timeout=1.5)
+        return answer is not None
+
+    def _style_in(self, utterance):
+        for choice in MUSIC:
+            if self.voc_match(utterance or "", f"style_{choice}"):
+                return choice
+        return None
+
+    def _music_choice(self, texts, routine_id, utterance):
+        """The music for this routine: a choice in MUSIC, or None.
+        What was said ("... with funk", "... without music") wins over the
+        setting; with the setting "ask", the coach asks."""
+        utterance = utterance or ""
+        if self.voc_match(utterance, "music_off"):
             return None
-        breathing = "breathing" in self.routines[routine_id]
+        said = self._style_in(utterance)
+        if said:
+            return said
+        setting = str(self._setting("music")).lower()
+        wants = self.voc_match(utterance, "music_on")
+        if setting in MUSIC:
+            return setting
+        if setting == "off" and not wants:
+            return None
+        if not self._band_here():
+            return None
+        if wants:
+            return DEFAULT_MUSIC
+        if "breathing" in self.routines[routine_id]:
+            return None                       # breathing is asked about only when you want music
+        names = join_list([texts["music"][c] for c in MUSIC], texts["say"]["or"])
+        self.speak(self._say_text(texts, "music_ask", list=names), wait=True)
+        answer = self.get_response() or ""
+        if self.voc_match(answer, "no") or self.voc_match(answer, "music_off"):
+            return None
+        chosen = self._style_in(answer)
+        if chosen:
+            return chosen
+        if self.voc_match(answer, "yes") or self.voc_match(answer, "music_on"):
+            return DEFAULT_MUSIC
+        return None
+
+    def _music_start(self, choice, breathing, texts, say_it=False):
+        """Ask the jam band to play. True if it does."""
         style, parts = BREATHING_MUSIC if breathing else MUSIC[choice]
+        volume = self._number_setting("music_volume", 0, 100) / 100
+        if self._music:
+            volume = self._music.get("volume", volume)
         answer = self.bus.wait_for_response(
             Message("ovos.jamband.background.start", {
                 "style": style, "parts": parts,
                 "tempo": BREATHING_TEMPO if breathing else WORKOUT_TEMPO,
-                "volume": self._number_setting("music_volume", 0, 100) / 100,
-                "source": self.skill_id}),
+                "volume": volume, "source": self.skill_id}),
             "ovos.jamband.background.start.response", timeout=5)
         data = answer.data if answer else {}
         if not data.get("ok"):
             if data.get("error") != "busy":      # you are jamming: no need to say anything
-                self.speak(texts["say"]["no_music"])
-            return None
+                self.speak(self._say_text(texts, "no_music"))
+            self._music = None
+            return False
         beat = 60.0 / float(data["tempo"])
-        bar = beat * int(data.get("beats_per_bar", 4))
         # the band's clock is the wall clock; the coach's is the monotonic one
-        base = float(data["bar_start"]) - time.time() + time.monotonic()
+        self._music = {"choice": choice, "beat": beat, "bar": beat * int(data.get("beats_per_bar", 4)),
+                       "base": float(data["bar_start"]) - time.time() + time.monotonic(),
+                       "volume": volume, "breathing": breathing}
+        if say_it:
+            self.speak(self._say_text(texts, "music_on", name=texts["music"].get(choice, choice)))
+        return True
 
-        def align(t, unit):
-            step = bar if unit == "bar" else beat
-            if t <= base:
-                return base
-            return base + math.ceil((t - base) / step - 1e-9) * step
-        return align
+    def _align(self, t, unit):
+        """The coach's clock on the music's next bar (or beat); t without music."""
+        m = self._music
+        if not m:
+            return t
+        step = m["bar"] if unit == "bar" else m["beat"]
+        if t <= m["base"]:
+            return m["base"]
+        return m["base"] + math.ceil((t - m["base"]) / step - 1e-9) * step
 
     def _music_stop(self, finish):
-        self.bus.emit(Message("ovos.jamband.background.stop", {"finish": finish,
-                                                               "source": self.skill_id}))
+        if self._music:
+            self.bus.emit(Message("ovos.jamband.background.stop", {"finish": finish,
+                                                                   "source": self.skill_id}))
+        self._music = None
+
+    def _music_volume(self, change, texts):
+        m = self._music
+        if not m:
+            return
+        m["volume"] = max(0.1, min(1.0, m["volume"] + change))
+        self.bus.emit(Message("ovos.jamband.background.volume", {"volume": m["volume"]}))
+        self.speak(self._say_text(texts, "music_louder" if change > 0 else "music_quieter"))
+
+    # -- the log -------------------------------------------------------------
+
+    def _history_path(self):
+        return Path(self.file_system.path) / "history.json"
+
+    def _history(self):
+        try:
+            data = json.loads(self._history_path().read_text(encoding="utf-8"))
+            return [h for h in data if isinstance(h, dict) and "when" in h]
+        except Exception:
+            return []
+
+    def _log(self, routine_id, seconds, completed):
+        history = self._history()
+        history.append({"when": time.time(), "routine": routine_id,
+                        "seconds": round(seconds), "completed": bool(completed)})
+        try:
+            self._history_path().write_text(json.dumps(history[-HISTORY_KEEP:]), encoding="utf-8")
+        except Exception:
+            self.log.exception("Exercise coach: could not write the log")
+        return history
+
+    def _praise(self, texts, history):
+        """A word on the week, after a finished routine."""
+        stats = week_stats(history)
+        words = []
+        if stats["week_count"] == 1:
+            words.append(self._say_text(texts, "week_first"))
+        elif stats["week_count"] > 1:
+            words.append(self._say_text(texts, "week_count", count=self._number(stats["week_count"])))
+        if stats["streak"] >= 2:
+            words.append(self._say_text(texts, "streak", count=self._number(stats["streak"])))
+        return " ".join(words)
 
     # -- running a routine ---------------------------------------------------
 
-    def _start(self, routine_id):
+    def _start(self, routine_id, utterance=""):
         texts = self._texts()
         with self._lock:
             if self._running:
-                self.speak(texts["say"]["busy"])
+                self.speak(self._say_text(texts, "busy"))
                 return
             self._running = routine_id
             self._controls = Controls()
-        align = self._music_start(routine_id, texts)
-        self._coach = Coach(texts, self.exercises, self.routines,
-                            say=self._say, show=self._show, number=self._number,
-                            controls=self._controls, align=align, clock=self._clock,
-                            level=str(self._setting("level")),
-                            rest_seconds=self._number_setting("rest_seconds", 0, 60),
-                            count_aloud=self._flag("count_aloud"),
-                            safety_note=self._flag("safety_note"))
-        finished = False
         try:
-            self._coach.run(routine_id)
-            finished = True
-        except Stopped:
-            pass
+            choice = self._music_choice(texts, routine_id, utterance)
+            completed = self._run(routine_id, texts, choice)
+            if (completed and routine_id in COOL_DOWN_AFTER and self._flag("cool_down")
+                    and not self._controls.stopped):
+                if self._yes(texts, self._say_text(texts, "cooldown_ask")):
+                    with self._lock:
+                        self._running = "calm_breathing"
+                    self._run("calm_breathing", texts, choice)
         finally:
-            if align:
-                self._music_stop(finish=finished)
-            self._end_screen()
             with self._lock:
                 self._running = None
                 self._coach = None
 
+    def _run(self, routine_id, texts, choice):
+        """One routine, with or without music. True if it ran to the end."""
+        with self._lock:
+            self._running = routine_id
+        if choice:
+            self._music_start(choice, "breathing" in self.routines[routine_id], texts)
+        self._coach = Coach(texts, self.exercises, self.routines,
+                            say=self._say, show=self._show, number=self._number,
+                            controls=self._controls, align=self._align, clock=self._clock,
+                            level=str(self._setting("level")),
+                            rest_seconds=self._number_setting("rest_seconds", 0, 60),
+                            count_aloud=self._flag("count_aloud"),
+                            safety_note=self._flag("safety_note"))
+        began = time.time()
+        completed = False
+        try:
+            self._coach.run(routine_id)
+            completed = True
+        except Stopped:
+            pass
+        finally:
+            self._music_stop(finish=completed)
+            self._end_screen(routine_id)
+        history = self._log(routine_id, time.time() - began, completed)
+        if completed:
+            praise = self._praise(texts, history)
+            if praise:
+                self.speak(praise)
+        return completed
+
     def _ask(self, texts, ids, key):
         """Ask which routine, out of `ids`. None if no answer matched."""
         names = join_list(self._names(texts, ids), texts["say"]["or"])
-        self.speak(texts["say"][key].format(list=names), wait=True)
+        self.speak(self._say_text(texts, key, list=names), wait=True)
         answer = self.get_response()
         return find_routine(answer, texts, among=ids) if answer else None
 
@@ -278,9 +456,9 @@ class ExerciseCoachSkill(ConversationalSkill):
         utterance = message.data.get("utterance", "")
         routine_id = find_routine(utterance, texts, among=ids) or self._ask(texts, ids, key)
         if routine_id is None:
-            self.speak(texts["say"]["unknown"])
+            self.speak(self._say_text(texts, "unknown"))
             return
-        self._start(routine_id)
+        self._start(routine_id, utterance)
 
     # -- intents -------------------------------------------------------------
 
@@ -296,16 +474,46 @@ class ExerciseCoachSkill(ConversationalSkill):
     def handle_breathing(self, message):
         self._start_from(message, BREATHING, "which_breathing")
 
+    @intent_handler("surprise.intent")
+    def handle_surprise(self, message):
+        texts = self._texts()
+        routine_id = random.choice(SURPRISES)
+        self.speak(self._say_text(texts, "surprise", name=texts["routines"][routine_id]["name"]), wait=True)
+        self._start(routine_id, message.data.get("utterance", ""))
+
     @intent_handler("list.intent")
     def handle_list(self, message):
         texts = self._texts()
         names = join_list(self._names(texts, list(self.routines)), texts["say"]["and"])
-        self.speak(texts["say"]["list"].format(list=names))
+        self.speak(self._say_text(texts, "list", list=names))
 
-    # -- while a routine runs: pause, continue, skip, once more, how much is left
+    @intent_handler("stats.intent")
+    def handle_stats(self, message):
+        texts = self._texts()
+        stats = week_stats(self._history())
+        if not stats["week_count"]:
+            words = [self._say_text(texts, "stats_none")]
+        else:
+            words = [self._say_text(texts, "stats", count=self._number(stats["week_count"]),
+                                    minutes=self._number(max(1, stats["week_minutes"])))]
+        if stats["streak"] >= 2:
+            words.append(self._say_text(texts, "streak", count=self._number(stats["streak"])))
+        if stats["total"] > stats["week_count"]:
+            words.append(self._say_text(texts, "stats_total", count=self._number(stats["total"])))
+        self.speak(" ".join(words))
 
-    def _control_word(self, utterance):
+    # -- while a routine runs ------------------------------------------------
+    # pause, continue, skip, once more, how many are left - and the music
+
+    def _command(self, utterance):
+        if self.voc_match(utterance, "music_off"):
+            return "music_off"
         for name in CONTROLS:
+            if self.voc_match(utterance, name):
+                return name
+        if self._style_in(utterance):
+            return "music_style"
+        for name in ("music_on", "louder", "quieter"):
             if self.voc_match(utterance, name):
                 return name
         return None
@@ -313,28 +521,129 @@ class ExerciseCoachSkill(ConversationalSkill):
     def can_converse(self, message=None):
         if self._running is None or message is None:
             return False
-        return any(self._control_word(u) for u in message.data.get("utterances") or [])
+        return any(self._command(u) for u in message.data.get("utterances") or [])
 
     def converse(self, message=None):
         if self._running is None or message is None:
             return False
         for utterance in message.data.get("utterances") or []:
-            word = self._control_word(utterance)
-            if not word:
-                continue
-            c = self._controls
-            if word == "pause":
-                c.pause()
-            elif word == "resume":
-                c.resume()
-            elif word == "skip":
-                c.skip_exercise()
-            elif word == "again":
-                c.do_again()
-            elif word == "left" and self._coach:
-                self.speak(self._coach.left())
-            return True
+            command = self._command(utterance)
+            if command:
+                self._do(command, utterance)
+                return True
         return False
+
+    def _do(self, command, utterance):
+        c, texts = self._controls, self._texts()
+        breathing = "breathing" in self.routines.get(self._running or "", {})
+        if command == "pause":
+            c.pause()
+        elif command == "resume":
+            c.resume()
+        elif command == "skip":
+            c.skip_exercise()
+        elif command == "again":
+            c.do_again()
+        elif command == "left" and self._coach:
+            self.speak(self._coach.left())
+        elif command == "music_off":
+            self._music_stop(finish=False)
+            self.speak(self._say_text(texts, "music_off"))
+        elif command in ("music_on", "music_style"):
+            choice = self._style_in(utterance) or (self._music or {}).get("choice") or DEFAULT_MUSIC
+            if self._music:
+                self._music_stop(finish=False)
+            self._music_start(choice, breathing, texts, say_it=True)
+        elif command in ("louder", "quieter"):
+            self._music_volume(0.15 if command == "louder" else -0.15, texts)
+
+    # -- a daily reminder ----------------------------------------------------
+
+    def _schedule_reminder(self):
+        """Every day at reminder_time ("HH:MM"), if set."""
+        try:
+            self.cancel_scheduled_event("exercise_reminder")
+        except Exception:
+            pass
+        when = str(self._setting("reminder_time") or "").strip()
+        try:
+            hour, minute = (int(x) for x in when.split(":"))
+            now = datetime.datetime.now().astimezone()
+            first = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        except (ValueError, TypeError):
+            return
+        if first <= now:
+            first += datetime.timedelta(days=1)
+        try:
+            self.schedule_repeating_event(self.handle_reminder, first, 24 * 3600, name="exercise_reminder")
+        except Exception:
+            self.log.exception("Exercise coach: could not schedule the reminder")
+
+    def handle_reminder(self, message=None):
+        if self._running:
+            return
+        texts = self._texts()
+        routine_id = str(self._setting("reminder_routine"))
+        if routine_id not in self.routines:
+            routine_id = random.choice(SURPRISES)
+        name = texts["routines"][routine_id]["name"]
+        answer = self._yes(texts, self._say_text(texts, "reminder", name=name))
+        if answer:
+            self._start(routine_id)
+        elif answer is False:
+            self.speak(self._say_text(texts, "ok_later"))
+
+    # -- the control panel's page ------------------------------------------
+
+    def handle_panel_stats(self, message):
+        self.bus.emit(message.response(week_stats(self._history())))
+
+    def handle_panel_history(self, message):
+        texts = self._texts()
+        items = []
+        for k, h in enumerate(reversed(self._history()[-50:])):
+            words = texts["routines"].get(h.get("routine"), {})
+            items.append({"id": str(k), "name": words.get("name", h.get("routine", "")),
+                          "when": h["when"], "minutes": max(1, round(h.get("seconds", 0) / 60)),
+                          "completed": bool(h.get("completed"))})
+        self.bus.emit(message.response({"items": items}))
+
+    def handle_panel_routines(self, message):
+        texts = self._texts()
+        items = []
+        for routine_id, routine in self.routines.items():
+            words = texts["routines"][routine_id]
+            picture = (f"{routine['steps'][0][0]}.svg" if "steps" in routine else "breathe_in_4.svg")
+            minutes = self._routine_minutes(routine)
+            items.append({"id": routine_id, "name": words["name"], "text": words["intro"],
+                          "needs": words.get("needs", ""), "picture": picture, "minutes": minutes})
+        self.bus.emit(message.response({"items": items, "running": self._running or ""}))
+
+    def _routine_minutes(self, routine):
+        """About how long a routine takes, speech included."""
+        if "breathing" in routine:
+            seconds = routine.get("rounds", 4) * sum(s for _, s in routine["breathing"]) + 20
+        else:
+            seconds = 0
+            for name, amount in routine["steps"]:
+                ex = self.exercises[name]
+                one = amount * (1 if ex.get("kind") == "hold" else ex.get("tempo", 2))
+                seconds += one * (2 if ex.get("sides") else 1) + 15 + DEFAULTS["rest_seconds"]
+        return max(1, round(seconds / 60))
+
+    def handle_panel_start(self, message):
+        routine_id = (message.data or {}).get("id")
+        if routine_id not in self.routines:
+            self.bus.emit(message.response({"error": "unknown routine"}))
+            return
+        if self._running:
+            self.bus.emit(message.response({"error": "busy"}))
+            return
+        threading.Thread(target=self._start, args=(routine_id,), daemon=True).start()
+        self.bus.emit(message.response({"started": routine_id}))
+
+    def handle_panel_stop(self, message):
+        self.bus.emit(message.response({"stopped": self.stop()}))
 
     # -- stop ----------------------------------------------------------------
 
@@ -346,7 +655,7 @@ class ExerciseCoachSkill(ConversationalSkill):
             return False
         self._controls.stop()
         try:
-            self.speak(self._texts()["say"]["stopped"])
+            self.speak(self._say_text(self._texts(), "stopped"))
         except Exception:
             pass
         return True

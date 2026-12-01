@@ -527,6 +527,28 @@ def breath_image(phase, seconds):
     return f"breathe_{phase}.svg"
 
 
+def well_done():
+    """The end of a workout: Emkay's face in a ring, and confetti falling."""
+    import random as _random
+    rng = _random.Random(7)
+    confetti = ""
+    for k in range(26):
+        x = rng.randrange(30, 370)
+        colour = (BLUE, BAND, WHITE, "#9cd3f5")[k % 4]
+        dur = rng.uniform(2.2, 3.6)
+        begin = rng.uniform(0, 2)
+        spin = rng.choice((-1, 1)) * rng.randrange(180, 540)
+        confetti += (f'<rect x="{x}" y="-12" width="9" height="15" rx="2" fill="{colour}" opacity=".9">'
+                     f'<animateTransform attributeName="transform" type="translate" values="0 0;'
+                     f'{rng.randrange(-30, 30)} 420" dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>'
+                     f'</rect>')
+    ring = (f'<circle cx="200" cy="205" r="120" fill="{BLUE}" fill-opacity=".16" stroke="{BLUE}" stroke-width="6"/>'
+            f'<circle cx="200" cy="205" r="138" stroke="{BAND}" stroke-width="3" stroke-dasharray="6 12">'
+            f'<animateTransform attributeName="transform" type="rotate" values="0 200 205;360 200 205" '
+            f'dur="12s" repeatCount="indefinite"/></circle>')
+    return svg(ring + front_face(200, 205, 80) + confetti)
+
+
 def all_images():
     """Every picture the skill uses, from exercises.json and routines.json:
     the tempo of each exercise sets how fast its picture moves."""
@@ -540,6 +562,7 @@ def all_images():
         if info.get("sides"):
             images[f"{name}_other.svg"] = exercise_svg(name, dur, mirror=True)
     images["breathe_rest.svg"] = breathing("rest")
+    images["well_done.svg"] = well_done()
     for routine in routines.values():
         if not isinstance(routine, dict):
             continue

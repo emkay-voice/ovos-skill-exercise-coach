@@ -33,7 +33,8 @@ def test_the_screen_counts_down(skill):
 
 
 def test_general_ask_asks_which(skill):
-    skill.answers.append("chair exercises please")
+    skill.settings["music"] = "off"
+    skill.answers += ["chair exercises please", "no thanks"]
     skill.handle_exercise(utterance("let's exercise"))
     assert skill.said[0].startswith("Which one would you like? chair exercises, band exercises, dumbbell exercises")
     assert "That was the chair workout. Well done!" in skill.said
@@ -73,10 +74,11 @@ def test_music_from_the_jam_band(skill):
     skill.bus.on("ovos.jamband.background.start", band)
     skill.bus.on("ovos.jamband.background.stop", lambda m: stopped.append(m.data))
     skill.settings["music"] = "piano"
+    skill.settings["cool_down"] = False
     skill.handle_routine(utterance("chair exercises"))
     assert asked[0]["style"] == "march" and asked[0]["tempo"] == 120 and asked[0]["volume"] == 0.45
     assert stopped == [{"finish": True, "source": skill.skill_id}]
-    assert "Well done!" in skill.said[-1]
+    assert "That was the chair workout. Well done!" in skill.said
 
 
 def test_no_band_no_music(skill):
@@ -84,7 +86,7 @@ def test_no_band_no_music(skill):
     skill.bus.wait_for_response = lambda *a, **k: None
     skill.handle_routine(utterance("calm breathing"))
     assert skill.said[0] == "I couldn't start the music. Is the jam band installed?"
-    assert skill.said[-1].startswith("Notice how calm")
+    assert any(s.startswith("Notice how calm") for s in skill.said)
 
 
 def test_converse_while_it_runs(skill):
@@ -106,3 +108,158 @@ def test_stop(skill):
     assert skill.stop() is True and skill._controls.stopped
     assert skill.said[-1] == "Okay, we'll stop here."
     skill._running = None
+
+
+# -- music by voice ----------------------------------------------------------
+
+def _band(skill):
+    """A jam band on the fake bus: records what it is asked."""
+    calls = {"start": [], "stop": [], "volume": []}
+
+    def start(message):
+        calls["start"].append(message.data)
+        skill.bus.emit(message.response({"ok": True, "bar_start": time.time() + 0.2,
+                                         "tempo": message.data["tempo"], "beats_per_bar": 4}))
+    skill.bus.on("ovos.jamband.background.start", start)
+    skill.bus.on("ovos.jamband.background.stop", lambda m: calls["stop"].append(m.data))
+    skill.bus.on("ovos.jamband.background.volume", lambda m: calls["volume"].append(m.data))
+    skill._band_here = lambda: True
+    skill.settings["cool_down"] = False
+    return calls
+
+
+def test_asks_about_music_and_plays_what_you_choose(skill):
+    calls = _band(skill)
+    skill.answers.append("funk please")
+    skill.handle_routine(utterance("morning exercises"))
+    assert skill.said[0] == "Would you like some music with it: gymnastics piano, radio gymnastics, funk or jazz, or no music?"
+    assert calls["start"][0]["style"] == "funk"
+
+
+def test_yes_to_music_is_the_gymnastics_piano(skill):
+    calls = _band(skill)
+    skill.answers.append("yes")
+    skill.handle_routine(utterance("morning exercises"))
+    assert calls["start"][0]["style"] == "march"
+
+
+def test_no_music_and_music_in_the_request(skill):
+    calls = _band(skill)
+    skill.answers.append("no thanks")
+    skill.handle_routine(utterance("morning exercises"))
+    assert calls["start"] == []
+    skill.handle_routine(utterance("morning exercises with jazz"))
+    assert calls["start"][0]["style"] == "swing"
+    skill.handle_routine(utterance("morning exercises without music"))
+    assert len(calls["start"]) == 1
+
+
+def test_no_question_without_a_jam_band(skill):
+    skill.handle_routine(utterance("office break"))
+    assert not any("music" in s for s in skill.said)
+
+
+def test_music_by_voice_while_it_runs(skill):
+    calls = _band(skill)
+    skill._running = "chair"
+    assert skill.can_converse(Message("", {"utterances": ["play some jazz"]}))
+    skill.converse(Message("", {"utterances": ["play some jazz"]}))
+    assert calls["start"][-1]["style"] == "swing" and skill.said[-1] == "Music: jazz."
+    skill.converse(Message("", {"utterances": ["louder"]}))
+    assert calls["volume"][-1]["volume"] == 0.6
+    skill.converse(Message("", {"utterances": ["turn off the music"]}))
+    assert skill._music is None and calls["stop"] and skill.said[-1] == "No more music."
+    skill.converse(Message("", {"utterances": ["music on"]}))
+    assert calls["start"][-1]["style"] == "march"
+    skill._music_stop(False)
+    skill._running = None
+
+
+# -- the log, praise, cool down, surprise ------------------------------------
+
+def test_log_and_praise(skill):
+    skill.settings["cool_down"] = False
+    skill.settings["music"] = "off"
+    skill.handle_routine(utterance("office break"))
+    assert "That's your first workout this week." in skill.said
+    skill.handle_routine(utterance("office break"))
+    assert "That's two workouts this week." in skill.said
+    skill.said.clear()
+    skill.handle_stats(utterance("how much have i exercised"))
+    assert skill.said[0].startswith("This week you've exercised two times")
+
+
+def test_week_stats_and_streak():
+    from ovos_skill_exercise_coach import week_stats
+    import datetime
+    now = datetime.datetime(2026, 12, 3, 12, tzinfo=datetime.timezone.utc).astimezone()   # a Thursday
+    day = 24 * 3600
+    t = now.timestamp()
+    history = [{"when": t, "seconds": 300, "completed": True},
+               {"when": t - day, "seconds": 600, "completed": True},
+               {"when": t - 2 * day, "seconds": 60, "completed": False},
+               {"when": t - 9 * day, "seconds": 600, "completed": True}]
+    stats = week_stats(history, now)
+    assert stats["week_count"] == 2 and stats["week_minutes"] == 15
+    assert stats["streak"] == 2 and stats["total"] == 3
+
+
+def test_cool_down_after_a_workout(skill):
+    skill.settings["music"] = "off"
+    skill.answers.append("yes please")
+    skill.handle_routine(utterance("morning exercises"))
+    assert "Shall we finish with a minute of calm breathing?" in skill.said
+    assert any(s.startswith("Notice how calm") for s in skill.said)
+
+
+def test_surprise(skill):
+    skill.settings["music"] = "off"
+    skill.settings["cool_down"] = False
+    skill.handle_surprise(utterance("surprise me with a workout"))
+    assert skill.said[0].startswith("How about ")
+    assert "Well done" in " ".join(skill.said) or "Good morning" in " ".join(skill.said)
+
+
+# -- the reminder and the control panel --------------------------------------
+
+def test_daily_reminder_is_scheduled(skill):
+    scheduled = []
+    skill.schedule_repeating_event = lambda handler, when, freq, name=None: scheduled.append((when, freq, name))
+    skill.settings["reminder_time"] = "10:30"
+    skill._schedule_reminder()
+    when, freq, name = scheduled[0]
+    assert (when.hour, when.minute, freq, name) == (10, 30, 86400, "exercise_reminder")
+    skill.settings["reminder_time"] = "nonsense"
+    skill._schedule_reminder()
+    assert len(scheduled) == 1
+
+
+def test_reminder_asks_and_starts(skill):
+    skill.settings["music"] = "off"
+    skill.settings["cool_down"] = False
+    skill.settings["reminder_routine"] = "office_break"
+    skill.answers.append("yes")
+    skill.handle_reminder()
+    assert skill.said[0] == "Time to move a little! Shall we do office break?"
+    assert "Back to work, a little looser. Well done!" in skill.said
+    skill.said.clear()
+    skill.answers.append("not now")
+    skill.handle_reminder()
+    assert skill.said[-1] == "Okay, maybe later."
+
+
+def _panel(skill, what, data=None):
+    answers = []
+    skill.bus.on(f"ovos.exercise_coach.{what}.response", lambda m: answers.append(m.data))
+    skill.bus.emit(Message(f"ovos.exercise_coach.{what}", data or {}))
+    return answers[-1]
+
+
+def test_panel(skill):
+    routines = _panel(skill, "routines")
+    chair = next(r for r in routines["items"] if r["id"] == "chair")
+    assert chair["picture"] == "seated_march.svg" and chair["minutes"] >= 3
+    assert _panel(skill, "stats")["week_count"] == 0
+    assert _panel(skill, "history") == {"items": []}
+    assert _panel(skill, "start", {"id": "nope"})["error"]
+    assert _panel(skill, "stop") == {"stopped": False}

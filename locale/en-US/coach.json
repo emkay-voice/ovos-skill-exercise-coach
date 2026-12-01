@@ -346,13 +346,21 @@
     "first": "First: {name}.",
     "next": "Next: {name}.",
     "last": "And the last one: {name}.",
-    "go": "Here we go.",
+    "go": [
+      "Here we go.",
+      "Let's go.",
+      "Off we go."
+    ],
     "times": "{count} times.",
     "times_each_side": "{count} times on each side.",
     "hold_for": "Hold for {count} seconds.",
     "relax": "And relax.",
     "other_side": "Now the other side.",
-    "rest": "Have a little rest.",
+    "rest": [
+      "Have a little rest.",
+      "Shake it off, and rest a moment.",
+      "Breathe, and rest for a moment."
+    ],
     "breathe_in": "Breathe in.",
     "breathe_out": "Breathe out.",
     "hold_full": "Hold.",
@@ -375,6 +383,35 @@
     "left_exercises": "{count} exercises left after this one.",
     "left_last": "This is the last exercise.",
     "left_breaths": "{count} more rounds.",
-    "no_music": "I couldn't start the music. Is the jam band installed?"
+    "no_music": "I couldn't start the music. Is the jam band installed?",
+    "last_rep": [
+      "Last one!",
+      "And the last one!"
+    ],
+    "halfway": [
+      "Halfway!",
+      "Halfway there!"
+    ],
+    "music_ask": "Would you like some music with it: {list}, or no music?",
+    "music_on": "Music: {name}.",
+    "music_off": "No more music.",
+    "music_louder": "A bit louder.",
+    "music_quieter": "A bit quieter.",
+    "week_first": "That's your first workout this week.",
+    "week_count": "That's {count} workouts this week.",
+    "streak": "{count} days in a row. Keep it up!",
+    "stats": "This week you've exercised {count} times, about {minutes} minutes.",
+    "stats_none": "You haven't exercised with me this week yet. Just say let's exercise when you're ready.",
+    "stats_total": "{count} times in all.",
+    "cooldown_ask": "Shall we finish with a minute of calm breathing?",
+    "surprise": "How about {name}?",
+    "reminder": "Time to move a little! Shall we do {name}?",
+    "ok_later": "Okay, maybe later."
+  },
+  "music": {
+    "piano": "gymnastics piano",
+    "radio": "radio gymnastics",
+    "funk": "funk",
+    "jazz": "jazz"
   }
 }

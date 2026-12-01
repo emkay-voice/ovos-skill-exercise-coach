@@ -77,18 +77,25 @@ def test_language_files(lang):
 
 def test_control_panel_page_is_translated():
     page = json.loads((ROOT / "controlpanel.json").read_text())
-    keys = {page["title"]}
-    for block in page["blocks"]:
-        keys.update(v for k, v in block.items() if k == "text")
-        for field in block.get("fields", []):
-            keys.add(field["label"])
-            keys.update(o["label"] for o in field.get("options", []))
-            if "hint" in field:
-                keys.add(field["hint"])
+    keys = set()
+
+    def walk(value):
+        if isinstance(value, dict):
+            for v in value.values():
+                walk(v)
+        elif isinstance(value, list):
+            for v in value:
+                walk(v)
+        elif isinstance(value, str) and value.startswith("coach."):
+            keys.add(value)
+    walk(page)
+    assert len(keys) > 30
     for lang in LANGS:
         strings = json.loads((ROOT / "locale" / lang / "controlpanel.json").read_text())
-        assert keys <= set(strings), lang
+        assert keys <= set(strings), (lang, keys - set(strings))
     assert (ROOT / "controlpanel.svg").stat().st_size < 16 * 1024
+    pictures = {b.get("picture") for b in page["blocks"]}
+    assert page["pictures"] == "images"
 
 
 def test_every_tempo_fits_the_beat(data):

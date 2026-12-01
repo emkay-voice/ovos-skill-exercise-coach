@@ -14,7 +14,8 @@ def make(texts, data, lang="en-US", stop_after=None, at=None, align=None, **opti
     coach = Coach(texts[lang], exercises, routines,
                   say=lambda t: log.append(("say", round(clock.t, 2), t)),
                   show=lambda image, title, ex=None, **extra: log.append(("show", round(clock.t, 2), image, extra)),
-                  number=str, controls=controls, clock=clock, align=align, **options)
+                  number=str, controls=controls, clock=clock, align=align,
+                  pick=lambda options: options[0], **options)
     return coach, log, clock
 
 
@@ -44,7 +45,7 @@ def test_counting_keeps_the_pace_of_the_picture(texts, data):
     tempo = exercises["seated_march"]["tempo"]
     assert show[3]["countdown"] == 12 * tempo and show[3]["step"] == (1, 7)
     counts = [e for e in log[start + 2:start + 14] if e[0] == "say"]
-    assert [e[2] for e in counts] == [str(n) for n in range(1, 13)]
+    assert [e[2] for e in counts] == [str(n) for n in range(1, 12)] + ["Last one!"]
     times = [e[1] for e in counts]
     assert all(abs((b - a) - tempo) < 1e-6 for a, b in zip(times, times[1:]))
     assert times[0] == show[1]
@@ -114,7 +115,7 @@ def test_pause_and_continue_at_the_same_repetition(texts, data):
     s = said(log)
     p = s.index("Paused. Say continue when you're ready.")
     assert s[p - 1] == "3" and s[p + 1] == "Let's continue."
-    assert s[p + 2:p + 12] == [str(n) for n in range(3, 13)]           # from the third march again
+    assert s[p + 2:p + 12] == [str(n) for n in range(3, 12)] + ["Last one!"]   # from the third march again
     paused = [e for e in log if e[0] == "show" and e[3].get("paused")]
     assert paused and paused[0][2] == "seated_march.svg"
     assert s[-1] == texts["en-US"]["routines"]["chair"]["outro"]
@@ -175,3 +176,24 @@ def test_find_routine(texts):
 def test_join_list():
     assert join_list(["a"], "or") == "a"
     assert join_list(["a", "b", "c"], "or") == "a, b or c"
+
+
+def test_cheering_halfway_and_on_the_last(texts, data):
+    coach, log, _ = make(texts, data)
+    coach.run("band")
+    s = said(log)
+    i = s.index("Next: rowing.")
+    counting = s[s.index("Here we go.", i) + 1:]
+    assert counting[:7] == ["1", "2", "3", "4", "5", "Halfway!", "6"]
+    assert counting[10] == "Last one!"
+
+
+def test_the_coach_varies_its_words(texts, data):
+    exercises, routines = data
+    seen = set()
+    for k in range(3):
+        coach, log, _ = make(texts, data)
+        coach._pick = lambda options, k=k: options[k % len(options)]
+        coach.run("morning")
+        seen.update(t for t in said(log) if t in texts["en-US"]["say"]["go"])
+    assert len(seen) == 3

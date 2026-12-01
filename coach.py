@@ -25,6 +25,7 @@ next bar line (and a breath onto the next beat), so the counting is in time
 with the band. The picture is shown again (and so starts again) right when
 the counting starts.
 """
+import random
 import re
 import threading
 import time
@@ -122,7 +123,7 @@ def scaled(amount, level):
 class Coach:
     def __init__(self, texts, exercises, routines, *, say, show, number, controls,
                  level="normal", rest_seconds=5, count_aloud=True, safety_note=True,
-                 clock=time.monotonic, align=None):
+                 clock=time.monotonic, align=None, pick=random.choice):
         """
         Args:
             texts: the language's coach.json.
@@ -135,6 +136,8 @@ class Coach:
             controls: a Controls.
             align: align(t, unit) -> the time on or after t that is on the
                 music's next "bar" or "beat"; None without music.
+            pick: chooses one of a phrase's ways of saying it (a list in
+                coach.json), so the coach doesn't sound the same every time.
         """
         self.texts, self.exercises, self.routines = texts, exercises, routines
         self._say, self._show, self._number = say, show, number
@@ -145,6 +148,7 @@ class Coach:
         self.safety_note = safety_note
         self._clock = clock
         self._align = align or (lambda t, unit: t)
+        self._pick = pick
         self.status = {}          # where we are, for "how many are left?"
 
     # -- small pieces ------------------------------------------------------
@@ -181,7 +185,10 @@ class Coach:
         self.check(counting)
 
     def phrase(self, key, **values):
-        text = self.texts["say"][key].format(**values)
+        text = self.texts["say"][key]
+        if isinstance(text, list):
+            text = self._pick(text)
+        text = text.format(**values)
         return text[:1].upper() + text[1:]
 
     def sleep(self, seconds, counting=False):
@@ -238,6 +245,7 @@ class Coach:
                     self._say(self.phrase("again"))
                     index -= 1
         self.status = {}
+        self.show("well_done.svg", words["name"])
         self.say(words["outro"])
 
     def _exercise(self, steps, index):
@@ -287,7 +295,10 @@ class Coach:
                     n = k
                     self.status["done"] = k - 1
                     if self.count_aloud:
-                        self.say(self._number(k), counting=True)
+                        last = k == total and total >= 5 and tempo >= 2
+                        self.say(self.phrase("last_rep") if last else self._number(k), counting=True)
+                        if total >= 8 and tempo >= 3 and k == total // 2:
+                            self.say(self.phrase("halfway"), counting=True)
                 self.until(start + (total - first + 1) * tempo, counting=True)
                 self.status["done"] = total
                 return

@@ -55,13 +55,22 @@ While a routine runs you can say:
 | *"Skip"* / *"Next exercise"* | On to the next one |
 | *"Once more"* / *"Again"* | This exercise again from the start (in the rest: the one just done) |
 | *"How many left?"* | Repetitions left of this one, and exercises after it |
+| *"Music on"* / *"Play some funk"* / *"No music"* | Music on, another style, or off |
+| *"Louder"* / *"Quieter"* | The music's volume |
 | *"Stop"* | Ends the routine at once |
+
+After a workout the coach offers a minute of calm breathing to come down,
+shows a picture with confetti, and says how your week is going – your first
+workout this week, or the third, and how many days in a row.
 
 ### What to say
 
 - *"Let's do chair exercises"*, *"Start band exercises"*, *"Office break"*, *"Morning exercises"*
 - *"Box breathing"*, *"Four seven eight breathing"*, *"Help me breathe"*
 - *"Let's exercise"* – the coach asks which routine
+- *"Chair exercises with funk"*, *"Morning exercises without music"*
+- *"Surprise me with a workout"* – the coach picks one that needs nothing but you (and a chair)
+- *"How much have I exercised this week?"*
 - *"What exercises do you know?"*
 
 ## Settings
@@ -77,12 +86,25 @@ The settings are on the coach's own page in
 | `count_aloud` | true | Count the repetitions (and the seconds of a breath) aloud |
 | `show_pictures` | true | Show the moving pictures on the screen |
 | `safety_note` | true | Say "move gently, and stop if anything hurts" at the start |
-| `music` | `off` | `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk` or `jazz` |
+| `music` | `ask` | `ask` (the coach asks before a workout, if the jam band is installed), `off`, `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk` or `jazz` |
 | `music_volume` | 45 | How loud the music is, 10–100 |
+| `cool_down` | true | Offer a minute of calm breathing after a workout |
+| `reminder_time` | empty | A time like `10:00`: every day then, the coach suggests a routine |
+| `reminder_routine` | `morning` | What it suggests: a routine, or `any` for something different each day |
+
+## The control panel's page
+
+The coach's page in the control panel shows your week (workouts, minutes,
+days in a row, all in all, last time), every routine with its picture and
+about how long it takes – with a button that starts it on the device – your
+latest workouts, and the settings.
 
 ## Music
 
-With `music` set, the coach asks
+By default the coach asks before a workout whether you want music, and
+which. You can also say it right away ("chair exercises with jazz"), change it
+while you exercise ("play some funk", "louder", "no music"), or choose it once
+and for all in the settings. With music, the coach asks
 [ovos-skill-jamband](https://github.com/emkay-voice/ovos-skill-jamband) to play
 quietly underneath (`ovos.jamband.background.start`). The band answers with its
 beat grid, and the coach starts every exercise on a bar line and counts on the
@@ -114,6 +136,12 @@ message bus:
 |---|---|
 | `ovos.exercise_coach.step` | `routine`, `exercise` (none while breathing), `image` (file name in `images/`), `title`, `seconds` (left of the exercise, when its counting starts), `step` ([number, of how many]), `paused` |
 | `ovos.exercise_coach.ended` | `routine` |
+
+For the control panel (each answered with `.response`): `ovos.exercise_coach.stats`,
+`.history`, `.routines`, `.start` (`id`) and `.stop`.
+
+The log of your workouts is kept on the device only, in the skill's data
+folder (`history.json`).
 
 ## Adding exercises and routines
 

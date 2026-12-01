@@ -5,11 +5,68 @@
  "group": "everyday",
  "order": 60,
  "icon": "controlpanel.svg",
+ "pictures": "images",
  "bus": "ovos.exercise_coach.",
  "blocks": [
   {
    "type": "text",
    "text": "coach.intro"
+  },
+  {
+   "type": "status",
+   "query": "ovos.exercise_coach.stats",
+   "text": "coach.week",
+   "refresh": 60,
+   "rows": [
+    {
+     "label": "coach.week.count",
+     "value": "{week_count}"
+    },
+    {
+     "label": "coach.week.minutes",
+     "value": "{week_minutes}"
+    },
+    {
+     "label": "coach.week.streak",
+     "value": "{streak}"
+    },
+    {
+     "label": "coach.week.total",
+     "value": "{total}"
+    },
+    {
+     "label": "coach.week.last",
+     "value": "{last:date}",
+     "empty": "common.none"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "query": "ovos.exercise_coach.routines",
+   "key": "id",
+   "title": "{name}",
+   "text": "{text}",
+   "meta": "coach.routine.meta",
+   "picture": "picture",
+   "refresh": 10,
+   "actions": [
+    {
+     "label": "coach.start",
+     "send": "ovos.exercise_coach.start",
+     "done": "coach.started"
+    }
+   ],
+   "heading": "coach.routines"
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "common.stop",
+     "send": "ovos.exercise_coach.stop"
+    }
+   ]
   },
   {
    "type": "form",
@@ -51,9 +108,13 @@
      "name": "music",
      "label": "coach.music",
      "type": "select",
-     "default": "off",
+     "default": "ask",
      "hint": "coach.music.hint",
      "options": [
+      {
+       "value": "ask",
+       "label": "coach.music.ask"
+      },
       {
        "value": "off",
        "label": "coach.music.off"
@@ -103,8 +164,77 @@
      "type": "checkbox",
      "default": true,
      "hint": "coach.safety.hint"
+    },
+    {
+     "name": "cool_down",
+     "label": "coach.cool_down",
+     "type": "checkbox",
+     "default": true,
+     "hint": "coach.cool_down.hint"
+    },
+    {
+     "name": "reminder_time",
+     "label": "coach.reminder",
+     "type": "text",
+     "default": "",
+     "hint": "coach.reminder.hint",
+     "max_length": 5
+    },
+    {
+     "name": "reminder_routine",
+     "label": "coach.reminder_routine",
+     "type": "select",
+     "default": "morning",
+     "options": [
+      {
+       "value": "any",
+       "label": "coach.reminder_routine.any"
+      },
+      {
+       "value": "chair",
+       "label": "coach.routine.chair"
+      },
+      {
+       "value": "band",
+       "label": "coach.routine.band"
+      },
+      {
+       "value": "dumbbells",
+       "label": "coach.routine.dumbbells"
+      },
+      {
+       "value": "balance",
+       "label": "coach.routine.balance"
+      },
+      {
+       "value": "standing",
+       "label": "coach.routine.standing"
+      },
+      {
+       "value": "stretching",
+       "label": "coach.routine.stretching"
+      },
+      {
+       "value": "office_break",
+       "label": "coach.routine.office_break"
+      },
+      {
+       "value": "morning",
+       "label": "coach.routine.morning"
+      }
+     ]
     }
-   ]
+   ],
+   "heading": "coach.settings"
+  },
+  {
+   "type": "list",
+   "query": "ovos.exercise_coach.history",
+   "key": "id",
+   "title": "{name}",
+   "meta": "coach.history.meta",
+   "empty": "coach.history.empty",
+   "heading": "coach.history"
   }
  ]
 }
