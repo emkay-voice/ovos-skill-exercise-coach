@@ -89,3 +89,10 @@ def test_control_panel_page_is_translated():
         strings = json.loads((ROOT / "locale" / lang / "controlpanel.json").read_text())
         assert keys <= set(strings), lang
     assert (ROOT / "controlpanel.svg").stat().st_size < 16 * 1024
+
+
+def test_every_tempo_fits_the_beat(data):
+    exercises, _ = data
+    for name, info in exercises.items():
+        tempo = info.get("tempo", 2)
+        assert (tempo * 2) == int(tempo * 2), name       # whole beats at 120 a minute

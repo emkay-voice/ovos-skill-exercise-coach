@@ -15,15 +15,18 @@
 """The coach: runs one routine, step by step, in time with the pictures.
 
 Nothing here knows about OVOS. The skill hands in what to do for saying a
-sentence, showing a picture and saying a number, and an event that stops
-the routine at the next sentence or pause.
+sentence, showing a picture and saying a number, and a Controls object
+through which a routine is stopped, paused, skipped or done again.
 
 Timing: a repetition starts on the clock, not after the speech, so the
 counting keeps the pace of the moving picture even when the voice is a
-little slow. The picture is shown again (and so starts again) right when
+little slow. With music, `align` moves the start of the counting onto the
+next bar line (and a breath onto the next beat), so the counting is in time
+with the band. The picture is shown again (and so starts again) right when
 the counting starts.
 """
 import re
+import threading
 import time
 
 LEVELS = {"easier": 0.6, "normal": 1.0, "harder": 1.5}
@@ -31,6 +34,55 @@ LEVELS = {"easier": 0.6, "normal": 1.0, "harder": 1.5}
 
 class Stopped(Exception):
     """The routine was stopped."""
+
+
+class Paused(Exception):
+    """Pause was asked for."""
+
+
+class Skipped(Exception):
+    """Skip this exercise."""
+
+
+class Again(Exception):
+    """Do this exercise once more, from the start."""
+
+
+class Controls:
+    """What the user asks for while a routine runs. Every request wakes
+    the coach at once, wherever it is waiting."""
+
+    def __init__(self):
+        self.wake = threading.Event()
+        self.stopped = False
+        self.paused = False
+        self.skip = False
+        self.again = False
+
+    def _set(self, name, value=True):
+        setattr(self, name, value)
+        self.wake.set()
+
+    def stop(self):
+        self._set("stopped")
+
+    def pause(self):
+        self._set("paused")
+
+    def resume(self):
+        self._set("paused", False)
+
+    def skip_exercise(self):
+        self._set("skip")
+
+    def do_again(self):
+        self._set("again")
+
+    def wait(self, seconds):
+        """Wait, but wake as soon as something is asked for. True if woken."""
+        woken = self.wake.wait(seconds) if seconds > 0 else self.wake.is_set()
+        self.wake.clear()
+        return woken
 
 
 def normalize(text):
@@ -68,53 +120,85 @@ def scaled(amount, level):
 
 
 class Coach:
-    def __init__(self, texts, exercises, routines, *, say, show, number, stop_event,
+    def __init__(self, texts, exercises, routines, *, say, show, number, controls,
                  level="normal", rest_seconds=5, count_aloud=True, safety_note=True,
-                 clock=time.monotonic):
+                 clock=time.monotonic, align=None):
         """
         Args:
             texts: the language's coach.json.
             exercises, routines: exercises.json and routines.json.
             say: say(text), returns when it is said.
-            show: show(image, title, exercise) shows a picture, starting it
-                from the beginning.
+            show: show(image, title, exercise=None, countdown=None, step=None,
+                paused=False) shows a picture from its beginning; countdown:
+                seconds left of the exercise, step: (number, of how many).
             number: number(n) returns n as a word in the language.
-            stop_event: a threading.Event; when set, the routine stops.
+            controls: a Controls.
+            align: align(t, unit) -> the time on or after t that is on the
+                music's next "bar" or "beat"; None without music.
         """
         self.texts, self.exercises, self.routines = texts, exercises, routines
         self._say, self._show, self._number = say, show, number
-        self._stop = stop_event
+        self.controls = controls
         self.level = level if level in LEVELS else "normal"
         self.rest_seconds = rest_seconds
         self.count_aloud = count_aloud
         self.safety_note = safety_note
         self._clock = clock
+        self._align = align or (lambda t, unit: t)
+        self.status = {}          # where we are, for "how many are left?"
 
     # -- small pieces ------------------------------------------------------
 
-    def say(self, text):
-        if self._stop.is_set():
+    def check(self, counting=False):
+        """Raise what the user asked for. A pause outside the counting just
+        waits here until "continue"."""
+        c = self.controls
+        if c.stopped:
             raise Stopped()
+        if c.skip:
+            c.skip = False
+            raise Skipped()
+        if c.again:
+            c.again = False
+            raise Again()
+        if c.paused:
+            if counting:
+                raise Paused()
+            self.wait_for_resume()
+
+    def wait_for_resume(self):
+        self._say(self.phrase("paused"))
+        while self.controls.paused and not self.controls.stopped:
+            self.controls.wait(1.0)
+        if self.controls.stopped:
+            raise Stopped()
+        self._say(self.phrase("continue"))
+
+    def say(self, text, counting=False):
+        self.check(counting)
         if text:
             self._say(text)
+        self.check(counting)
 
     def phrase(self, key, **values):
         text = self.texts["say"][key].format(**values)
         return text[:1].upper() + text[1:]
 
-    def sleep(self, seconds):
-        if seconds > 0 and self._stop.wait(seconds):
-            raise Stopped()
-        if self._stop.is_set():
-            raise Stopped()
+    def sleep(self, seconds, counting=False):
+        end = self._clock() + seconds
+        while True:
+            self.check(counting)
+            left = end - self._clock()
+            if left <= 0:
+                return
+            self.controls.wait(left)
 
-    def until(self, deadline):
-        self.sleep(deadline - self._clock())
+    def until(self, deadline, counting=False):
+        self.sleep(deadline - self._clock(), counting)
 
-    def show(self, image, title, exercise=None):
-        if self._stop.is_set():
-            raise Stopped()
-        self._show(image, title, exercise)
+    def show(self, image, title, exercise=None, **extra):
+        self.check()
+        self._show(image, title, exercise, **extra)
 
     # -- routines ----------------------------------------------------------
 
@@ -129,51 +213,87 @@ class Coach:
     def _workout(self, routine, words):
         steps = routine["steps"]
         first = steps[0][0]
-        self.show(f"{first}.svg", self.texts["exercises"][first]["name"], first)
+        self.show(f"{first}.svg", self.texts["exercises"][first]["name"], first, step=(1, len(steps)))
         self.say(words["intro"])
         self.say(words.get("needs", ""))
         if self.safety_note:
             self.say(self.phrase("safety"))
-        last = len(steps) - 1
-        for index, (name, amount) in enumerate(steps):
-            exercise = self.exercises[name]
-            ex_words = self.texts["exercises"][name]
-            title = ex_words["name"]
-            amount = scaled(amount, self.level)
-            key = "first" if index == 0 else "last" if index == last else "next"
-            self.show(f"{name}.svg", title, name)
-            self.say(self.phrase(key, name=title))
-            for line in ex_words["how"]:
-                self.say(line)
-            hold = exercise.get("kind") == "hold"
-            if hold:
-                self.say(self.phrase("hold_for", count=self._number(amount)))
-            else:
-                self.say(self.phrase("times_each_side" if exercise.get("sides") else "times",
-                                     count=self._number(amount)))
-            sides = [False, True] if exercise.get("sides") else [False]
-            for other in sides:
-                image = f"{name}_other.svg" if other else f"{name}.svg"
-                self.say(self.phrase("other_side" if other else "go"))
-                self.show(image, title, name)
-                if hold:
-                    self._count(amount, 1)
-                    self.say(self.phrase("relax"))
-                else:
-                    self._count(amount, exercise.get("tempo", 2))
-            if index < last:
-                self.say(self.phrase("rest"))
-                self.sleep(self.rest_seconds)
+        index = 0
+        while index < len(steps):
+            try:
+                self._exercise(steps, index)
+            except Skipped:
+                self._say(self.phrase("skipped"))
+            except Again:
+                self._say(self.phrase("again"))
+                continue
+            index += 1
+            if index < len(steps):
+                try:
+                    self.say(self.phrase("rest"))
+                    self.sleep(self.rest_seconds)
+                except Skipped:
+                    pass
+                except Again:                  # "once more" in the rest: the one just done
+                    self._say(self.phrase("again"))
+                    index -= 1
+        self.status = {}
         self.say(words["outro"])
 
-    def _count(self, total, tempo):
-        """One number per repetition (or second), on the clock."""
-        start = self._clock()
-        for n in range(1, total + 1):
-            self.until(start + (n - 1) * tempo)
-            if self.count_aloud:
-                self.say(self._number(n))
-        self.until(start + total * tempo)
+    def _exercise(self, steps, index):
+        name, amount = steps[index]
+        exercise = self.exercises[name]
+        ex_words = self.texts["exercises"][name]
+        title = ex_words["name"]
+        amount = scaled(amount, self.level)
+        hold = exercise.get("kind") == "hold"
+        tempo = 1 if hold else exercise.get("tempo", 2)
+        step = (index + 1, len(steps))
+        self.status = {"exercise": name, "index": index, "of": len(steps), "done": 0, "total": amount,
+                       "sides": 2 if exercise.get("sides") else 1, "side": 1}
+        last = len(steps) - 1
+        key = "first" if index == 0 else "last" if index == last else "next"
+        self.show(f"{name}.svg", title, name, step=step)
+        self.say(self.phrase(key, name=title))
+        for line in ex_words["how"]:
+            self.say(line)
+        if hold:
+            self.say(self.phrase("hold_for", count=self._number(amount)))
+        else:
+            self.say(self.phrase("times_each_side" if exercise.get("sides") else "times",
+                                 count=self._number(amount)))
+        sides = [False, True] if exercise.get("sides") else [False]
+        for side, other in enumerate(sides, start=1):
+            self.status["side"] = side
+            image = f"{name}_other.svg" if other else f"{name}.svg"
+            self.say(self.phrase("other_side" if other else "go"))
+            self._count(amount, tempo, image, title, name, step)
+            if hold:
+                self.say(self.phrase("relax"))
+
+    def _count(self, total, tempo, image, title, name, step):
+        """One number per repetition (or second), on the clock - and on the
+        music's bar line. A pause stops it; "continue" takes it up at the
+        repetition it was on."""
+        n = 1
+        while True:
+            try:
+                first = n
+                start = self._align(self._clock(), "bar")
+                self.until(start, counting=True)
+                self.show(image, title, name, countdown=(total - first + 1) * tempo, step=step)
+                for k in range(first, total + 1):
+                    self.until(start + (k - first) * tempo, counting=True)
+                    n = k
+                    self.status["done"] = k - 1
+                    if self.count_aloud:
+                        self.say(self._number(k), counting=True)
+                self.until(start + (total - first + 1) * tempo, counting=True)
+                self.status["done"] = total
+                return
+            except Paused:
+                self._show(image, title, name, step=step, paused=True)
+                self.wait_for_resume()
 
     def _breathing(self, routine, words):
         title = words["name"]
@@ -181,17 +301,51 @@ class Coach:
         self.say(words["intro"])
         self.say(self.phrase("breathing_start"))
         rounds = scaled(routine.get("rounds", 4), self.level)
-        for _ in range(rounds):
-            for phase, seconds in routine["breathing"]:
-                image = (f"breathe_{phase}_{seconds:g}.svg" if phase in ("in", "out")
-                         else f"breathe_{phase}.svg")
-                start = self._clock()
-                self.show(image, title)
-                self.say(self.phrase({"in": "breathe_in", "out": "breathe_out"}.get(phase, phase)))
-                for n in range(2, int(seconds) + 1):
-                    self.until(start + n - 1)
-                    if self.count_aloud:
-                        self.say(self._number(n))
-                self.until(start + seconds)
+        pattern = routine["breathing"]
+        done = 0
+        while done < rounds:
+            self.status = {"breathing": True, "done": done, "total": rounds}
+            try:
+                self._breath_round(pattern, title, (done + 1, rounds))
+                done += 1
+            except Paused:
+                self._show("breathe_rest.svg", title, paused=True)
+                self.wait_for_resume()
+            except Again:
+                continue
+            except Skipped:
+                break
+        self.status = {}
         self.show("breathe_rest.svg", title)
         self.say(words["outro"])
+
+    def _breath_round(self, pattern, title, step):
+        for phase, seconds in pattern:
+            image = (f"breathe_{phase}_{seconds:g}.svg" if phase in ("in", "out")
+                     else f"breathe_{phase}.svg")
+            start = self._align(self._clock(), "beat")
+            self.until(start, counting=True)
+            self.show(image, title, step=step)
+            self.say(self.phrase({"in": "breathe_in", "out": "breathe_out"}.get(phase, phase)),
+                     counting=True)
+            for n in range(2, int(seconds) + 1):
+                self.until(start + n - 1, counting=True)
+                if self.count_aloud:
+                    self.say(self._number(n), counting=True)
+            self.until(start + seconds, counting=True)
+
+    # -- "how many are left?" ---------------------------------------------
+
+    def left(self):
+        """What to say when asked how much is left."""
+        s = self.status
+        if not s:
+            return ""
+        if s.get("breathing"):
+            return self.phrase("left_breaths", count=self._number(max(1, s["total"] - s["done"])))
+        reps = (s["total"] - s["done"]) + (s["sides"] - s["side"]) * s["total"]
+        parts = [self.phrase("left_reps", count=self._number(max(0, reps)))]
+        after = s["of"] - s["index"] - 1
+        parts.append(self.phrase("left_exercises", count=self._number(after)) if after
+                     else self.phrase("left_last"))
+        return " ".join(parts)

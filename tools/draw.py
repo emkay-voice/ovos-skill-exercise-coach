@@ -98,7 +98,11 @@ CHAIRS = {
     "hold_side": f'<g stroke="{GREY}" stroke-width="9"><path d="M292 212V376M292 296H360M354 296V376"/></g>',
     # standing in front of it, right hand on the back (front view)
     "hold_front": f'<g stroke="{GREY}" stroke-width="9"><path d="M276 210H316M296 210V376M276 296H316"/></g>',
+    # a wall on the right (side view)
+    "wall": f'<path d="M326 70V376" stroke="{GREY}" stroke-width="12"/>',
+    "none": "",
 }
+DUMBBELL = "#9a9a9a"
 
 
 # ---------------------------------------------------------------------------
@@ -239,6 +243,80 @@ def _heel_raise():
     return [stand, up]
 
 
+def standing_free(**change):
+    """Standing on its own, arms down, seen from the front."""
+    p = standing_front(arm_r=[(232, 112), (240, 168), (242, 222)])
+    p.update(change)
+    return p
+
+
+def standing_side_free(**change):
+    p = standing_side(arm=[(215, 113), (217, 168), (219, 222)], far_arm=[(211, 111), (213, 166), (215, 220)])
+    p.update(change)
+    return p
+
+
+def _mirror(points):
+    return [(400 - x, y) for x, y in points]
+
+
+def _arms(arm_l):
+    return {"arm_l": arm_l, "arm_r": _mirror(arm_l)}
+
+
+def _hamstring():
+    leg = [(185, 288), (255, 300), (322, 366), (332, 344)]
+    upright = seated_side(leg=leg)
+    lean = seated_side(leg=leg, spine=[(215, 180), (197, 232), (185, 288)],
+                       arm=[(213, 188), (252, 240), (290, 290)], far_arm=[(209, 185), (248, 237), (286, 287)],
+                       head=(228, 146))
+    return [upright, lean]
+
+
+def _calf():
+    stand = standing_side()
+    stretch = standing_side(leg=[(215, 222), (196, 292), (176, 362), (198, 368)],
+                            far_leg=[(211, 220), (240, 285), (240, 362), (264, 366)],
+                            spine=[(225, 108), (220, 165), (215, 222)], head=(232, 74),
+                            arm=[(225, 116), (258, 165), (287, 212)], far_arm=[(221, 114), (254, 163), (283, 210)])
+    return [stand, stretch]
+
+
+def _squat():
+    stand = standing_side_free()
+    down = standing_side_free(
+        spine=[(215, 168), (196, 220), (180, 272)], head=(226, 134),
+        leg=[(180, 272), (226, 292), (216, 364), (240, 368)], far_leg=[(176, 270), (222, 290), (212, 362), (236, 366)],
+        arm=[(215, 176), (258, 176), (300, 176)], far_arm=[(211, 174), (254, 174), (296, 174)])
+    return [stand, down]
+
+
+def _wall_pushup():
+    out = {"far_leg": [(201, 362), (213, 294), (225, 226)], "leg": [(205, 364), (217, 296), (229, 228)],
+           "spine": [(262, 118), (245, 172), (229, 228)], "head": (276, 86),
+           "arm": [(262, 126), (291, 130), (318, 134)], "far_arm": [(258, 124), (287, 128), (314, 132)]}
+    near = {"far_leg": [(201, 362), (218, 294), (236, 228)], "leg": [(205, 364), (222, 296), (240, 230)],
+            "spine": [(282, 124), (262, 176), (240, 230)], "head": (297, 94),
+            "arm": [(282, 132), (292, 162), (318, 134)], "far_arm": [(278, 130), (288, 160), (314, 132)]}
+    return [out, near]
+
+
+def _march_in_place():
+    up_l = standing_free(leg_l=[(184, 224), (178, 276), (186, 330), (172, 332)],
+                         arm_r=[(232, 112), (242, 160), (232, 196)])
+    up_r = standing_free(leg_r=[(216, 224), (222, 276), (214, 330), (228, 332)],
+                         arm_l=[(168, 112), (158, 160), (168, 196)])
+    return [up_l, up_r]
+
+
+def _side_bend():
+    rest = standing_free()
+    bend = standing_free(spine=[(222, 108), (200, 222)], shoulders=[(190, 104), (254, 120)],
+                         arm_l=[(190, 104), (180, 54), (222, 20)], arm_r=[(254, 120), (258, 176), (252, 232)],
+                         head=(232, 74), tilt=18)
+    return [rest, bend]
+
+
 EXERCISES = {
     # name: (view, chair, poses, mode) – mode "loop" repeats the movement in
     # the time of one repetition, "once" moves into a position and holds it
@@ -286,6 +364,44 @@ EXERCISES = {
         standing_front(),
         standing_front(leg_l=[(184, 224), (176, 272), (186, 332), (172, 334)]),
     ], "once"),
+    # light dumbbells, or two bottles of water
+    "db_curl": ("front", "front", [
+        seated_front(**_arms([(166, 176), (162, 232), (170, 286)])),
+        seated_front(**_arms([(166, 176), (162, 232), (170, 182)])),
+    ], "loop"),
+    "db_press": ("front", "front", [
+        seated_front(**_arms([(166, 176), (138, 198), (144, 150)])),
+        seated_front(**_arms([(166, 176), (150, 124), (160, 72)])),
+    ], "loop"),
+    "db_side_raise": ("front", "front", [
+        seated_front(**_arms([(166, 176), (158, 228), (156, 278)])),
+        seated_front(**_arms([(166, 176), (114, 178), (64, 182)])),
+    ], "loop"),
+    "db_front_raise": ("side", "side", [
+        seated_side(arm=[(185, 178), (186, 232), (190, 284)], far_arm=[(181, 175), (182, 229), (186, 281)]),
+        seated_side(arm=[(185, 178), (237, 180), (289, 182)], far_arm=[(181, 175), (233, 177), (285, 179)]),
+    ], "loop"),
+    # stretching: move into the position, and hold it
+    "neck_stretch": ("front", "front", [seated_front(), seated_front(head=(205, 131), tilt=24)], "once"),
+    "shoulder_stretch": ("front", "front", [
+        seated_front(),
+        seated_front(arm_r=[(234, 176), (200, 196), (150, 192)], arm_l=[(166, 176), (176, 226), (204, 200)]),
+    ], "once"),
+    "overhead_reach": ("front", "front", [
+        seated_front(),
+        seated_front(arm_l=[(166, 176), (176, 124), (196, 76)], arm_r=[(234, 176), (224, 124), (204, 76)]),
+    ], "once"),
+    "hamstring_stretch": ("side", "side", _hamstring(), "once"),
+    "calf_stretch": ("side", "hold_side", _calf(), "once"),
+    # standing, no chair
+    "march_in_place": ("front", "none", _march_in_place(), "loop"),
+    "reach_up": ("front", "none", [
+        standing_free(),
+        standing_free(arm_l=[(168, 112), (174, 62), (186, 16)], arm_r=[(232, 112), (226, 62), (214, 16)]),
+    ], "loop"),
+    "side_bend": ("front", "none", _side_bend(), "loop"),
+    "squat": ("side", "none", _squat(), "loop"),
+    "wall_pushup": ("side", "wall", _wall_pushup(), "loop"),
 }
 
 # ---------------------------------------------------------------------------
@@ -312,9 +428,14 @@ def _anim(attr, values, dur, mode):
             f'keyTimes="{times}" calcMode="spline" keySplines="{splines}" {repeat}/>')
 
 
-def figure(view, poses, mode="loop", dur=2.0):
+def figure(view, poses, mode="loop", dur=2.0, weights=False):
+    """`weights`: a dumbbell in each hand. A pose may tilt the head with
+    "tilt" (degrees, positive towards the right of the picture)."""
+    poses = [dict(p) for p in poses]
+    for pose in poses:
+        pose.setdefault("tilt", 0)
     first = poses[0]
-    keys = [k for k in first if k != "head"]
+    keys = [k for k in first if k not in ("head", "tilt")]
     for pose in poses:
         assert set(pose) == set(first), "every pose needs the same parts"
         for key in keys:
@@ -339,18 +460,28 @@ def figure(view, poses, mode="loop", dur=2.0):
             fill = FAR if key.startswith("far_") else WHITE
             body += (f'<circle cx="{hx[0]}" cy="{hy[0]}" r="7" fill="{fill}">'
                      f'{_anim("cx", hx, dur, mode)}{_anim("cy", hy, dur, mode)}</circle>')
+            if weights:
+                bars = [_d([(pose[key][-1][0] - 13, pose[key][-1][1]), (pose[key][-1][0] + 13, pose[key][-1][1])])
+                        for pose in poses]
+                colour = FAR if key.startswith("far_") else DUMBBELL
+                body += (f'<path d="{bars[0]}" stroke="{colour}" stroke-width="13">'
+                         f'{_anim("d", bars, dur, mode)}</path>')
     hx0, hy0 = first["head"]
     moves = [f"{pose['head'][0] - hx0:.1f} {pose['head'][1] - hy0:.1f}" for pose in poses]
     head_move = _anim("transform", moves, dur, mode).replace(
         "<animate ", '<animateTransform type="translate" ')
     face = front_face(hx0, hy0) if view == "front" else side_face(hx0, hy0)
+    tilts = [f"{pose['tilt']:g} {hx0} {hy0 + 34}" for pose in poses]
+    tilt = _anim("transform", tilts, dur, mode).replace("<animate ", '<animateTransform type="rotate" ')
+    if tilt or first["tilt"]:
+        face = f'<g transform="rotate({tilts[0]})">{face}{tilt}</g>'
     # the spine and neck go behind the head
     return body + f"<g>{face}{head_move}</g>"
 
 
 def exercise_svg(name, dur=2.0, mirror=False):
     view, chair, poses, mode = EXERCISES[name]
-    inner = floor() + CHAIRS[chair] + figure(view, poses, mode, dur)
+    inner = floor() + CHAIRS[chair] + figure(view, poses, mode, dur, weights=name.startswith("db_"))
     if mirror:
         inner = f'<g transform="translate(400 0) scale(-1 1)">{inner}</g>'
     return svg(inner)

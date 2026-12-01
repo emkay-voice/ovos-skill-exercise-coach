@@ -1,6 +1,6 @@
 {
  "coach.title": "Træningscoach",
- "coach.intro": "Stolegymnastik, elastik, balance og vejrtrækning, guidet med stemmen og med et levende billede af hver øvelse. Sig fx »lad os lave stolegymnastik«.",
+ "coach.intro": "Stolegymnastik, elastik, håndvægte, balance, udstrækning, stående træning og vejrtrækning, guidet med stemmen og med et levende billede af hver øvelse. Sig fx »lad os lave stolegymnastik« – og »pause«, »spring over«, »en gang til« eller »hvor mange mangler?« undervejs.",
  "coach.level": "Hvor meget",
  "coach.level.hint": "Antallet af gentagelser, sekunder og vejrtrækninger.",
  "coach.level.easier": "Lidt mindre",
@@ -10,5 +10,13 @@
  "coach.count": "Tæl gentagelserne højt",
  "coach.pictures": "Vis billederne på skærmen",
  "coach.safety": "Mind mig om at tage det roligt",
- "coach.safety.hint": "Siges i starten af hvert træningsprogram."
+ "coach.safety.hint": "Siges i starten af hvert træningsprogram.",
+ "coach.music": "Musik",
+ "coach.music.hint": "Spillet af jambandet (ovos-skill-jamband), i takt med tællingen.",
+ "coach.music.off": "Ingen musik",
+ "coach.music.piano": "Gymnastikklaver som i gamle dage",
+ "coach.music.radio": "Radiogymnastik",
+ "coach.music.funk": "Funk",
+ "coach.music.jazz": "Jazz",
+ "coach.music_volume": "Musikkens lydstyrke"
 }

@@ -6,23 +6,25 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Træningscoach",
-  "description": "Øvelser derhjemme, guidet med stemmen og med levende billeder: stolegymnastik, elastik, balance ved en stol og rolig vejrtrækning. Uden fitnesscenter.",
+  "description": "Øvelser derhjemme, guidet med stemmen og med levende billeder: stolegymnastik, elastik, håndvægte, balance, udstrækning, stående træning, kontorpause, morgengymnastik og rolig vejrtrækning - med jambandet til at spille med, hvis du vil. Uden fitnesscenter.",
   "examples": [
     "Lad os lave stolegymnastik",
     "Start elastikøvelser",
-    "Lad os lave balanceøvelser",
+    "Kontorpause",
+    "Morgengymnastik",
     "Firkant-vejrtrækning",
-    "Hjælp mig med at trække vejret",
-    "Hvilke øvelser kender du"
+    "Hvor mange mangler?"
   ],
   "tags": [
-    "health",
+    "breathing",
+    "emkay",
     "exercise",
     "fitness",
-    "breathing",
-    "wellbeing",
+    "health",
+    "music",
     "seniors",
-    "emkay"
+    "stretching",
+    "wellbeing"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
 }

@@ -37,24 +37,42 @@ class FakeClock:
         return self.t
 
 
-class FakeStop:
-    """Stands in for threading.Event: waiting moves the fake clock on.
-    stop_after: set the event once this many seconds have passed."""
+class FakeControls:
+    """Controls on the fake clock: waiting moves the clock on, at once.
+    stop_after: stop once this many seconds have passed. at: {seconds: what}
+    asks for "pause", "resume", "skip" or "again" once the clock gets there."""
 
-    def __init__(self, clock, stop_after=None):
-        self.clock, self.stop_after, self._set = clock, stop_after, False
+    def __init__(self, clock, stop_after=None, at=None):
+        from ovos_skill_exercise_coach.coach import Controls
+        self.real = Controls()
+        self.clock, self.stop_after, self.at = clock, stop_after, dict(at or {})
 
-    def is_set(self):
+    def __getattr__(self, name):
+        return getattr(self.real, name)
+
+    def __setattr__(self, name, value):
+        if name in ("stopped", "paused", "skip", "again"):
+            setattr(self.real, name, value)
+        else:
+            object.__setattr__(self, name, value)
+
+    def _due(self):
         if self.stop_after is not None and self.clock.t >= self.stop_after:
-            self._set = True
-        return self._set
-
-    def set(self):
-        self._set = True
+            self.real.stopped = True
+        for when in sorted(self.at):
+            if self.clock.t >= when:
+                what = self.at.pop(when)
+                {"pause": self.real.pause, "resume": self.real.resume, "skip": self.real.skip_exercise,
+                 "again": self.real.do_again}[what]()
 
     def wait(self, seconds):
-        self.clock.t += seconds
-        return self.is_set()
+        nxt = [w for w in self.at if w > self.clock.t]
+        step = max(0.0, seconds)
+        if nxt:
+            step = min(step, min(nxt) - self.clock.t)
+        self.clock.t += step if step > 0 else 0.5      # a pause waits in steps
+        self._due()
+        return True
 
 
 @pytest.fixture
@@ -81,7 +99,19 @@ def skill():
     def release():
         s.released += 1
     s.gui.release = release
-    # no real waiting in the tests
-    s._stop_event.wait = lambda seconds: s._stop_event.is_set()
+    # no real waiting in the tests: the Controls of every routine wait at once
+    from ovos_skill_exercise_coach import coach as coach_module
+    original = coach_module.Controls.wait
+    clock = FakeClock()
+    s._clock = clock
+
+    def wait(self, seconds):
+        clock.t += max(seconds, 0.5)
+        woken = self.wake.is_set()
+        self.wake.clear()
+        return woken
+    coach_module.Controls.wait = wait
+    s.restore_wait = lambda: setattr(coach_module.Controls, "wait", original)
     yield s
+    s.restore_wait()
     s.shutdown()

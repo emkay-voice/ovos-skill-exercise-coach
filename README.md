@@ -1,8 +1,11 @@
 # <img src='icon.png' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> Exercise coach
 
 Guided exercises at home, by voice and with moving pictures. Chair
-exercises, an exercise band, balance by a chair, and calm breathing – no gym,
-no mat, nothing more than a chair and maybe a band.
+exercises, an exercise band, light dumbbells, balance by a chair, stretching,
+a standing workout, an office break, morning exercises and calm breathing –
+no gym, no mat, nothing more than a chair and maybe a band. If you like, the
+[jam band](https://github.com/emkay-voice/ovos-skill-jamband) plays along,
+and the coach counts in time with the music.
 
 It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
 the browser, and works on any [OpenVoiceOS](https://openvoiceos.org). On a
@@ -26,18 +29,37 @@ pip install ovos-skill-exercise-coach
 |---|---|---|
 | **Chair exercises** | a sturdy chair | marching, arms up, shoulder shrugs, leg straightening, heels and toes, standing up |
 | **Band exercises** | a chair and an exercise band | rowing, pull apart, arm curls, side raises |
+| **Dumbbell exercises** | a chair and two light dumbbells (or bottles of water) | arm curls, press up, side raises, front raises |
 | **Balance exercises** | a chair to hold on to | heel raises, leg to the side, leg back, standing on one leg |
+| **Standing workout** | a little room and a free wall | marching on the spot, squats, wall push-ups, side bends, reach for the sky |
+| **Stretching** | a chair | reach up, neck, shoulder, back of the leg, calf |
+| **Office break** | your desk chair | shoulder shrugs, neck and shoulder stretches, reach up, heels and toes |
+| **Morning exercises** | a little room | marching on the spot, reach for the sky, side bends, squats |
 | **Calm breathing** | – | in for 4, out for 6 |
 | **Box breathing** | – | in 4, hold 4, out 4, hold 4 |
 | **4-7-8 breathing** | – | in 4, hold 7, out 8 – for falling asleep |
 
 The coach says what to do, counts the repetitions on a steady beat and moves
 on to the next exercise after a short rest. Exercises done one side at a time
-are done on both. "Stop" ends a routine at once.
+are done on both, and a stretch is held while the seconds are counted.
+
+On the screen, the moving picture shows how; in the corners, which exercise
+of how many ("3/7") and the seconds left, with a bar running out along the
+bottom – no words, so it reads the same in every language.
+
+While a routine runs you can say:
+
+| | |
+|---|---|
+| *"Pause"* / *"Wait"* | The coach waits; *"continue"* takes it up again at the repetition it was on |
+| *"Skip"* / *"Next exercise"* | On to the next one |
+| *"Once more"* / *"Again"* | This exercise again from the start (in the rest: the one just done) |
+| *"How many left?"* | Repetitions left of this one, and exercises after it |
+| *"Stop"* | Ends the routine at once |
 
 ### What to say
 
-- *"Let's do chair exercises"*, *"Start band exercises"*, *"Balance exercises"*
+- *"Let's do chair exercises"*, *"Start band exercises"*, *"Office break"*, *"Morning exercises"*
 - *"Box breathing"*, *"Four seven eight breathing"*, *"Help me breathe"*
 - *"Let's exercise"* – the coach asks which routine
 - *"What exercises do you know?"*
@@ -55,6 +77,23 @@ The settings are on the coach's own page in
 | `count_aloud` | true | Count the repetitions (and the seconds of a breath) aloud |
 | `show_pictures` | true | Show the moving pictures on the screen |
 | `safety_note` | true | Say "move gently, and stop if anything hurts" at the start |
+| `music` | `off` | `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk` or `jazz` |
+| `music_volume` | 45 | How loud the music is, 10–100 |
+
+## Music
+
+With `music` set, the coach asks
+[ovos-skill-jamband](https://github.com/emkay-voice/ovos-skill-jamband) to play
+quietly underneath (`ovos.jamband.background.start`). The band answers with its
+beat grid, and the coach starts every exercise on a bar line and counts on the
+beat: every workout is at 120 beats a minute, and every exercise's tempo is a
+whole number of beats, so the counting, the moving picture and the music go
+together. Breathing gets soft strings at 60, a beat a second. While the coach
+speaks, the MIDI plugin turns the music down. At the end the band finishes on
+a last chord; "stop" stops it at once.
+
+Without the jam band (or while you are jamming yourself) the coach simply
+works without music.
 
 ## The pictures
 
@@ -73,7 +112,7 @@ message bus:
 
 | Message | Data |
 |---|---|
-| `ovos.exercise_coach.step` | `routine`, `exercise` (none while breathing), `image` (file name in `images/`), `title` |
+| `ovos.exercise_coach.step` | `routine`, `exercise` (none while breathing), `image` (file name in `images/`), `title`, `seconds` (left of the exercise, when its counting starts), `step` ([number, of how many]), `paused` |
 | `ovos.exercise_coach.ended` | `routine` |
 
 ## Adding exercises and routines
@@ -86,7 +125,8 @@ message bus:
   names people call it in `coach.json`. Add the names to `routine.voc` too.
 
 The tests check that everything agrees: the pictures match the script,
-every language has every text, and `routine.voc` lists every name.
+every language has every text, `routine.voc` lists every name, and every
+tempo fits the music's beat.
 
 ## Languages
 

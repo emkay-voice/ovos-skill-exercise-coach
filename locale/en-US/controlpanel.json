@@ -1,6 +1,6 @@
 {
  "coach.title": "Exercise coach",
- "coach.intro": "Chair exercises, an exercise band, balance and breathing, guided by voice with a moving picture of each exercise. Say for example \"let's do chair exercises\".",
+ "coach.intro": "Chair exercises, an exercise band, dumbbells, balance, stretching, a standing workout and breathing, guided by voice with a moving picture of each exercise. Say for example \"let's do chair exercises\" – and \"pause\", \"skip\", \"once more\" or \"how many left?\" while it runs.",
  "coach.level": "How much",
  "coach.level.hint": "The number of repetitions, seconds and breaths.",
  "coach.level.easier": "A little less",
@@ -10,5 +10,13 @@
  "coach.count": "Count the repetitions aloud",
  "coach.pictures": "Show the pictures on the screen",
  "coach.safety": "Remind me to go gently",
- "coach.safety.hint": "Said at the start of every workout."
+ "coach.safety.hint": "Said at the start of every workout.",
+ "coach.music": "Music",
+ "coach.music.hint": "Played by the jam band (ovos-skill-jamband), in time with the counting.",
+ "coach.music.off": "No music",
+ "coach.music.piano": "Gymnastics piano, the old-fashioned way",
+ "coach.music.radio": "Radio gymnastics",
+ "coach.music.funk": "Funk",
+ "coach.music.jazz": "Jazz",
+ "coach.music_volume": "Music volume"
 }

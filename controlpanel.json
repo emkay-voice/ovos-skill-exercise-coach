@@ -48,6 +48,44 @@
      "step": 1
     },
     {
+     "name": "music",
+     "label": "coach.music",
+     "type": "select",
+     "default": "off",
+     "hint": "coach.music.hint",
+     "options": [
+      {
+       "value": "off",
+       "label": "coach.music.off"
+      },
+      {
+       "value": "piano",
+       "label": "coach.music.piano"
+      },
+      {
+       "value": "radio",
+       "label": "coach.music.radio"
+      },
+      {
+       "value": "funk",
+       "label": "coach.music.funk"
+      },
+      {
+       "value": "jazz",
+       "label": "coach.music.jazz"
+      }
+     ]
+    },
+    {
+     "name": "music_volume",
+     "label": "coach.music_volume",
+     "type": "slider",
+     "default": 45,
+     "min": 10,
+     "max": 100,
+     "step": 5
+    },
+    {
      "name": "count_aloud",
      "label": "coach.count",
      "type": "checkbox",

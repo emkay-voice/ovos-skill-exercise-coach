@@ -42,6 +42,72 @@
       "intro": "Balance og stærke ben, stående ved en stol.",
       "outro": "Det var balanceøvelserne. Godt gået!"
     },
+    "dumbbells": {
+      "name": "håndvægtsøvelser",
+      "names": [
+        "håndvægtsøvelser",
+        "håndvægte",
+        "håndvægt",
+        "træning med vægte",
+        "øvelser med vægte",
+        "vandflasker"
+      ],
+      "needs": "Du skal bruge en stol og to lette håndvægte. To flasker vand kan også bruges.",
+      "intro": "Styrke til arme og skuldre, mens du sidder ned.",
+      "outro": "Det var håndvægtsøvelserne. Godt gået!"
+    },
+    "stretching": {
+      "name": "udstrækning",
+      "names": [
+        "udstrækning",
+        "udstrækningsøvelser",
+        "strækøvelser",
+        "nedkøling"
+      ],
+      "needs": "Du skal bruge en stol.",
+      "intro": "Rolige strækøvelser. Gå kun så langt, at det føles godt, og husk at trække vejret.",
+      "outro": "Det var udstrækningen. Godt gået!"
+    },
+    "office_break": {
+      "name": "kontorpause",
+      "names": [
+        "kontorpause",
+        "kontorøvelser",
+        "øvelser ved skrivebordet",
+        "skrivebordsøvelser",
+        "arbejdspause",
+        "bevægelsespause",
+        "strækpause"
+      ],
+      "needs": "",
+      "intro": "En kort pause fra stillesiddende arbejde, lige der hvor du er.",
+      "outro": "Tilbage til arbejdet, lidt mere smidig. Godt gået!"
+    },
+    "standing": {
+      "name": "stående træning",
+      "names": [
+        "stående træning",
+        "træning uden stol",
+        "øvelser uden stol",
+        "stående program"
+      ],
+      "needs": "Du skal bruge lidt plads og en fri væg.",
+      "intro": "Træning stående, for ben, arme og balance.",
+      "outro": "Det var den stående træning. Godt gået!"
+    },
+    "morning": {
+      "name": "morgengymnastik",
+      "names": [
+        "morgengymnastik",
+        "morgentræning",
+        "morgenøvelser",
+        "vågn op øvelser",
+        "morgenstræk"
+      ],
+      "needs": "",
+      "intro": "Et par minutter til at vække kroppen.",
+      "outro": "Godmorgen! Nu er du klar til dagen."
+    },
     "calm_breathing": {
       "name": "rolig vejrtrækning",
       "names": [
@@ -182,6 +248,103 @@
         "Hold fast i stolen.",
         "Løft den ene fod fra gulvet, og stå på det andet ben."
       ]
+    },
+    "db_curl": {
+      "name": "armbøjninger",
+      "how": [
+        "Hold en vægt i hver hånd, med armene nede.",
+        "Hold albuerne ind til siden, og løft vægtene op til skuldrene. Sænk dem så langsomt igen."
+      ]
+    },
+    "db_press": {
+      "name": "pres op",
+      "how": [
+        "Hold vægtene ved skuldrene.",
+        "Pres dem op over hovedet, og sænk dem ned til skuldrene igen."
+      ]
+    },
+    "db_side_raise": {
+      "name": "armløft til siden",
+      "how": [
+        "Hold vægtene ned langs siden.",
+        "Løft armene ud til siden, op i skulderhøjde, og ned igen."
+      ]
+    },
+    "db_front_raise": {
+      "name": "armløft frem",
+      "how": [
+        "Hold vægtene ned langs siden.",
+        "Løft armene strakt frem foran dig, op i skulderhøjde, og ned igen."
+      ]
+    },
+    "neck_stretch": {
+      "name": "nakkestræk",
+      "how": [
+        "Sid ret op, med afslappede skuldre.",
+        "Lad hovedet falde til den ene side, med øret ned mod skulderen."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "skulderstræk",
+      "how": [
+        "Før den ene arm ind over brystet.",
+        "Hold den blidt med den anden hånd, lige over albuen."
+      ]
+    },
+    "overhead_reach": {
+      "name": "stræk op",
+      "how": [
+        "Løft begge arme op over hovedet, og stræk dig op mod loftet."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "bagsiden af låret",
+      "how": [
+        "Sid ude på forkanten af stolen, og stræk det ene ben ud med hælen i gulvet.",
+        "Sid ret op, og læn dig lidt frem fra hofterne."
+      ]
+    },
+    "calf_stretch": {
+      "name": "lægstræk",
+      "how": [
+        "Hold fast i stolen.",
+        "Sæt den ene fod et skridt bagud, hold benet strakt og hælen i gulvet, og bøj det forreste knæ."
+      ]
+    },
+    "march_in_place": {
+      "name": "march på stedet",
+      "how": [
+        "Stå ret op.",
+        "Løft knæene på skift, og sving med armene."
+      ]
+    },
+    "reach_up": {
+      "name": "stræk mod himlen",
+      "how": [
+        "Stå med armene nede.",
+        "Stræk begge arme højt op, og tag dem ned igen."
+      ]
+    },
+    "side_bend": {
+      "name": "sidebøjning",
+      "how": [
+        "Stå med fødderne lidt fra hinanden.",
+        "Stræk den ene arm op over hovedet og læn dig til siden, og kom så op igen."
+      ]
+    },
+    "squat": {
+      "name": "squat",
+      "how": [
+        "Stå med fødderne lidt fra hinanden.",
+        "Skub hofterne bagud og bøj knæene, som om du sætter dig på en stol, og rejs dig så igen."
+      ]
+    },
+    "wall_pushup": {
+      "name": "armstrækninger mod væggen",
+      "how": [
+        "Stå en armslængde fra en væg, med hænderne på den i skulderhøjde.",
+        "Bøj albuerne, så brystet kommer ind mod væggen, og skub dig tilbage igen."
+      ]
     }
   },
   "say": {
@@ -209,6 +372,15 @@
     "or": "eller",
     "and": "og",
     "unknown": "Jeg fangede ikke, hvilken du mente. Spørg bare igen, når du er klar.",
-    "busy": "Vi er midt i et træningsprogram. Sig stop, hvis du vil holde op."
+    "busy": "Vi er midt i et træningsprogram. Sig stop, hvis du vil holde op.",
+    "paused": "Pause. Sig fortsæt, når du er klar.",
+    "continue": "Så fortsætter vi.",
+    "skipped": "Okay, den springer vi over.",
+    "again": "Okay, en gang til.",
+    "left_reps": "{count} mere på den her.",
+    "left_exercises": "{count} øvelser tilbage efter den her.",
+    "left_last": "Det her er den sidste øvelse.",
+    "left_breaths": "{count} runder mere.",
+    "no_music": "Jeg kunne ikke starte musikken. Er jambandet installeret?"
   }
 }

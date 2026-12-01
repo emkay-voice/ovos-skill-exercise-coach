@@ -6,23 +6,25 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Exercise coach",
-  "description": "Guided exercises at home, by voice and with moving pictures: chair exercises, an exercise band, balance by a chair, and calm breathing. No gym needed.",
+  "description": "Guided exercises at home, by voice and with moving pictures: chair exercises, an exercise band, dumbbells, balance, stretching, a standing workout, an office break, morning exercises and calm breathing - with the jam band playing along if you like. No gym needed.",
   "examples": [
     "Let's do chair exercises",
     "Start band exercises",
-    "Let's do balance exercises",
+    "Office break",
+    "Morning exercises",
     "Box breathing",
-    "Help me breathe",
-    "What exercises do you know"
+    "How many left?"
   ],
   "tags": [
-    "health",
+    "breathing",
+    "emkay",
     "exercise",
     "fitness",
-    "breathing",
-    "wellbeing",
+    "health",
+    "music",
     "seniors",
-    "emkay"
+    "stretching",
+    "wellbeing"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
 }
