@@ -1,0 +1,402 @@
+{
+  "routines": {
+    "chair": {
+      "name": "gimnàstica a la cadira",
+      "names": [
+        "exercicis a la cadira",
+        "exercicis asseguts",
+        "gimnàstica asseguts",
+        "exercicis en una cadira"
+      ],
+      "needs": "Necessites una cadira ferma sense rodes.",
+      "intro": "Un entrenament suau assegut en una cadira, d'uns cinc minuts.",
+      "outro": "Això ha estat la gimnàstica a la cadira. Molt bé!"
+    },
+    "band": {
+      "name": "exercicis amb goma",
+      "names": [
+        "goma elàstica",
+        "banda elàstica",
+        "exercicis amb banda",
+        "goma"
+      ],
+      "needs": "Necessites una cadira i una goma elàstica. Aguanta-la una mica tensa, mai tant que faci mal.",
+      "intro": "Força per als braços, les espatlles i l'esquena, assegut.",
+      "outro": "Això han estat els exercicis amb goma. Molt bé!"
+    },
+    "dumbbells": {
+      "name": "exercicis amb peses",
+      "names": [
+        "peses",
+        "manuelles",
+        "exercicis amb manuelles",
+        "ampolles d'aigua"
+      ],
+      "needs": "Necessites una cadira i dues manuelles lleugeres. També serveixen dues ampolles d'aigua.",
+      "intro": "Força per als braços i les espatlles, assegut.",
+      "outro": "Això han estat els exercicis amb peses. Molt bé!"
+    },
+    "balance": {
+      "name": "exercicis d'equilibri",
+      "names": [
+        "equilibri",
+        "entrenament de l'equilibri",
+        "exercicis drets"
+      ],
+      "needs": "Posa't darrere d'una cadira ferma i agafa't al respatller tota l'estona.",
+      "intro": "Equilibri i cames fortes, dret al costat d'una cadira.",
+      "outro": "Això han estat els exercicis d'equilibri. Molt bé!"
+    },
+    "stretching": {
+      "name": "estiraments",
+      "names": [
+        "estirar",
+        "exercicis d'estirament",
+        "tornada a la calma"
+      ],
+      "needs": "Necessites una cadira.",
+      "intro": "Estiraments suaus. Arriba només fins on et sentis bé, i continua respirant.",
+      "outro": "Això han estat els estiraments. Molt bé!"
+    },
+    "office_break": {
+      "name": "pausa a l'oficina",
+      "names": [
+        "exercicis d'oficina",
+        "exercicis a la taula",
+        "pausa activa",
+        "pausa de la feina"
+      ],
+      "needs": "",
+      "intro": "Una pausa curta d'estar assegut, allà mateix on ets.",
+      "outro": "Tornem a la feina, una mica més lleugers. Molt bé!"
+    },
+    "standing": {
+      "name": "entrenament dret",
+      "names": [
+        "exercicis drets sense cadira",
+        "entrenament sense cadira",
+        "exercicis sense cadira"
+      ],
+      "needs": "Necessites una mica d'espai i una paret lliure.",
+      "intro": "Un entrenament dret, per a les cames, els braços i l'equilibri.",
+      "outro": "Això ha estat l'entrenament dret. Molt bé!"
+    },
+    "morning": {
+      "name": "gimnàstica del matí",
+      "names": [
+        "exercicis del matí",
+        "gimnàstica matinal",
+        "entrenament del matí",
+        "exercicis per despertar-se"
+      ],
+      "needs": "",
+      "intro": "Uns minuts per despertar el cos.",
+      "outro": "Bon dia! Ja estàs a punt per al dia."
+    },
+    "calm_breathing": {
+      "name": "respiració tranquil·la",
+      "names": [
+        "respiració relaxant",
+        "respiració calmant",
+        "expiració llarga"
+      ],
+      "needs": "",
+      "intro": "Treure l'aire durant més temps del que l'agafes et calma. Inspira en quatre, expira en sis.",
+      "outro": "Nota com estàs de tranquil ara. Molt bé."
+    },
+    "box_breathing": {
+      "name": "respiració quadrada",
+      "names": [
+        "respiració en caixa",
+        "box breathing",
+        "respiració en quadrat"
+      ],
+      "needs": "",
+      "intro": "Quatre costats de quatre: inspira en quatre, aguanta quatre, expira en quatre, aguanta quatre. Bona per concentrar-se.",
+      "outro": "Això ha estat la respiració quadrada. Molt bé."
+    },
+    "sleep_breathing": {
+      "name": "respiració quatre set vuit",
+      "names": [
+        "4 7 8",
+        "quatre set vuit",
+        "respiració per dormir"
+      ],
+      "needs": "",
+      "intro": "Inspira en quatre, aguanta set, expira en vuit. Una manera tranquil·la d'adormir-se. Si et costa aguantar, aguanta menys.",
+      "outro": "Això ha estat la respiració quatre set vuit. Que dormis bé."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "marxa",
+      "how": [
+        "Seu ben dret, una mica separat del respatller.",
+        "Aixeca un genoll i després l'altre, com si marxessis."
+      ]
+    },
+    "arm_raise": {
+      "name": "braços amunt",
+      "how": [
+        "Deixa els braços penjant als costats.",
+        "Puja'ls per sobre del cap i baixa'ls a poc a poc."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "arronsar les espatlles",
+      "how": [
+        "Puja les espatlles cap a les orelles.",
+        "Després deixa-les caure i relaxa't."
+      ]
+    },
+    "knee_extension": {
+      "name": "estirar la cama",
+      "how": [
+        "Estira una cama endavant, mantén-la un moment i baixa-la."
+      ]
+    },
+    "heel_toe": {
+      "name": "talons i puntes",
+      "how": [
+        "Mantén els peus a terra.",
+        "Aixeca les puntes i després els talons, per torns."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "aixecar-se",
+      "how": [
+        "Seu a la vora de la cadira, amb els peus una mica separats.",
+        "Inclina't endavant i aixeca't amb els braços estirats al davant.",
+        "Després torna a seure a poc a poc. Fes servir les mans si cal."
+      ]
+    },
+    "band_row": {
+      "name": "rem",
+      "how": [
+        "Passa la goma pels peus i agafa un extrem amb cada mà.",
+        "Estira les mans cap a les costelles, amb els colzes enganxats al cos.",
+        "Després torna a estirar els braços endavant."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "obrir la goma",
+      "how": [
+        "Aguanta la goma davant del pit amb les dues mans.",
+        "Separa les mans cap als costats i torna-les a ajuntar."
+      ]
+    },
+    "band_curl": {
+      "name": "flexió de braços",
+      "how": [
+        "Trepitja el mig de la goma i agafa els extrems.",
+        "Amb els colzes enganxats al cos, doblega els braços i porta les mans a les espatlles.",
+        "Baixa-les a poc a poc."
+      ]
+    },
+    "band_side_raise": {
+      "name": "elevació lateral",
+      "how": [
+        "Trepitja la goma i agafa els extrems, amb els braços avall.",
+        "Puja els braços cap als costats fins a l'alçada de les espatlles, i baixa'ls."
+      ]
+    },
+    "heel_raise": {
+      "name": "de puntetes",
+      "how": [
+        "Agafa't a la cadira.",
+        "Posa't de puntetes i baixa els talons a poc a poc."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "cama enrere",
+      "how": [
+        "Agafa't a la cadira i posa't dret.",
+        "Aixeca una cama estirada enrere, sense inclinar-te, i baixa-la."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "cama al costat",
+      "how": [
+        "Agafa't a la cadira i posa't dret.",
+        "Aixeca una cama cap al costat i baixa-la."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "sobre una cama",
+      "how": [
+        "Agafa't a la cadira.",
+        "Aixeca un peu de terra i queda't sobre l'altra cama."
+      ]
+    },
+    "db_curl": {
+      "name": "flexió de braços",
+      "how": [
+        "Agafa una pesa amb cada mà, amb els braços avall.",
+        "Amb els colzes enganxats al cos, puja les peses a les espatlles i baixa-les a poc a poc."
+      ]
+    },
+    "db_press": {
+      "name": "empènyer amunt",
+      "how": [
+        "Aguanta les peses a l'alçada de les espatlles.",
+        "Empeny-les per sobre del cap i torna-les a les espatlles."
+      ]
+    },
+    "db_side_raise": {
+      "name": "elevació lateral",
+      "how": [
+        "Aguanta les peses als costats.",
+        "Puja els braços cap als costats fins a l'alçada de les espatlles, i baixa'ls."
+      ]
+    },
+    "db_front_raise": {
+      "name": "elevació frontal",
+      "how": [
+        "Aguanta les peses als costats.",
+        "Puja els braços estirats al davant fins a l'alçada de les espatlles, i baixa'ls."
+      ]
+    },
+    "neck_stretch": {
+      "name": "estirar el coll",
+      "how": [
+        "Seu dret, amb les espatlles relaxades.",
+        "Deixa caure el cap cap a un costat, l'orella cap a l'espatlla."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "estirar l'espatlla",
+      "how": [
+        "Creua un braç per davant del pit.",
+        "Aguanta'l suaument amb l'altra mà, just per sobre del colze."
+      ]
+    },
+    "overhead_reach": {
+      "name": "estirar-se amunt",
+      "how": [
+        "Puja els dos braços per sobre del cap i estira't cap al sostre."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "darrere de la cama",
+      "how": [
+        "Seu a la vora de la cadira i estira una cama amb el taló a terra.",
+        "Mantén-te dret i inclina't una mica endavant des dels malucs."
+      ]
+    },
+    "calf_stretch": {
+      "name": "estirar el bessó",
+      "how": [
+        "Agafa't a la cadira.",
+        "Porta un peu una passa enrere, amb la cama estirada i el taló a terra, i doblega el genoll del davant."
+      ]
+    },
+    "march_in_place": {
+      "name": "marxa sense moure's",
+      "how": [
+        "Posa't dret.",
+        "Aixeca els genolls per torns i mou els braços."
+      ]
+    },
+    "reach_up": {
+      "name": "tocar el cel",
+      "how": [
+        "Posa't dret amb els braços avall.",
+        "Estira els dos braços ben amunt i baixa'ls."
+      ]
+    },
+    "side_bend": {
+      "name": "inclinació lateral",
+      "how": [
+        "Posa't dret amb els peus separats.",
+        "Passa un braç per sobre del cap i inclina't cap al costat, després torna a pujar."
+      ]
+    },
+    "squat": {
+      "name": "esquats",
+      "how": [
+        "Posa't dret amb els peus una mica separats.",
+        "Porta els malucs enrere i doblega els genolls, com si seguessis en una cadira, i torna a pujar."
+      ]
+    },
+    "wall_pushup": {
+      "name": "flexions a la paret",
+      "how": [
+        "Posa't a un braç de distància d'una paret, amb les mans recolzades a l'alçada de les espatlles.",
+        "Doblega els colzes i acosta el pit a la paret, després empeny enrere."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Mou-te amb suavitat, i para si alguna cosa et fa mal o et mareges.",
+    "first": "Primer: {name}.",
+    "next": "Ara: {name}.",
+    "last": "I l'últim: {name}.",
+    "go": [
+      "Som-hi!",
+      "Anem-hi.",
+      "Comencem."
+    ],
+    "times": "{count} vegades.",
+    "times_each_side": "{count} vegades per cada costat.",
+    "hold_for": "Aguanta {count} segons.",
+    "relax": "I relaxa.",
+    "other_side": "Ara l'altre costat.",
+    "rest": [
+      "Descansa un moment.",
+      "Sacseja't una mica i descansa.",
+      "Respira i descansa una mica."
+    ],
+    "breathe_in": "Inspira.",
+    "breathe_out": "Expira.",
+    "hold_full": "Aguanta l'aire.",
+    "hold_empty": "Aguanta.",
+    "round": "Ronda {count}.",
+    "breathing_start": "Seu còmodament, amb les espatlles relaxades. Comencem.",
+    "stopped": "D'acord, ho deixem aquí.",
+    "which": "Què et ve de gust? {list}",
+    "which_breathing": "Quin exercici de respiració? {list}",
+    "list": "Et puc guiar en {list}.",
+    "or": "o",
+    "and": "i",
+    "unknown": "No he entès quin. Torna-m'ho a demanar quan vulguis.",
+    "busy": "Estem enmig d'un entrenament. Digues para si vols acabar.",
+    "paused": "Pausa. Digues continua quan estiguis a punt.",
+    "continue": "Continuem.",
+    "skipped": "D'acord, ens el saltem.",
+    "again": "D'acord, una altra vegada.",
+    "left_reps": "En queden {count} d'aquest.",
+    "left_exercises": "Després en queden {count} exercicis.",
+    "left_last": "Aquest és l'últim exercici.",
+    "left_breaths": "Queden {count} rondes.",
+    "no_music": "No he pogut posar la música. Està instal·lada la jam band?",
+    "last_rep": [
+      "L'última!",
+      "I l'última!"
+    ],
+    "halfway": [
+      "A la meitat!",
+      "Ja som a la meitat!"
+    ],
+    "music_ask": "Vols música: {list}, o sense música?",
+    "music_on": "Música: {name}.",
+    "music_off": "Sense música.",
+    "music_louder": "Una mica més fort.",
+    "music_quieter": "Una mica més fluix.",
+    "week_first": "És el teu primer entrenament de la setmana.",
+    "week_count": "Portes {count} entrenaments aquesta setmana.",
+    "streak": "{count} dies seguits. Continua així!",
+    "stats": "Aquesta setmana has fet exercici {count} vegades, uns {minutes} minuts.",
+    "stats_none": "Aquesta setmana encara no has fet exercici amb mi. Digues fem exercici quan vulguis.",
+    "stats_total": "{count} vegades en total.",
+    "cooldown_ask": "Acabem amb un minut de respiració tranquil·la?",
+    "surprise": "Què et sembla {name}?",
+    "reminder": "Hora de moure's una mica! Fem {name}?",
+    "ok_later": "D'acord, potser més tard."
+  },
+  "music": {
+    "piano": "piano de gimnàstica",
+    "radio": "gimnàstica de ràdio",
+    "funk": "funk",
+    "jazz": "jazz"
+  }
+}

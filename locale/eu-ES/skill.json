@@ -1,0 +1,30 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Entrenatzailea",
+  "description": "Etxeko ariketak, ahotsez gidatuta eta irudi animatuekin: aulkiko gimnasia, goma, pisuak, oreka, luzaketak, zutik entrenamendua, bulegoko atsedenaldia, goizeko gimnasia eta arnasketa lasaia, nahi baduzu jam bandak jotzen duela. Gimnasiorik gabe.",
+  "examples": [
+    "Egin dezagun aulkiko gimnasia",
+    "Goizeko gimnasia funk-ekin",
+    "Bulegoko atsedenaldia",
+    "Harritu nazazu entrenamendu batekin",
+    "Zenbat entrenatu dut aste honetan?",
+    "Arnasketa karratua"
+  ],
+  "tags": [
+    "breathing",
+    "emkay",
+    "exercise",
+    "fitness",
+    "health",
+    "music",
+    "seniors",
+    "stretching",
+    "wellbeing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

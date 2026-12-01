@@ -1,0 +1,30 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Adestrador",
+  "description": "Exercicios na casa, guiados pola voz e con imaxes animadas: ximnasia na cadeira, goma, pesas, equilibrio, estiramentos, adestramento de pé, pausa na oficina, ximnasia da mañá e respiración tranquila, coa jam band tocando se queres. Sen ximnasio.",
+  "examples": [
+    "Imos facer ximnasia na cadeira",
+    "Ximnasia da mañá con funk",
+    "Pausa na oficina",
+    "Sorpréndeme cun adestramento",
+    "Canto adestrei esta semana?",
+    "Respiración cadrada"
+  ],
+  "tags": [
+    "breathing",
+    "emkay",
+    "exercise",
+    "fitness",
+    "health",
+    "music",
+    "seniors",
+    "stretching",
+    "wellbeing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

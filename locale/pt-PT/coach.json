@@ -1,0 +1,404 @@
+{
+  "routines": {
+    "chair": {
+      "name": "ginástica na cadeira",
+      "names": [
+        "exercícios na cadeira",
+        "exercícios sentado",
+        "ginástica sentado",
+        "exercícios numa cadeira"
+      ],
+      "needs": "Precisa de uma cadeira firme, sem rodas.",
+      "intro": "Um treino suave sentado numa cadeira, cerca de cinco minutos.",
+      "outro": "Essa foi a ginástica na cadeira. Muito bem!"
+    },
+    "band": {
+      "name": "exercícios com elástico",
+      "names": [
+        "elástico",
+        "faixa elástica",
+        "elástico de treino",
+        "exercícios com faixa"
+      ],
+      "needs": "Precisa de uma cadeira e de um elástico de treino. Segure-o um pouco esticado, nunca tanto que doa.",
+      "intro": "Força para braços, ombros e costas, sentado.",
+      "outro": "Esses foram os exercícios com elástico. Muito bem!"
+    },
+    "dumbbells": {
+      "name": "exercícios com pesos",
+      "names": [
+        "pesos",
+        "halteres",
+        "exercícios com halteres",
+        "garrafas de água"
+      ],
+      "needs": "Precisa de uma cadeira e de dois halteres leves. Duas garrafas de água também servem.",
+      "intro": "Força para braços e ombros, sentado.",
+      "outro": "Esses foram os exercícios com pesos. Muito bem!"
+    },
+    "balance": {
+      "name": "exercícios de equilíbrio",
+      "names": [
+        "equilíbrio",
+        "treino de equilíbrio",
+        "exercícios em pé",
+        "exercícios de pé"
+      ],
+      "needs": "Fique atrás de uma cadeira firme e segure-se ao encosto o tempo todo.",
+      "intro": "Equilíbrio e pernas fortes, em pé junto a uma cadeira.",
+      "outro": "Esses foram os exercícios de equilíbrio. Muito bem!"
+    },
+    "stretching": {
+      "name": "alongamentos",
+      "names": [
+        "alongar",
+        "exercícios de alongamento",
+        "relaxamento"
+      ],
+      "needs": "Precisa de uma cadeira.",
+      "intro": "Alongamentos suaves. Vá só até onde se sentir bem, e continue a respirar.",
+      "outro": "Esses foram os alongamentos. Muito bem!"
+    },
+    "office_break": {
+      "name": "pausa no escritório",
+      "names": [
+        "exercícios de escritório",
+        "exercícios na secretária",
+        "exercícios na mesa",
+        "pausa ativa",
+        "pausa do trabalho"
+      ],
+      "needs": "",
+      "intro": "Uma pausa curta de estar sentado, aí mesmo onde está.",
+      "outro": "De volta ao trabalho, um pouco mais solto. Muito bem!"
+    },
+    "standing": {
+      "name": "treino em pé",
+      "names": [
+        "exercícios em pé sem cadeira",
+        "treino sem cadeira",
+        "exercícios sem cadeira"
+      ],
+      "needs": "Precisa de algum espaço e de uma parede livre.",
+      "intro": "Um treino em pé, para pernas, braços e equilíbrio.",
+      "outro": "Esse foi o treino em pé. Muito bem!"
+    },
+    "morning": {
+      "name": "ginástica da manhã",
+      "names": [
+        "exercícios da manhã",
+        "ginástica matinal",
+        "treino da manhã",
+        "exercícios para acordar"
+      ],
+      "needs": "",
+      "intro": "Alguns minutos para acordar o corpo.",
+      "outro": "Bom dia! Agora está pronto para o dia."
+    },
+    "calm_breathing": {
+      "name": "respiração calma",
+      "names": [
+        "respiração relaxante",
+        "respiração calmante",
+        "expiração longa"
+      ],
+      "needs": "",
+      "intro": "Expirar durante mais tempo do que inspira acalma. Inspire em quatro, expire em seis.",
+      "outro": "Sinta como está calmo agora. Muito bem."
+    },
+    "box_breathing": {
+      "name": "respiração quadrada",
+      "names": [
+        "respiração em caixa",
+        "box breathing",
+        "respiração em quadrado"
+      ],
+      "needs": "",
+      "intro": "Quatro lados de quatro: inspire em quatro, segure quatro, expire em quatro, segure quatro. Boa para a concentração.",
+      "outro": "Essa foi a respiração quadrada. Muito bem."
+    },
+    "sleep_breathing": {
+      "name": "respiração quatro sete oito",
+      "names": [
+        "4 7 8",
+        "quatro sete oito",
+        "respiração para dormir"
+      ],
+      "needs": "",
+      "intro": "Inspire em quatro, segure em sete, expire em oito. Uma forma calma de adormecer. Se for difícil segurar, segure menos tempo.",
+      "outro": "Essa foi a respiração quatro sete oito. Durma bem."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "marcha",
+      "how": [
+        "Sente-se direito, um pouco afastado do encosto.",
+        "Levante um joelho e depois o outro, como se marchasse."
+      ]
+    },
+    "arm_raise": {
+      "name": "braços para cima",
+      "how": [
+        "Deixe os braços caídos ao lado do corpo.",
+        "Levante-os acima da cabeça e baixe-os devagar."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "encolher os ombros",
+      "how": [
+        "Suba os ombros em direção às orelhas.",
+        "Depois deixe-os cair e relaxe."
+      ]
+    },
+    "knee_extension": {
+      "name": "esticar a perna",
+      "how": [
+        "Estique uma perna à sua frente, mantenha-a um momento e baixe-a."
+      ]
+    },
+    "heel_toe": {
+      "name": "calcanhares e pontas",
+      "how": [
+        "Mantenha os pés no chão.",
+        "Levante as pontas dos pés e depois os calcanhares, alternando."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "levantar",
+      "how": [
+        "Sente-se na beira da cadeira, com os pés um pouco afastados.",
+        "Incline-se para a frente e levante-se com os braços esticados à frente.",
+        "Depois sente-se devagar. Use as mãos se precisar."
+      ]
+    },
+    "band_row": {
+      "name": "remada",
+      "how": [
+        "Passe o elástico à volta dos pés e segure uma ponta em cada mão.",
+        "Puxe as mãos para as costelas, com os cotovelos junto ao corpo.",
+        "Depois volte a esticar os braços para a frente."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "abrir o elástico",
+      "how": [
+        "Segure o elástico à frente do peito com as duas mãos.",
+        "Afaste as mãos para os lados e volte a juntá-las."
+      ]
+    },
+    "band_curl": {
+      "name": "flexão dos braços",
+      "how": [
+        "Pise o meio do elástico e segure as pontas.",
+        "Com os cotovelos junto ao corpo, dobre os braços e leve as mãos aos ombros.",
+        "Baixe-as devagar."
+      ]
+    },
+    "band_side_raise": {
+      "name": "elevação lateral",
+      "how": [
+        "Pise o elástico e segure as pontas, braços em baixo.",
+        "Levante os braços para os lados até à altura dos ombros, e baixe."
+      ]
+    },
+    "heel_raise": {
+      "name": "pontas dos pés",
+      "how": [
+        "Segure-se à cadeira.",
+        "Suba nas pontas dos pés e baixe os calcanhares devagar."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "perna para trás",
+      "how": [
+        "Segure-se à cadeira e fique direito.",
+        "Levante uma perna esticada para trás, sem se inclinar para a frente, e baixe-a."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "perna para o lado",
+      "how": [
+        "Segure-se à cadeira e fique direito.",
+        "Levante uma perna para o lado e baixe-a."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "numa perna só",
+      "how": [
+        "Segure-se à cadeira.",
+        "Levante um pé do chão e fique na outra perna."
+      ]
+    },
+    "db_curl": {
+      "name": "flexão dos braços",
+      "how": [
+        "Segure um peso em cada mão, braços em baixo.",
+        "Com os cotovelos junto ao corpo, leve os pesos aos ombros e baixe-os devagar."
+      ]
+    },
+    "db_press": {
+      "name": "empurrar para cima",
+      "how": [
+        "Segure os pesos à altura dos ombros.",
+        "Empurre-os acima da cabeça e traga-os de volta aos ombros."
+      ]
+    },
+    "db_side_raise": {
+      "name": "elevação lateral",
+      "how": [
+        "Segure os pesos ao lado do corpo.",
+        "Levante os braços para os lados até à altura dos ombros, e baixe."
+      ]
+    },
+    "db_front_raise": {
+      "name": "elevação frontal",
+      "how": [
+        "Segure os pesos ao lado do corpo.",
+        "Levante os braços esticados à sua frente até à altura dos ombros, e baixe."
+      ]
+    },
+    "neck_stretch": {
+      "name": "alongar o pescoço",
+      "how": [
+        "Sente-se direito, com os ombros relaxados.",
+        "Deixe a cabeça cair para um lado, a orelha em direção ao ombro."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "alongar o ombro",
+      "how": [
+        "Passe um braço à frente do peito.",
+        "Segure-o suavemente com a outra mão, logo acima do cotovelo."
+      ]
+    },
+    "overhead_reach": {
+      "name": "esticar para cima",
+      "how": [
+        "Levante os dois braços acima da cabeça e estique-se em direção ao teto."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "parte de trás da perna",
+      "how": [
+        "Sente-se na beira da cadeira e estique uma perna, com o calcanhar no chão.",
+        "Fique direito e incline-se um pouco para a frente a partir da anca."
+      ]
+    },
+    "calf_stretch": {
+      "name": "alongar a barriga da perna",
+      "how": [
+        "Segure-se à cadeira.",
+        "Dê um passo atrás com um pé, perna esticada e calcanhar no chão, e dobre o joelho da frente."
+      ]
+    },
+    "march_in_place": {
+      "name": "marcha no lugar",
+      "how": [
+        "Fique direito.",
+        "Levante os joelhos alternadamente e balance os braços."
+      ]
+    },
+    "reach_up": {
+      "name": "tocar o céu",
+      "how": [
+        "Fique em pé com os braços em baixo.",
+        "Estique os dois braços bem alto e baixe-os."
+      ]
+    },
+    "side_bend": {
+      "name": "inclinação lateral",
+      "how": [
+        "Fique em pé com os pés afastados.",
+        "Leve um braço por cima da cabeça e incline-se para o lado, depois volte."
+      ]
+    },
+    "squat": {
+      "name": "agachamentos",
+      "how": [
+        "Fique em pé com os pés um pouco afastados.",
+        "Leve a anca para trás e dobre os joelhos, como se fosse sentar-se, e volte a subir."
+      ]
+    },
+    "wall_pushup": {
+      "name": "flexões na parede",
+      "how": [
+        "Fique a um braço de distância de uma parede, com as mãos apoiadas à altura dos ombros.",
+        "Dobre os cotovelos e aproxime o peito da parede, depois empurre para trás."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Mexa-se com calma, e pare se algo doer ou se ficar tonto.",
+    "first": "Primeiro: {name}.",
+    "next": "Agora: {name}.",
+    "last": "E o último: {name}.",
+    "go": [
+      "Vamos lá.",
+      "Vamos.",
+      "Começamos."
+    ],
+    "times": "{count} vezes.",
+    "times_each_side": "{count} vezes de cada lado.",
+    "hold_for": "Mantenha {count} segundos.",
+    "relax": "E relaxe.",
+    "other_side": "Agora o outro lado.",
+    "rest": [
+      "Descanse um momento.",
+      "Sacuda o corpo e descanse um pouco.",
+      "Respire e descanse um momento."
+    ],
+    "breathe_in": "Inspire.",
+    "breathe_out": "Expire.",
+    "hold_full": "Segure o ar.",
+    "hold_empty": "Segure.",
+    "round": "Ronda {count}.",
+    "breathing_start": "Sente-se confortável, com os ombros relaxados. Vamos começar.",
+    "stopped": "Está bem, paramos por aqui.",
+    "which": "O que lhe apetece? {list}",
+    "which_breathing": "Que exercício de respiração? {list}",
+    "list": "Posso guiá-lo em {list}.",
+    "or": "ou",
+    "and": "e",
+    "unknown": "Não percebi qual. Peça outra vez quando quiser.",
+    "busy": "Estamos a meio de um treino. Diga pare se quiser terminar.",
+    "paused": "Pausa. Diga continuar quando estiver pronto.",
+    "continue": "Vamos continuar.",
+    "skipped": "Está bem, saltamos este.",
+    "again": "Está bem, mais uma vez.",
+    "left_reps": "Faltam {count} neste.",
+    "left_exercises": "Depois faltam {count} exercícios.",
+    "left_last": "Este é o último exercício.",
+    "left_breaths": "Faltam {count} rondas.",
+    "no_music": "Não consegui pôr a música. A jam band está instalada?",
+    "last_rep": [
+      "A última!",
+      "E a última!"
+    ],
+    "halfway": [
+      "A meio!",
+      "Já vamos a meio!"
+    ],
+    "music_ask": "Quer música: {list}, ou sem música?",
+    "music_on": "Música: {name}.",
+    "music_off": "Sem música.",
+    "music_louder": "Um pouco mais alto.",
+    "music_quieter": "Um pouco mais baixo.",
+    "week_first": "É o seu primeiro treino desta semana.",
+    "week_count": "São {count} treinos esta semana.",
+    "streak": "{count} dias seguidos. Continue assim!",
+    "stats": "Esta semana treinou {count} vezes, cerca de {minutes} minutos.",
+    "stats_none": "Ainda não treinou comigo esta semana. Diga vamos treinar quando estiver pronto.",
+    "stats_total": "{count} vezes no total.",
+    "cooldown_ask": "Terminamos com um minuto de respiração calma?",
+    "surprise": "Que tal {name}?",
+    "reminder": "Hora de se mexer um pouco! Fazemos {name}?",
+    "ok_later": "Está bem, talvez mais tarde."
+  },
+  "music": {
+    "piano": "piano de ginástica",
+    "radio": "ginástica da rádio",
+    "funk": "funk",
+    "jazz": "jazz"
+  }
+}

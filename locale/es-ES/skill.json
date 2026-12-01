@@ -1,0 +1,30 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Entrenador",
+  "description": "Ejercicios en casa, guiados por voz y con imágenes animadas: gimnasia en silla, banda elástica, pesas, equilibrio, estiramientos, entrenamiento de pie, pausa de oficina, gimnasia de la mañana y respiración tranquila, con la jam band tocando si quieres. Sin gimnasio.",
+  "examples": [
+    "Vamos a hacer gimnasia en silla",
+    "Gimnasia de la mañana con funk",
+    "Pausa de oficina",
+    "Sorpréndeme con un entrenamiento",
+    "¿Cuánto he entrenado esta semana?",
+    "Respiración cuadrada"
+  ],
+  "tags": [
+    "breathing",
+    "emkay",
+    "exercise",
+    "fitness",
+    "health",
+    "music",
+    "seniors",
+    "stretching",
+    "wellbeing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

@@ -1,0 +1,30 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Trainingscoach",
+  "description": "Übungen zu Hause, mit Stimme angeleitet und mit bewegten Bildern: Stuhlgymnastik, Fitnessband, Hanteln, Gleichgewicht, Dehnen, Training im Stehen, Büropause, Morgengymnastik und ruhiges Atmen – auf Wunsch spielt die Jam-Band mit. Kein Fitnessstudio nötig.",
+  "examples": [
+    "Lass uns Stuhlgymnastik machen",
+    "Morgengymnastik mit Funk",
+    "Büropause",
+    "Überrasch mich mit einem Training",
+    "Wie viel habe ich diese Woche trainiert?",
+    "Box-Atmung"
+  ],
+  "tags": [
+    "breathing",
+    "emkay",
+    "exercise",
+    "fitness",
+    "health",
+    "music",
+    "seniors",
+    "stretching",
+    "wellbeing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

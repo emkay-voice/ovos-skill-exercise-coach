@@ -1,0 +1,30 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Entrenador",
+  "description": "Exercicis a casa, guiats per la veu i amb imatges animades: gimnàstica a la cadira, goma, peses, equilibri, estiraments, entrenament dret, pausa a l'oficina, gimnàstica del matí i respiració tranquil·la, amb la jam band tocant si vols. Sense gimnàs.",
+  "examples": [
+    "Fem gimnàstica a la cadira",
+    "Gimnàstica del matí amb funk",
+    "Pausa a l'oficina",
+    "Sorprèn-me amb un entrenament",
+    "Quant he entrenat aquesta setmana?",
+    "Respiració quadrada"
+  ],
+  "tags": [
+    "breathing",
+    "emkay",
+    "exercise",
+    "fitness",
+    "health",
+    "music",
+    "seniors",
+    "stretching",
+    "wellbeing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

@@ -1,0 +1,30 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Trainingscoach",
+  "description": "Oefeningen thuis, begeleid met je stem en met bewegende plaatjes: stoelgymnastiek, elastiek, gewichten, evenwicht, rekken, staande training, kantoorpauze, ochtendgymnastiek en rustige ademhaling, met de jamband erbij als je wilt. Geen sportschool nodig.",
+  "examples": [
+    "Laten we stoelgymnastiek doen",
+    "Ochtendgymnastiek met funk",
+    "Kantoorpauze",
+    "Verras me met een training",
+    "Hoeveel heb ik deze week getraind?",
+    "Vierkantsademhaling"
+  ],
+  "tags": [
+    "breathing",
+    "emkay",
+    "exercise",
+    "fitness",
+    "health",
+    "music",
+    "seniors",
+    "stretching",
+    "wellbeing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

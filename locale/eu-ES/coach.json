@@ -1,0 +1,401 @@
+{
+  "routines": {
+    "chair": {
+      "name": "aulkiko gimnasia",
+      "names": [
+        "aulkiko ariketak",
+        "eserita egiteko ariketak",
+        "eserita gimnasia",
+        "aulkian ariketak"
+      ],
+      "needs": "Gurpilik gabeko aulki sendo bat behar duzu.",
+      "intro": "Aulki batean eserita egiteko entrenamendu lasaia, bost minutu inguru.",
+      "outro": "Hori izan da aulkiko gimnasia. Oso ondo!"
+    },
+    "band": {
+      "name": "goma elastikoarekin ariketak",
+      "names": [
+        "goma elastikoa",
+        "banda elastikoa",
+        "gomarekin ariketak",
+        "goma"
+      ],
+      "needs": "Aulki bat eta entrenatzeko goma elastiko bat behar dituzu. Eutsi pixka bat tenkatuta, inoiz ez min ematen duen arte.",
+      "intro": "Indarra besoentzat, sorbaldentzat eta bizkarrarentzat, eserita.",
+      "outro": "Horiek izan dira gomarekin ariketak. Oso ondo!"
+    },
+    "dumbbells": {
+      "name": "pisuekin ariketak",
+      "names": [
+        "pisuak",
+        "haltereak",
+        "haltereekin ariketak",
+        "ur botilak"
+      ],
+      "needs": "Aulki bat eta bi haltere arin behar dituzu. Bi ur botilak ere balio dute.",
+      "intro": "Indarra besoentzat eta sorbaldentzat, eserita.",
+      "outro": "Horiek izan dira pisuekin ariketak. Oso ondo!"
+    },
+    "balance": {
+      "name": "oreka ariketak",
+      "names": [
+        "oreka",
+        "oreka entrenamendua",
+        "zutik egiteko ariketak"
+      ],
+      "needs": "Jarri aulki sendo baten atzean eta heldu bizkarralditik denbora guztian.",
+      "intro": "Oreka eta hanka sendoak, aulki baten ondoan zutik.",
+      "outro": "Horiek izan dira oreka ariketak. Oso ondo!"
+    },
+    "stretching": {
+      "name": "luzaketak",
+      "names": [
+        "luzatu",
+        "luzaketa ariketak",
+        "lasaitzeko ariketak"
+      ],
+      "needs": "Aulki bat behar duzu.",
+      "intro": "Luzaketa leunak. Joan ondo sentitzen zaren arte bakarrik, eta jarraitu arnasa hartzen.",
+      "outro": "Horiek izan dira luzaketak. Oso ondo!"
+    },
+    "office_break": {
+      "name": "bulegoko atsedenaldia",
+      "names": [
+        "bulegoko ariketak",
+        "mahaian ariketak",
+        "atsedenaldi aktiboa",
+        "laneko atsedenaldia"
+      ],
+      "needs": "",
+      "intro": "Eserita egotetik atsedenaldi labur bat, zauden tokian bertan.",
+      "outro": "Lanera bueltan, pixka bat arinago. Oso ondo!"
+    },
+    "standing": {
+      "name": "zutik entrenamendua",
+      "names": [
+        "zutik ariketak aulkirik gabe",
+        "aulkirik gabeko entrenamendua",
+        "aulkirik gabeko ariketak"
+      ],
+      "needs": "Leku pixka bat eta horma libre bat behar dituzu.",
+      "intro": "Zutik egiteko entrenamendua, hanketarako, besoetarako eta orekarako.",
+      "outro": "Hori izan da zutik entrenamendua. Oso ondo!"
+    },
+    "morning": {
+      "name": "goizeko gimnasia",
+      "names": [
+        "goizeko ariketak",
+        "goizeko entrenamendua",
+        "esnatzeko ariketak"
+      ],
+      "needs": "",
+      "intro": "Minutu batzuk gorputza esnatzeko.",
+      "outro": "Egun on! Prest zaude egunerako."
+    },
+    "calm_breathing": {
+      "name": "arnasketa lasaia",
+      "names": [
+        "arnasketa lasaigarria",
+        "erlaxatzeko arnasketa",
+        "arnasa luze botatzea"
+      ],
+      "needs": "",
+      "intro": "Arnasa hartzen duzuna baino luzaroago botatzeak lasaitu egiten zaitu. Hartu laura arte, bota seira arte.",
+      "outro": "Sumatu zein lasai zauden orain. Oso ondo."
+    },
+    "box_breathing": {
+      "name": "arnasketa karratua",
+      "names": [
+        "kutxa arnasketa",
+        "box breathing",
+        "karratu arnasketa"
+      ],
+      "needs": "",
+      "intro": "Lau aldeko lau: hartu laura arte, eutsi lau, bota laura arte, eutsi lau. Ona kontzentratzeko.",
+      "outro": "Hori izan da arnasketa karratua. Oso ondo."
+    },
+    "sleep_breathing": {
+      "name": "lau zazpi zortzi arnasketa",
+      "names": [
+        "4 7 8",
+        "lau zazpi zortzi",
+        "lo egiteko arnasketa"
+      ],
+      "needs": "",
+      "intro": "Hartu laura arte, eutsi zazpira arte, bota zortzira arte. Lo hartzeko modu lasaia. Eustea zaila bada, eutsi laburrago.",
+      "outro": "Hori izan da lau zazpi zortzi arnasketa. Lo ona izan."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "martxa",
+      "how": [
+        "Eseri zuzen, bizkarralditik pixka bat urrun.",
+        "Altxatu belaun bat, eta gero bestea, martxan bazoaz bezala."
+      ]
+    },
+    "arm_raise": {
+      "name": "besoak gora",
+      "how": [
+        "Utzi besoak alboetan zintzilik.",
+        "Altxatu buru gainetik eta jaitsi poliki."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "sorbaldak altxatu",
+      "how": [
+        "Altxatu sorbaldak belarrietarantz.",
+        "Gero utzi erortzen eta erlaxatu."
+      ]
+    },
+    "knee_extension": {
+      "name": "hanka luzatu",
+      "how": [
+        "Luzatu hanka bat aurrera, eutsi une batez eta jaitsi."
+      ]
+    },
+    "heel_toe": {
+      "name": "orpoak eta puntak",
+      "how": [
+        "Mantendu oinak lurrean.",
+        "Altxatu behatzak eta gero orpoak, txandaka."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "altxatu",
+      "how": [
+        "Eseri aulkiaren ertzean, oinak pixka bat bereizita.",
+        "Makurtu aurrera eta altxatu, besoak aurrera luzatuta.",
+        "Gero eseri berriro poliki. Erabili eskuak behar baduzu."
+      ]
+    },
+    "band_row": {
+      "name": "arraun",
+      "how": [
+        "Pasatu goma oinetatik eta heldu mutur bat esku bakoitzean.",
+        "Ekarri eskuak saihetsetara, ukondoak gorputzetik gertu.",
+        "Gero luzatu berriro besoak aurrera."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "goma zabaldu",
+      "how": [
+        "Heldu goma bularraren aurrean bi eskuekin.",
+        "Zabaldu eskuak alboetara eta elkartu berriro."
+      ]
+    },
+    "band_curl": {
+      "name": "besoak tolestu",
+      "how": [
+        "Zapaldu gomaren erdia eta heldu muturretatik.",
+        "Ukondoak gorputzari itsatsita, tolestu besoak eskuak sorbaldetara eramateko.",
+        "Jaitsi poliki."
+      ]
+    },
+    "band_side_raise": {
+      "name": "alboko altxaldia",
+      "how": [
+        "Zapaldu goma eta heldu muturretatik, besoak behean.",
+        "Altxatu besoak alboetara sorbalden altueraraino, eta jaitsi."
+      ]
+    },
+    "heel_raise": {
+      "name": "behatz puntetan",
+      "how": [
+        "Heldu aulkiari.",
+        "Jarri behatz puntetan eta jaitsi orpoak poliki."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "hanka atzera",
+      "how": [
+        "Heldu aulkiari eta jarri zuzen.",
+        "Altxatu hanka bat luzatuta atzera, aurrera makurtu gabe, eta jaitsi."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "hanka albora",
+      "how": [
+        "Heldu aulkiari eta jarri zuzen.",
+        "Altxatu hanka bat albora eta jaitsi."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "hanka batean",
+      "how": [
+        "Heldu aulkiari.",
+        "Altxatu oin bat lurretik eta egon beste hankan."
+      ]
+    },
+    "db_curl": {
+      "name": "besoak tolestu",
+      "how": [
+        "Heldu pisu bat esku bakoitzean, besoak behean.",
+        "Ukondoak gorputzari itsatsita, igo pisuak sorbaldetara eta jaitsi poliki."
+      ]
+    },
+    "db_press": {
+      "name": "gora bultzatu",
+      "how": [
+        "Heldu pisuak sorbalden altueran.",
+        "Bultzatu buru gainetik eta ekarri berriro sorbaldetara."
+      ]
+    },
+    "db_side_raise": {
+      "name": "alboko altxaldia",
+      "how": [
+        "Heldu pisuak alboetan.",
+        "Altxatu besoak alboetara sorbalden altueraraino, eta jaitsi."
+      ]
+    },
+    "db_front_raise": {
+      "name": "aurreko altxaldia",
+      "how": [
+        "Heldu pisuak alboetan.",
+        "Altxatu besoak luzatuta aurrera sorbalden altueraraino, eta jaitsi."
+      ]
+    },
+    "neck_stretch": {
+      "name": "lepoa luzatu",
+      "how": [
+        "Eseri zuzen, sorbaldak lasai.",
+        "Utzi burua alde batera erortzen, belarria sorbaldarantz."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "sorbalda luzatu",
+      "how": [
+        "Pasatu beso bat bularraren aurretik.",
+        "Heldu leunki beste eskuarekin, ukondoaren gainetik."
+      ]
+    },
+    "overhead_reach": {
+      "name": "gora luzatu",
+      "how": [
+        "Altxatu bi besoak buru gainetik eta luzatu sabairantz."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "hankaren atzealdea",
+      "how": [
+        "Eseri aulkiaren ertzean eta luzatu hanka bat, orpoa lurrean.",
+        "Egon zuzen eta makurtu pixka bat aurrera aldakatik."
+      ]
+    },
+    "calf_stretch": {
+      "name": "bernazpia luzatu",
+      "how": [
+        "Heldu aulkiari.",
+        "Eraman oin bat urrats bat atzera, hanka luzatuta eta orpoa lurrean, eta tolestu aurreko belauna."
+      ]
+    },
+    "march_in_place": {
+      "name": "martxa tokian bertan",
+      "how": [
+        "Jarri zuzen.",
+        "Altxatu belaunak txandaka eta mugitu besoak."
+      ]
+    },
+    "reach_up": {
+      "name": "zerua ukitu",
+      "how": [
+        "Egon zutik besoak behean.",
+        "Luzatu bi besoak goraino eta jaitsi."
+      ]
+    },
+    "side_bend": {
+      "name": "alboko makurdura",
+      "how": [
+        "Egon zutik oinak bereizita.",
+        "Pasatu beso bat buru gainetik eta makurtu albora, gero itzuli gora."
+      ]
+    },
+    "squat": {
+      "name": "kokorikoak",
+      "how": [
+        "Egon zutik oinak pixka bat bereizita.",
+        "Eraman aldakak atzera eta tolestu belaunak, aulki batean eseriko bazina bezala, eta igo berriro."
+      ]
+    },
+    "wall_pushup": {
+      "name": "hormako besaburuak",
+      "how": [
+        "Jarri horma batetik beso baten distantziara, eskuak bertan sorbalden altueran.",
+        "Tolestu ukondoak eta hurbildu bularra hormara, gero bultzatu atzera."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Mugitu leunki, eta gelditu zerbaitek min ematen badizu edo zorabiatzen bazara.",
+    "first": "Lehenik: {name}.",
+    "next": "Orain: {name}.",
+    "last": "Eta azkena: {name}.",
+    "go": [
+      "Goazen!",
+      "Aurrera.",
+      "Hasiko gara."
+    ],
+    "times": "{count} aldiz.",
+    "times_each_side": "{count} aldiz alde bakoitzean.",
+    "hold_for": "Eutsi {count} segundoz.",
+    "relax": "Eta lasai.",
+    "other_side": "Orain beste aldea.",
+    "rest": [
+      "Atseden hartu une batez.",
+      "Astindu pixka bat eta atseden hartu.",
+      "Arnasa hartu eta atseden pixka bat."
+    ],
+    "breathe_in": "Arnasa hartu.",
+    "breathe_out": "Arnasa bota.",
+    "hold_full": "Eutsi arnasari.",
+    "hold_empty": "Eutsi.",
+    "round": "{count}. txanda.",
+    "breathing_start": "Eseri eroso, sorbaldak lasai. Hasiko gara.",
+    "stopped": "Ados, hemen utziko dugu.",
+    "which": "Zer egin nahi duzu? {list}",
+    "which_breathing": "Zein arnasketa ariketa? {list}",
+    "list": "Hauetan gida zaitzaket: {list}.",
+    "or": "edo",
+    "and": "eta",
+    "unknown": "Ez dut ulertu zein. Galdetu berriro prest zaudenean.",
+    "busy": "Entrenamendu baten erdian gaude. Esan gelditu amaitu nahi baduzu.",
+    "paused": "Etenaldia. Esan jarraitu prest zaudenean.",
+    "continue": "Jarraituko dugu.",
+    "skipped": "Ados, hau saltatuko dugu.",
+    "again": "Ados, beste behin.",
+    "left_reps": "{count} falta dira honetan.",
+    "left_exercises": "Gero {count} ariketa falta dira.",
+    "left_last": "Hau da azken ariketa.",
+    "left_breaths": "{count} txanda falta dira.",
+    "no_music": "Ezin izan dut musika jarri. Jam band instalatuta dago?",
+    "last_rep": [
+      "Azkena!",
+      "Eta azkena!"
+    ],
+    "halfway": [
+      "Erdira!",
+      "Erdia eginda!"
+    ],
+    "music_ask": "Musika nahi duzu: {list}, edo musikarik ez?",
+    "music_on": "Musika: {name}.",
+    "music_off": "Musikarik ez.",
+    "music_louder": "Pixka bat altuago.",
+    "music_quieter": "Pixka bat baxuago.",
+    "week_first": "Aste honetako zure lehen entrenamendua da.",
+    "week_count": "{count} entrenamendu aste honetan.",
+    "streak": "{count} egun jarraian. Jarraitu horrela!",
+    "stats": "Aste honetan {count} aldiz egin duzu ariketa, {minutes} minutu inguru.",
+    "stats_none": "Aste honetan ez duzu oraindik nirekin ariketarik egin. Esan egin dezagun ariketa prest zaudenean.",
+    "stats_total": "{count} aldiz guztira.",
+    "cooldown_ask": "Arnasketa lasaiko minutu batekin amaituko dugu?",
+    "surprise": "Zer iruditzen zaizu {name}?",
+    "reminder": "Pixka bat mugitzeko ordua da! {name} egingo dugu?",
+    "ok_later": "Ados, beharbada geroago."
+  },
+  "music": {
+    "piano": "gimnasia pianoa",
+    "radio": "irratiko gimnasia",
+    "funk": "funk",
+    "jazz": "jazz"
+  }
+}

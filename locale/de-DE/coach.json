@@ -1,0 +1,412 @@
+{
+  "routines": {
+    "chair": {
+      "name": "Stuhlgymnastik",
+      "names": [
+        "Stuhlübungen",
+        "Übungen auf dem Stuhl",
+        "Übungen im Sitzen",
+        "Sitzgymnastik",
+        "Stuhltraining"
+      ],
+      "needs": "Du brauchst einen stabilen Stuhl ohne Rollen.",
+      "intro": "Ein ruhiges Training auf einem Stuhl, etwa fünf Minuten.",
+      "outro": "Das war die Stuhlgymnastik. Gut gemacht!"
+    },
+    "band": {
+      "name": "Übungen mit dem Band",
+      "names": [
+        "Bandübungen",
+        "Theraband",
+        "Fitnessband",
+        "Gymnastikband",
+        "Übungen mit Band",
+        "Widerstandsband"
+      ],
+      "needs": "Du brauchst einen Stuhl und ein Fitnessband. Halte es leicht gespannt, aber nie so fest, dass es wehtut.",
+      "intro": "Kraft für Arme, Schultern und Rücken, im Sitzen.",
+      "outro": "Das waren die Bandübungen. Gut gemacht!"
+    },
+    "dumbbells": {
+      "name": "Hantelübungen",
+      "names": [
+        "Hanteln",
+        "Kurzhanteln",
+        "Übungen mit Hanteln",
+        "Training mit Gewichten",
+        "Wasserflaschen"
+      ],
+      "needs": "Du brauchst einen Stuhl und zwei leichte Hanteln. Zwei Wasserflaschen gehen auch.",
+      "intro": "Kraft für Arme und Schultern, im Sitzen.",
+      "outro": "Das waren die Hantelübungen. Gut gemacht!"
+    },
+    "balance": {
+      "name": "Gleichgewichtsübungen",
+      "names": [
+        "Balanceübungen",
+        "Gleichgewichtstraining",
+        "Balancetraining",
+        "Übungen im Stehen"
+      ],
+      "needs": "Stell dich hinter einen stabilen Stuhl und halte dich die ganze Zeit an der Lehne fest.",
+      "intro": "Gleichgewicht und starke Beine, im Stehen am Stuhl.",
+      "outro": "Das waren die Gleichgewichtsübungen. Gut gemacht!"
+    },
+    "stretching": {
+      "name": "Dehnübungen",
+      "names": [
+        "Dehnen",
+        "Stretching",
+        "Dehnung",
+        "Abwärmen"
+      ],
+      "needs": "Du brauchst einen Stuhl.",
+      "intro": "Sanfte Dehnübungen. Geh nur so weit, wie es sich gut anfühlt, und atme weiter.",
+      "outro": "Das waren die Dehnübungen. Gut gemacht!"
+    },
+    "office_break": {
+      "name": "Büropause",
+      "names": [
+        "Büroübungen",
+        "Übungen am Schreibtisch",
+        "Schreibtischpause",
+        "Arbeitspause",
+        "Bewegungspause"
+      ],
+      "needs": "",
+      "intro": "Eine kurze Pause vom Sitzen, genau da, wo du bist.",
+      "outro": "Zurück an die Arbeit, ein bisschen lockerer. Gut gemacht!"
+    },
+    "standing": {
+      "name": "Training im Stehen",
+      "names": [
+        "Übungen im Stehen ohne Stuhl",
+        "Training ohne Stuhl",
+        "Übungen ohne Stuhl"
+      ],
+      "needs": "Du brauchst etwas Platz und eine freie Wand.",
+      "intro": "Ein Training im Stehen, für Beine, Arme und Gleichgewicht.",
+      "outro": "Das war das Training im Stehen. Gut gemacht!"
+    },
+    "morning": {
+      "name": "Morgengymnastik",
+      "names": [
+        "Morgentraining",
+        "Morgenübungen",
+        "Übungen zum Aufwachen",
+        "Morgensport"
+      ],
+      "needs": "",
+      "intro": "Ein paar Minuten, um den Körper aufzuwecken.",
+      "outro": "Guten Morgen! Jetzt bist du bereit für den Tag."
+    },
+    "calm_breathing": {
+      "name": "ruhiges Atmen",
+      "names": [
+        "ruhige Atmung",
+        "beruhigende Atmung",
+        "entspannendes Atmen",
+        "lange Ausatmung"
+      ],
+      "needs": "",
+      "intro": "Wenn du länger aus- als einatmest, kommst du zur Ruhe. Ein für vier, aus für sechs.",
+      "outro": "Spür, wie ruhig du jetzt bist. Gut gemacht."
+    },
+    "box_breathing": {
+      "name": "Box-Atmung",
+      "names": [
+        "Boxatmung",
+        "Box Atmung",
+        "Quadratatmung",
+        "box breathing"
+      ],
+      "needs": "",
+      "intro": "Vier Seiten zu je vier: ein für vier, halten für vier, aus für vier, halten für vier. Gut für die Konzentration.",
+      "outro": "Das war die Box-Atmung. Gut gemacht."
+    },
+    "sleep_breathing": {
+      "name": "Vier-sieben-acht-Atmung",
+      "names": [
+        "4 7 8",
+        "vier sieben acht",
+        "Atmung zum Einschlafen",
+        "Einschlafatmung"
+      ],
+      "needs": "",
+      "intro": "Ein für vier, Luft anhalten für sieben, aus für acht. Ein ruhiger Weg zum Einschlafen. Wenn das Anhalten schwerfällt, halte einfach kürzer.",
+      "outro": "Das war die Vier-sieben-acht-Atmung. Schlaf gut."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "Marschieren",
+      "how": [
+        "Setz dich aufrecht hin, etwas weg von der Lehne.",
+        "Heb ein Knie, dann das andere, als ob du marschierst."
+      ]
+    },
+    "arm_raise": {
+      "name": "Arme hoch",
+      "how": [
+        "Lass die Arme seitlich hängen.",
+        "Heb sie über den Kopf und senk sie langsam wieder."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "Schultern heben",
+      "how": [
+        "Zieh die Schultern hoch zu den Ohren.",
+        "Dann lass sie fallen und entspann dich."
+      ]
+    },
+    "knee_extension": {
+      "name": "Bein strecken",
+      "how": [
+        "Streck ein Bein nach vorn, halt es kurz und senk es wieder."
+      ]
+    },
+    "heel_toe": {
+      "name": "Ferse und Zehen",
+      "how": [
+        "Lass die Füße auf dem Boden.",
+        "Heb abwechselnd die Zehen und dann die Fersen."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "Aufstehen",
+      "how": [
+        "Setz dich vorn auf die Stuhlkante, die Füße etwas auseinander.",
+        "Lehn dich nach vorn und steh auf, die Arme nach vorn gestreckt.",
+        "Dann setz dich langsam wieder hin. Nimm die Hände zu Hilfe, wenn du sie brauchst."
+      ]
+    },
+    "band_row": {
+      "name": "Rudern",
+      "how": [
+        "Leg das Band um die Füße und halte in jeder Hand ein Ende.",
+        "Zieh die Hände zu den Rippen, die Ellbogen nah am Körper.",
+        "Dann streck die Arme wieder nach vorn."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "Auseinanderziehen",
+      "how": [
+        "Halte das Band mit beiden Händen vor der Brust.",
+        "Zieh die Hände zur Seite auseinander und wieder zusammen."
+      ]
+    },
+    "band_curl": {
+      "name": "Armbeugen",
+      "how": [
+        "Stell die Füße auf die Mitte des Bandes und halte die Enden.",
+        "Lass die Ellbogen an der Seite und beug die Arme, bis die Hände an den Schultern sind.",
+        "Senk sie langsam wieder."
+      ]
+    },
+    "band_side_raise": {
+      "name": "Seitheben",
+      "how": [
+        "Stell die Füße auf das Band und halte die Enden, Arme unten.",
+        "Heb die Arme seitlich bis auf Schulterhöhe und wieder runter."
+      ]
+    },
+    "heel_raise": {
+      "name": "Zehenstand",
+      "how": [
+        "Halt dich am Stuhl fest.",
+        "Geh auf die Zehenspitzen und senk die Fersen langsam wieder."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "Bein nach hinten",
+      "how": [
+        "Halt dich am Stuhl fest und steh aufrecht.",
+        "Heb ein Bein gestreckt nach hinten, ohne dich nach vorn zu lehnen, und senk es wieder."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "Bein zur Seite",
+      "how": [
+        "Halt dich am Stuhl fest und steh aufrecht.",
+        "Heb ein Bein zur Seite und senk es wieder."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "auf einem Bein stehen",
+      "how": [
+        "Halt dich am Stuhl fest.",
+        "Heb einen Fuß vom Boden und steh auf dem anderen Bein."
+      ]
+    },
+    "db_curl": {
+      "name": "Armbeugen",
+      "how": [
+        "Halte in jeder Hand ein Gewicht, die Arme unten.",
+        "Lass die Ellbogen an der Seite und heb die Gewichte zu den Schultern, dann senk sie langsam."
+      ]
+    },
+    "db_press": {
+      "name": "Drücken",
+      "how": [
+        "Halte die Gewichte an den Schultern.",
+        "Drück sie über den Kopf und senk sie wieder zu den Schultern."
+      ]
+    },
+    "db_side_raise": {
+      "name": "Seitheben",
+      "how": [
+        "Halte die Gewichte seitlich am Körper.",
+        "Heb die Arme seitlich bis auf Schulterhöhe und wieder runter."
+      ]
+    },
+    "db_front_raise": {
+      "name": "Frontheben",
+      "how": [
+        "Halte die Gewichte seitlich am Körper.",
+        "Heb die Arme gestreckt nach vorn bis auf Schulterhöhe und wieder runter."
+      ]
+    },
+    "neck_stretch": {
+      "name": "Nacken dehnen",
+      "how": [
+        "Sitz aufrecht, die Schultern locker.",
+        "Lass den Kopf zur Seite sinken, das Ohr zur Schulter."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "Schulter dehnen",
+      "how": [
+        "Führ einen Arm quer vor die Brust.",
+        "Halt ihn sanft mit der anderen Hand, knapp über dem Ellbogen."
+      ]
+    },
+    "overhead_reach": {
+      "name": "nach oben strecken",
+      "how": [
+        "Heb beide Arme über den Kopf und streck dich zur Decke."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "Beinrückseite",
+      "how": [
+        "Setz dich vorn auf die Stuhlkante und streck ein Bein aus, die Ferse auf dem Boden.",
+        "Sitz aufrecht und lehn dich aus der Hüfte etwas nach vorn."
+      ]
+    },
+    "calf_stretch": {
+      "name": "Wade dehnen",
+      "how": [
+        "Halt dich am Stuhl fest.",
+        "Mach mit einem Fuß einen Schritt nach hinten, das Bein gestreckt und die Ferse am Boden, und beug das vordere Knie."
+      ]
+    },
+    "march_in_place": {
+      "name": "auf der Stelle marschieren",
+      "how": [
+        "Steh aufrecht.",
+        "Heb die Knie abwechselnd und schwing die Arme mit."
+      ]
+    },
+    "reach_up": {
+      "name": "nach dem Himmel greifen",
+      "how": [
+        "Steh mit hängenden Armen.",
+        "Streck beide Arme hoch und nimm sie wieder runter."
+      ]
+    },
+    "side_bend": {
+      "name": "Seitbeuge",
+      "how": [
+        "Steh mit den Füßen etwas auseinander.",
+        "Streck einen Arm über den Kopf und neig dich zur Seite, dann komm wieder hoch."
+      ]
+    },
+    "squat": {
+      "name": "Kniebeugen",
+      "how": [
+        "Steh mit den Füßen etwas auseinander.",
+        "Schieb die Hüfte nach hinten und beug die Knie, als ob du dich auf einen Stuhl setzt, dann steh wieder auf."
+      ]
+    },
+    "wall_pushup": {
+      "name": "Liegestütze an der Wand",
+      "how": [
+        "Stell dich eine Armlänge vor eine Wand, die Hände auf Schulterhöhe daran.",
+        "Beug die Ellbogen und bring die Brust zur Wand, dann drück dich zurück."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Beweg dich sanft und hör auf, wenn etwas wehtut oder dir schwindlig wird.",
+    "first": "Zuerst: {name}.",
+    "next": "Jetzt: {name}.",
+    "last": "Und die letzte: {name}.",
+    "go": [
+      "Los geht's.",
+      "Auf geht's.",
+      "Und los."
+    ],
+    "times": "{count} Mal.",
+    "times_each_side": "{count} Mal auf jeder Seite.",
+    "hold_for": "Halte {count} Sekunden.",
+    "relax": "Und entspannen.",
+    "other_side": "Jetzt die andere Seite.",
+    "rest": [
+      "Ruh dich kurz aus.",
+      "Schüttel dich aus und ruh dich einen Moment aus.",
+      "Atme durch und ruh dich kurz aus."
+    ],
+    "breathe_in": "Einatmen.",
+    "breathe_out": "Ausatmen.",
+    "hold_full": "Luft anhalten.",
+    "hold_empty": "Halten.",
+    "round": "Runde {count}.",
+    "breathing_start": "Setz dich bequem hin, die Schultern locker. Fangen wir an.",
+    "stopped": "Okay, dann hören wir hier auf.",
+    "which": "Was möchtest du machen? {list}",
+    "which_breathing": "Welche Atemübung? {list}",
+    "list": "Ich kann dich durch {list} führen.",
+    "or": "oder",
+    "and": "und",
+    "unknown": "Ich habe nicht verstanden, welche du meinst. Frag einfach noch einmal, wenn du bereit bist.",
+    "busy": "Wir sind mitten in einem Training. Sag stopp, wenn du aufhören möchtest.",
+    "paused": "Pause. Sag weiter, wenn du bereit bist.",
+    "continue": "Machen wir weiter.",
+    "skipped": "Okay, die lassen wir aus.",
+    "again": "Okay, noch einmal.",
+    "left_reps": "Noch {count} bei dieser.",
+    "left_exercises": "Danach noch {count} Übungen.",
+    "left_last": "Das ist die letzte Übung.",
+    "left_breaths": "Noch {count} Runden.",
+    "no_music": "Ich konnte die Musik nicht starten. Ist die Jam-Band installiert?",
+    "last_rep": [
+      "Die letzte!",
+      "Und die letzte!"
+    ],
+    "halfway": [
+      "Halbzeit!",
+      "Die Hälfte geschafft!"
+    ],
+    "music_ask": "Möchtest du Musik dazu: {list}, oder keine Musik?",
+    "music_on": "Musik: {name}.",
+    "music_off": "Keine Musik mehr.",
+    "music_louder": "Etwas lauter.",
+    "music_quieter": "Etwas leiser.",
+    "week_first": "Das ist dein erstes Training diese Woche.",
+    "week_count": "Das sind {count} Trainings diese Woche.",
+    "streak": "{count} Tage hintereinander. Weiter so!",
+    "stats": "Diese Woche hast du {count} Mal trainiert, etwa {minutes} Minuten.",
+    "stats_none": "Du hast diese Woche noch nicht mit mir trainiert. Sag einfach lass uns trainieren, wenn du bereit bist.",
+    "stats_total": "{count} Mal insgesamt.",
+    "cooldown_ask": "Wollen wir mit einer Minute ruhigem Atmen abschließen?",
+    "surprise": "Wie wäre es mit {name}?",
+    "reminder": "Zeit für ein bisschen Bewegung! Wollen wir {name} machen?",
+    "ok_later": "Okay, dann vielleicht später."
+  },
+  "music": {
+    "piano": "Gymnastikklavier",
+    "radio": "Radiogymnastik",
+    "funk": "Funk",
+    "jazz": "Jazz"
+  }
+}

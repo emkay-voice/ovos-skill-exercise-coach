@@ -158,10 +158,17 @@ tempo fits the music's beat.
 
 ## Languages
 
-English and Danish. The routines, exercises and pictures are the same in
-every language; only `locale/<lang>/` is translated: `coach.json` (what the
-coach says), the intents, `routine.voc` and the control-panel strings. More
-of Emkay's languages are on the way.
+All of Emkay's languages: English, Danish, German, Spanish, French, Italian,
+Dutch, Portuguese (Portugal and Brazil), Catalan, Galician and Basque. English
+and Danish are written by hand; the others are machine translations to begin
+with – corrections from people who speak them are very welcome.
+
+The routines, exercises and pictures are the same in every language; only
+`locale/<lang>/` is translated: `coach.json` (what the coach says, and the
+names people use for each routine), the intents, the `.voc` files and the
+control-panel strings. The tests check that every language has every text,
+with the same `{name}`, `{count}` and `{list}` fields, and that every name
+finds its own routine.
 
 ## Where the exercises come from
 

@@ -1,0 +1,405 @@
+{
+  "routines": {
+    "chair": {
+      "name": "stoelgymnastiek",
+      "names": [
+        "stoeloefeningen",
+        "oefeningen op een stoel",
+        "zittende oefeningen",
+        "oefeningen op de stoel"
+      ],
+      "needs": "Je hebt een stevige stoel zonder wieltjes nodig.",
+      "intro": "Een rustige training op een stoel, ongeveer vijf minuten.",
+      "outro": "Dat was de stoelgymnastiek. Goed gedaan!"
+    },
+    "band": {
+      "name": "oefeningen met elastiek",
+      "names": [
+        "elastiek",
+        "weerstandsband",
+        "fitnesselastiek",
+        "elastiekoefeningen"
+      ],
+      "needs": "Je hebt een stoel en een fitnesselastiek nodig. Houd het een beetje strak, nooit zo strak dat het pijn doet.",
+      "intro": "Kracht voor armen, schouders en rug, zittend.",
+      "outro": "Dat waren de oefeningen met elastiek. Goed gedaan!"
+    },
+    "dumbbells": {
+      "name": "oefeningen met gewichten",
+      "names": [
+        "gewichten",
+        "dumbbells",
+        "halters",
+        "oefeningen met halters",
+        "waterflessen"
+      ],
+      "needs": "Je hebt een stoel en twee lichte gewichtjes nodig. Twee flessen water kan ook.",
+      "intro": "Kracht voor armen en schouders, zittend.",
+      "outro": "Dat waren de oefeningen met gewichten. Goed gedaan!"
+    },
+    "balance": {
+      "name": "evenwichtsoefeningen",
+      "names": [
+        "evenwicht",
+        "balansoefeningen",
+        "balanstraining",
+        "staande oefeningen"
+      ],
+      "needs": "Ga achter een stevige stoel staan en houd de rugleuning steeds vast.",
+      "intro": "Evenwicht en sterke benen, staand bij een stoel.",
+      "outro": "Dat waren de evenwichtsoefeningen. Goed gedaan!"
+    },
+    "stretching": {
+      "name": "rekoefeningen",
+      "names": [
+        "rekken",
+        "stretchen",
+        "uitrekken",
+        "cooling down"
+      ],
+      "needs": "Je hebt een stoel nodig.",
+      "intro": "Rustige rekoefeningen. Ga maar zo ver als prettig voelt, en blijf ademen.",
+      "outro": "Dat waren de rekoefeningen. Goed gedaan!"
+    },
+    "office_break": {
+      "name": "kantoorpauze",
+      "names": [
+        "kantooroefeningen",
+        "oefeningen aan het bureau",
+        "bureaupauze",
+        "beweegpauze",
+        "werkpauze"
+      ],
+      "needs": "",
+      "intro": "Een korte pauze van het zitten, gewoon waar je bent.",
+      "outro": "Weer aan het werk, iets losser. Goed gedaan!"
+    },
+    "standing": {
+      "name": "staande training",
+      "names": [
+        "staande oefeningen zonder stoel",
+        "training zonder stoel",
+        "oefeningen zonder stoel"
+      ],
+      "needs": "Je hebt wat ruimte en een vrije muur nodig.",
+      "intro": "Een training staand, voor benen, armen en evenwicht.",
+      "outro": "Dat was de staande training. Goed gedaan!"
+    },
+    "morning": {
+      "name": "ochtendgymnastiek",
+      "names": [
+        "ochtendoefeningen",
+        "ochtendtraining",
+        "wakker worden oefeningen"
+      ],
+      "needs": "",
+      "intro": "Een paar minuten om je lichaam wakker te maken.",
+      "outro": "Goedemorgen! Nu ben je klaar voor de dag."
+    },
+    "calm_breathing": {
+      "name": "rustige ademhaling",
+      "names": [
+        "kalmerende ademhaling",
+        "ontspannende ademhaling",
+        "lange uitademing"
+      ],
+      "needs": "",
+      "intro": "Langer uitademen dan inademen maakt je rustig. In op vier, uit op zes.",
+      "outro": "Voel hoe rustig je nu bent. Goed gedaan."
+    },
+    "box_breathing": {
+      "name": "vierkantsademhaling",
+      "names": [
+        "box ademhaling",
+        "box breathing",
+        "vierkant ademen"
+      ],
+      "needs": "",
+      "intro": "Vier kanten van vier: in op vier, vasthouden vier, uit op vier, vasthouden vier. Goed voor je concentratie.",
+      "outro": "Dat was de vierkantsademhaling. Goed gedaan."
+    },
+    "sleep_breathing": {
+      "name": "vier zeven acht ademhaling",
+      "names": [
+        "4 7 8",
+        "vier zeven acht",
+        "ademhaling om te slapen"
+      ],
+      "needs": "",
+      "intro": "In op vier, vasthouden op zeven, uit op acht. Een rustige manier om in slaap te vallen. Als vasthouden moeilijk is, houd het dan korter vast.",
+      "outro": "Dat was de vier zeven acht ademhaling. Slaap lekker."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "marcheren",
+      "how": [
+        "Ga rechtop zitten, iets los van de rugleuning.",
+        "Til de ene knie op en dan de andere, alsof je marcheert."
+      ]
+    },
+    "arm_raise": {
+      "name": "armen omhoog",
+      "how": [
+        "Laat je armen langs je zij hangen.",
+        "Til ze boven je hoofd en laat ze langzaam weer zakken."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "schouders optrekken",
+      "how": [
+        "Trek je schouders op naar je oren.",
+        "Laat ze dan zakken en ontspan."
+      ]
+    },
+    "knee_extension": {
+      "name": "been strekken",
+      "how": [
+        "Strek één been voor je uit, houd het even vast en laat het weer zakken."
+      ]
+    },
+    "heel_toe": {
+      "name": "hielen en tenen",
+      "how": [
+        "Houd je voeten op de grond.",
+        "Til om de beurt je tenen en dan je hielen op."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "opstaan",
+      "how": [
+        "Ga op het voorste deel van de stoel zitten, voeten iets uit elkaar.",
+        "Leun naar voren en sta op, met je armen voor je uit.",
+        "Ga dan langzaam weer zitten. Gebruik je handen als dat nodig is."
+      ]
+    },
+    "band_row": {
+      "name": "roeien",
+      "how": [
+        "Leg het elastiek om je voeten en houd een uiteinde in elke hand.",
+        "Trek je handen naar je ribben, ellebogen dicht bij je lichaam.",
+        "Strek je armen dan weer naar voren."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "uit elkaar trekken",
+      "how": [
+        "Houd het elastiek met twee handen voor je borst.",
+        "Trek je handen opzij uit elkaar en weer naar elkaar toe."
+      ]
+    },
+    "band_curl": {
+      "name": "armen buigen",
+      "how": [
+        "Zet je voeten op het midden van het elastiek en houd de uiteinden vast.",
+        "Houd je ellebogen langs je zij en buig je armen tot je handen bij je schouders zijn.",
+        "Laat ze langzaam weer zakken."
+      ]
+    },
+    "band_side_raise": {
+      "name": "zijwaarts heffen",
+      "how": [
+        "Zet je voeten op het elastiek en houd de uiteinden vast, armen omlaag.",
+        "Til je armen zijwaarts op tot schouderhoogte, en weer omlaag."
+      ]
+    },
+    "heel_raise": {
+      "name": "op de tenen",
+      "how": [
+        "Houd je vast aan de stoel.",
+        "Kom op je tenen en laat je hielen langzaam weer zakken."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "been naar achteren",
+      "how": [
+        "Houd je vast aan de stoel en sta rechtop.",
+        "Til één been gestrekt naar achteren, zonder voorover te leunen, en zet het weer neer."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "been opzij",
+      "how": [
+        "Houd je vast aan de stoel en sta rechtop.",
+        "Til één been opzij en zet het weer neer."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "op één been staan",
+      "how": [
+        "Houd je vast aan de stoel.",
+        "Til één voet van de grond en sta op het andere been."
+      ]
+    },
+    "db_curl": {
+      "name": "armen buigen",
+      "how": [
+        "Houd in elke hand een gewicht, armen omlaag.",
+        "Houd je ellebogen langs je zij, breng de gewichten naar je schouders en laat ze langzaam zakken."
+      ]
+    },
+    "db_press": {
+      "name": "omhoog drukken",
+      "how": [
+        "Houd de gewichten bij je schouders.",
+        "Druk ze boven je hoofd en breng ze terug naar je schouders."
+      ]
+    },
+    "db_side_raise": {
+      "name": "zijwaarts heffen",
+      "how": [
+        "Houd de gewichten langs je zij.",
+        "Til je armen zijwaarts op tot schouderhoogte, en weer omlaag."
+      ]
+    },
+    "db_front_raise": {
+      "name": "voorwaarts heffen",
+      "how": [
+        "Houd de gewichten langs je zij.",
+        "Til je armen gestrekt voor je uit tot schouderhoogte, en weer omlaag."
+      ]
+    },
+    "neck_stretch": {
+      "name": "nek rekken",
+      "how": [
+        "Zit rechtop, schouders ontspannen.",
+        "Laat je hoofd opzij zakken, je oor naar je schouder."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "schouder rekken",
+      "how": [
+        "Breng één arm voor je borst langs.",
+        "Houd hem zachtjes vast met je andere hand, net boven de elleboog."
+      ]
+    },
+    "overhead_reach": {
+      "name": "omhoog reiken",
+      "how": [
+        "Til beide armen boven je hoofd en reik naar het plafond."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "achterkant van het been",
+      "how": [
+        "Ga op het voorste deel van de stoel zitten en strek één been, de hiel op de grond.",
+        "Zit rechtop en leun vanuit je heupen iets naar voren."
+      ]
+    },
+    "calf_stretch": {
+      "name": "kuit rekken",
+      "how": [
+        "Houd je vast aan de stoel.",
+        "Zet één voet een stap naar achteren, dat been gestrekt en de hiel op de grond, en buig je voorste knie."
+      ]
+    },
+    "march_in_place": {
+      "name": "marcheren op de plaats",
+      "how": [
+        "Sta rechtop.",
+        "Til om de beurt je knieën op en zwaai met je armen."
+      ]
+    },
+    "reach_up": {
+      "name": "naar de hemel reiken",
+      "how": [
+        "Sta met je armen omlaag.",
+        "Reik met beide armen hoog op en breng ze weer omlaag."
+      ]
+    },
+    "side_bend": {
+      "name": "zijwaarts buigen",
+      "how": [
+        "Sta met je voeten uit elkaar.",
+        "Reik met één arm over je hoofd en buig opzij, kom dan weer omhoog."
+      ]
+    },
+    "squat": {
+      "name": "squats",
+      "how": [
+        "Sta met je voeten iets uit elkaar.",
+        "Duw je heupen naar achteren en buig je knieën, alsof je op een stoel gaat zitten, en sta weer op."
+      ]
+    },
+    "wall_pushup": {
+      "name": "opdrukken tegen de muur",
+      "how": [
+        "Sta een armlengte van een muur, je handen erop op schouderhoogte.",
+        "Buig je ellebogen en breng je borst naar de muur, duw je dan terug."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Beweeg rustig, en stop als iets pijn doet of als je duizelig wordt.",
+    "first": "Eerst: {name}.",
+    "next": "Nu: {name}.",
+    "last": "En de laatste: {name}.",
+    "go": [
+      "Daar gaan we.",
+      "Kom op.",
+      "En gaan."
+    ],
+    "times": "{count} keer.",
+    "times_each_side": "{count} keer aan elke kant.",
+    "hold_for": "Houd {count} seconden vast.",
+    "relax": "En ontspan.",
+    "other_side": "Nu de andere kant.",
+    "rest": [
+      "Rust even uit.",
+      "Schud het even los en rust uit.",
+      "Adem rustig en rust even."
+    ],
+    "breathe_in": "Adem in.",
+    "breathe_out": "Adem uit.",
+    "hold_full": "Houd je adem vast.",
+    "hold_empty": "Vasthouden.",
+    "round": "Ronde {count}.",
+    "breathing_start": "Ga lekker zitten, schouders ontspannen. We beginnen.",
+    "stopped": "Oké, dan stoppen we hier.",
+    "which": "Waar heb je zin in? {list}",
+    "which_breathing": "Welke ademhalingsoefening? {list}",
+    "list": "Ik kan je begeleiden bij {list}.",
+    "or": "of",
+    "and": "en",
+    "unknown": "Ik heb niet verstaan welke je bedoelt. Vraag het gewoon nog een keer als je klaar bent.",
+    "busy": "We zitten midden in een training. Zeg stop als je wilt ophouden.",
+    "paused": "Pauze. Zeg verder als je klaar bent.",
+    "continue": "We gaan verder.",
+    "skipped": "Oké, die slaan we over.",
+    "again": "Oké, nog een keer.",
+    "left_reps": "Nog {count} bij deze.",
+    "left_exercises": "Daarna nog {count} oefeningen.",
+    "left_last": "Dit is de laatste oefening.",
+    "left_breaths": "Nog {count} rondes.",
+    "no_music": "Ik kon de muziek niet starten. Is de jamband geïnstalleerd?",
+    "last_rep": [
+      "De laatste!",
+      "En de laatste!"
+    ],
+    "halfway": [
+      "Halverwege!",
+      "De helft is binnen!"
+    ],
+    "music_ask": "Wil je er muziek bij: {list}, of geen muziek?",
+    "music_on": "Muziek: {name}.",
+    "music_off": "Geen muziek meer.",
+    "music_louder": "Iets harder.",
+    "music_quieter": "Iets zachter.",
+    "week_first": "Dat is je eerste training deze week.",
+    "week_count": "Dat zijn {count} trainingen deze week.",
+    "streak": "{count} dagen op rij. Ga zo door!",
+    "stats": "Deze week heb je {count} keer getraind, ongeveer {minutes} minuten.",
+    "stats_none": "Je hebt deze week nog niet met mij getraind. Zeg gewoon laten we trainen als je klaar bent.",
+    "stats_total": "{count} keer in totaal.",
+    "cooldown_ask": "Zullen we afsluiten met een minuutje rustige ademhaling?",
+    "surprise": "Wat dacht je van {name}?",
+    "reminder": "Tijd om even te bewegen! Zullen we {name} doen?",
+    "ok_later": "Oké, misschien later."
+  },
+  "music": {
+    "piano": "gymnastiekpiano",
+    "radio": "radiogymnastiek",
+    "funk": "funk",
+    "jazz": "jazz"
+  }
+}

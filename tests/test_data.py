@@ -103,3 +103,12 @@ def test_every_tempo_fits_the_beat(data):
     for name, info in exercises.items():
         tempo = info.get("tempo", 2)
         assert (tempo * 2) == int(tempo * 2), name       # whole beats at 120 a minute
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_name_finds_its_routine(lang):
+    from ovos_skill_exercise_coach.coach import find_routine
+    texts = load(ROOT / "locale" / lang / "coach.json")
+    for routine_id, words in texts["routines"].items():
+        for name in [words["name"]] + words["names"]:
+            assert find_routine(name, texts) == routine_id, (lang, name)

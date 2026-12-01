@@ -1,0 +1,402 @@
+{
+  "routines": {
+    "chair": {
+      "name": "ximnasia na cadeira",
+      "names": [
+        "exercicios na cadeira",
+        "exercicios sentado",
+        "ximnasia sentado",
+        "exercicios nunha cadeira"
+      ],
+      "needs": "Precisas unha cadeira firme sen rodas.",
+      "intro": "Un adestramento suave sentado nunha cadeira, duns cinco minutos.",
+      "outro": "Esa foi a ximnasia na cadeira. Moi ben!"
+    },
+    "band": {
+      "name": "exercicios con goma",
+      "names": [
+        "goma elástica",
+        "banda elástica",
+        "exercicios con banda",
+        "goma"
+      ],
+      "needs": "Precisas unha cadeira e unha goma elástica. Suxéitaa un pouco tensa, nunca tanto que doia.",
+      "intro": "Forza para os brazos, os ombros e as costas, sentado.",
+      "outro": "Eses foron os exercicios con goma. Moi ben!"
+    },
+    "dumbbells": {
+      "name": "exercicios con pesas",
+      "names": [
+        "pesas",
+        "mancuernas",
+        "exercicios con mancuernas",
+        "botellas de auga"
+      ],
+      "needs": "Precisas unha cadeira e dúas mancuernas lixeiras. Tamén serven dúas botellas de auga.",
+      "intro": "Forza para os brazos e os ombros, sentado.",
+      "outro": "Eses foron os exercicios con pesas. Moi ben!"
+    },
+    "balance": {
+      "name": "exercicios de equilibrio",
+      "names": [
+        "equilibrio",
+        "adestramento do equilibrio",
+        "exercicios de pé"
+      ],
+      "needs": "Ponte detrás dunha cadeira firme e agárrate ao respaldo todo o tempo.",
+      "intro": "Equilibrio e pernas fortes, de pé xunto a unha cadeira.",
+      "outro": "Eses foron os exercicios de equilibrio. Moi ben!"
+    },
+    "stretching": {
+      "name": "estiramentos",
+      "names": [
+        "estirar",
+        "exercicios de estiramento",
+        "volta á calma"
+      ],
+      "needs": "Precisas unha cadeira.",
+      "intro": "Estiramentos suaves. Chega só ata onde te sintas ben, e segue respirando.",
+      "outro": "Eses foron os estiramentos. Moi ben!"
+    },
+    "office_break": {
+      "name": "pausa na oficina",
+      "names": [
+        "exercicios de oficina",
+        "exercicios na mesa",
+        "pausa activa",
+        "pausa do traballo"
+      ],
+      "needs": "",
+      "intro": "Unha pausa curta de estar sentado, aí mesmo onde estás.",
+      "outro": "De volta ao traballo, un pouco máis solto. Moi ben!"
+    },
+    "standing": {
+      "name": "adestramento de pé",
+      "names": [
+        "exercicios de pé sen cadeira",
+        "adestramento sen cadeira",
+        "exercicios sen cadeira"
+      ],
+      "needs": "Precisas un pouco de espazo e unha parede libre.",
+      "intro": "Un adestramento de pé, para as pernas, os brazos e o equilibrio.",
+      "outro": "Ese foi o adestramento de pé. Moi ben!"
+    },
+    "morning": {
+      "name": "ximnasia da mañá",
+      "names": [
+        "exercicios da mañá",
+        "ximnasia matinal",
+        "adestramento da mañá",
+        "exercicios para espertar"
+      ],
+      "needs": "",
+      "intro": "Uns minutos para espertar o corpo.",
+      "outro": "Bos días! Xa estás listo para o día."
+    },
+    "calm_breathing": {
+      "name": "respiración tranquila",
+      "names": [
+        "respiración relaxante",
+        "respiración calmante",
+        "expiración longa"
+      ],
+      "needs": "",
+      "intro": "Botar o aire durante máis tempo do que o collas tranquilízate. Inspira en catro, expira en seis.",
+      "outro": "Nota o tranquilo que estás agora. Moi ben."
+    },
+    "box_breathing": {
+      "name": "respiración cadrada",
+      "names": [
+        "respiración en caixa",
+        "box breathing",
+        "respiración en cadrado"
+      ],
+      "needs": "",
+      "intro": "Catro lados de catro: inspira en catro, aguanta catro, expira en catro, aguanta catro. Boa para concentrarse.",
+      "outro": "Esa foi a respiración cadrada. Moi ben."
+    },
+    "sleep_breathing": {
+      "name": "respiración catro sete oito",
+      "names": [
+        "4 7 8",
+        "catro sete oito",
+        "respiración para durmir"
+      ],
+      "needs": "",
+      "intro": "Inspira en catro, aguanta sete, expira en oito. Unha forma tranquila de durmirse. Se che custa aguantar, aguanta menos.",
+      "outro": "Esa foi a respiración catro sete oito. Que durmas ben."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "marcha",
+      "how": [
+        "Séntate dereito, un pouco separado do respaldo.",
+        "Levanta un xeonllo e despois o outro, coma se marchases."
+      ]
+    },
+    "arm_raise": {
+      "name": "brazos arriba",
+      "how": [
+        "Deixa os brazos colgando aos lados.",
+        "Súbeos por riba da cabeza e báixaos amodo."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "encoller os ombros",
+      "how": [
+        "Sobe os ombros cara ás orellas.",
+        "Despois déixaos caer e reláxate."
+      ]
+    },
+    "knee_extension": {
+      "name": "estirar a perna",
+      "how": [
+        "Estira unha perna cara adiante, mantena un momento e báixaa."
+      ]
+    },
+    "heel_toe": {
+      "name": "talóns e puntas",
+      "how": [
+        "Mantén os pés no chan.",
+        "Levanta as puntas e despois os talóns, por quendas."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "erguerse",
+      "how": [
+        "Séntate no bordo da cadeira, cos pés un pouco separados.",
+        "Inclínate cara adiante e érguete cos brazos estirados diante.",
+        "Despois volve sentar amodo. Usa as mans se o precisas."
+      ]
+    },
+    "band_row": {
+      "name": "remo",
+      "how": [
+        "Pasa a goma polos pés e suxeita un extremo en cada man.",
+        "Leva as mans cara ás costelas, cos cóbados pegados ao corpo.",
+        "Despois volve estirar os brazos cara adiante."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "abrir a goma",
+      "how": [
+        "Suxeita a goma diante do peito coas dúas mans.",
+        "Separa as mans cara aos lados e volve xuntalas."
+      ]
+    },
+    "band_curl": {
+      "name": "flexión de brazos",
+      "how": [
+        "Pisa o medio da goma e suxeita os extremos.",
+        "Cos cóbados pegados ao corpo, dobra os brazos e leva as mans aos ombros.",
+        "Báixaas amodo."
+      ]
+    },
+    "band_side_raise": {
+      "name": "elevación lateral",
+      "how": [
+        "Pisa a goma e suxeita os extremos, cos brazos abaixo.",
+        "Sobe os brazos cara aos lados ata a altura dos ombros, e báixaos."
+      ]
+    },
+    "heel_raise": {
+      "name": "de puntas",
+      "how": [
+        "Agárrate á cadeira.",
+        "Ponte de puntas e baixa os talóns amodo."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "perna cara atrás",
+      "how": [
+        "Agárrate á cadeira e ponte dereito.",
+        "Levanta unha perna estirada cara atrás, sen inclinarte, e báixaa."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "perna ao lado",
+      "how": [
+        "Agárrate á cadeira e ponte dereito.",
+        "Levanta unha perna cara ao lado e báixaa."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "sobre unha perna",
+      "how": [
+        "Agárrate á cadeira.",
+        "Levanta un pé do chan e queda sobre a outra perna."
+      ]
+    },
+    "db_curl": {
+      "name": "flexión de brazos",
+      "how": [
+        "Suxeita unha pesa en cada man, cos brazos abaixo.",
+        "Cos cóbados pegados ao corpo, sobe as pesas aos ombros e báixaas amodo."
+      ]
+    },
+    "db_press": {
+      "name": "empurrar arriba",
+      "how": [
+        "Suxeita as pesas á altura dos ombros.",
+        "Empúrraas por riba da cabeza e devólveas aos ombros."
+      ]
+    },
+    "db_side_raise": {
+      "name": "elevación lateral",
+      "how": [
+        "Suxeita as pesas aos lados.",
+        "Sobe os brazos cara aos lados ata a altura dos ombros, e báixaos."
+      ]
+    },
+    "db_front_raise": {
+      "name": "elevación frontal",
+      "how": [
+        "Suxeita as pesas aos lados.",
+        "Sobe os brazos estirados diante ata a altura dos ombros, e báixaos."
+      ]
+    },
+    "neck_stretch": {
+      "name": "estirar o pescozo",
+      "how": [
+        "Séntate dereito, cos ombros relaxados.",
+        "Deixa caer a cabeza cara a un lado, a orella cara ao ombro."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "estirar o ombro",
+      "how": [
+        "Cruza un brazo por diante do peito.",
+        "Suxéitao suavemente coa outra man, xusto por riba do cóbado."
+      ]
+    },
+    "overhead_reach": {
+      "name": "estirarse cara arriba",
+      "how": [
+        "Sobe os dous brazos por riba da cabeza e estírate cara ao teito."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "parte de atrás da perna",
+      "how": [
+        "Séntate no bordo da cadeira e estira unha perna co talón no chan.",
+        "Mantente dereito e inclínate un pouco cara adiante desde as cadeiras."
+      ]
+    },
+    "calf_stretch": {
+      "name": "estirar o xemelgo",
+      "how": [
+        "Agárrate á cadeira.",
+        "Leva un pé un paso atrás, coa perna estirada e o talón no chan, e dobra o xeonllo de diante."
+      ]
+    },
+    "march_in_place": {
+      "name": "marcha no sitio",
+      "how": [
+        "Ponte dereito.",
+        "Levanta os xeonllos por quendas e move os brazos."
+      ]
+    },
+    "reach_up": {
+      "name": "tocar o ceo",
+      "how": [
+        "Ponte de pé cos brazos abaixo.",
+        "Estira os dous brazos ben arriba e báixaos."
+      ]
+    },
+    "side_bend": {
+      "name": "inclinación lateral",
+      "how": [
+        "Ponte de pé cos pés separados.",
+        "Pasa un brazo por riba da cabeza e inclínate cara ao lado, despois volve arriba."
+      ]
+    },
+    "squat": {
+      "name": "agachamentos",
+      "how": [
+        "Ponte de pé cos pés un pouco separados.",
+        "Leva as cadeiras cara atrás e dobra os xeonllos, coma se sentases nunha cadeira, e volve subir."
+      ]
+    },
+    "wall_pushup": {
+      "name": "flexións na parede",
+      "how": [
+        "Ponte a un brazo de distancia dunha parede, coas mans apoiadas á altura dos ombros.",
+        "Dobra os cóbados e achega o peito á parede, despois empurra cara atrás."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Móvete con suavidade, e para se algo che doe ou te mareas.",
+    "first": "Primeiro: {name}.",
+    "next": "Agora: {name}.",
+    "last": "E o último: {name}.",
+    "go": [
+      "Imos!",
+      "Alá imos.",
+      "Comezamos."
+    ],
+    "times": "{count} veces.",
+    "times_each_side": "{count} veces por cada lado.",
+    "hold_for": "Mantén {count} segundos.",
+    "relax": "E relaxa.",
+    "other_side": "Agora o outro lado.",
+    "rest": [
+      "Descansa un momento.",
+      "Sacúdete un pouco e descansa.",
+      "Respira e descansa un pouco."
+    ],
+    "breathe_in": "Inspira.",
+    "breathe_out": "Expira.",
+    "hold_full": "Aguanta o aire.",
+    "hold_empty": "Aguanta.",
+    "round": "Rolda {count}.",
+    "breathing_start": "Séntate cómodo, cos ombros relaxados. Comezamos.",
+    "stopped": "Vale, deixámolo aquí.",
+    "which": "Que che apetece? {list}",
+    "which_breathing": "Que exercicio de respiración? {list}",
+    "list": "Podo guiarte en {list}.",
+    "or": "ou",
+    "and": "e",
+    "unknown": "Non entendín cal. Pregúntamo outra vez cando queiras.",
+    "busy": "Estamos no medio dun adestramento. Di para se queres rematar.",
+    "paused": "Pausa. Di continúa cando esteas listo.",
+    "continue": "Seguimos.",
+    "skipped": "Vale, saltamos este.",
+    "again": "Vale, outra vez.",
+    "left_reps": "Quedan {count} neste.",
+    "left_exercises": "Despois quedan {count} exercicios.",
+    "left_last": "Este é o último exercicio.",
+    "left_breaths": "Quedan {count} roldas.",
+    "no_music": "Non puiden poñer a música. Está instalada a jam band?",
+    "last_rep": [
+      "A última!",
+      "E a última!"
+    ],
+    "halfway": [
+      "Á metade!",
+      "Xa imos pola metade!"
+    ],
+    "music_ask": "Queres música: {list}, ou sen música?",
+    "music_on": "Música: {name}.",
+    "music_off": "Sen música.",
+    "music_louder": "Un pouco máis alto.",
+    "music_quieter": "Un pouco máis baixo.",
+    "week_first": "É o teu primeiro adestramento da semana.",
+    "week_count": "Levas {count} adestramentos esta semana.",
+    "streak": "{count} días seguidos. Segue así!",
+    "stats": "Esta semana fixeches exercicio {count} veces, uns {minutes} minutos.",
+    "stats_none": "Esta semana aínda non fixeches exercicio comigo. Di imos facer exercicio cando queiras.",
+    "stats_total": "{count} veces en total.",
+    "cooldown_ask": "Rematamos cun minuto de respiración tranquila?",
+    "surprise": "Que tal {name}?",
+    "reminder": "Hora de moverse un pouco! Facemos {name}?",
+    "ok_later": "Vale, quizais máis tarde."
+  },
+  "music": {
+    "piano": "piano de ximnasia",
+    "radio": "ximnasia de radio",
+    "funk": "funk",
+    "jazz": "jazz"
+  }
+}

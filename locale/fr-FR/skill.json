@@ -1,0 +1,30 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Coach sportif",
+  "description": "Des exercices à la maison, guidés à la voix avec des images animées : gym sur chaise, élastique, haltères, équilibre, étirements, entraînement debout, pause bureau, gym du matin et respiration calme, avec la jam band qui joue si tu veux. Pas besoin de salle de sport.",
+  "examples": [
+    "On fait la gym sur chaise",
+    "Gym du matin avec du funk",
+    "Pause bureau",
+    "Surprends-moi avec un entraînement",
+    "Combien je me suis entraîné cette semaine ?",
+    "Respiration carrée"
+  ],
+  "tags": [
+    "breathing",
+    "emkay",
+    "exercise",
+    "fitness",
+    "health",
+    "music",
+    "seniors",
+    "stretching",
+    "wellbeing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}
