@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Exercise coach",
+  "description": "Guided exercises at home, by voice and with moving pictures: chair exercises, an exercise band, balance by a chair, and calm breathing. No gym needed.",
+  "examples": [
+    "Let's do chair exercises",
+    "Start band exercises",
+    "Let's do balance exercises",
+    "Box breathing",
+    "Help me breathe",
+    "What exercises do you know"
+  ],
+  "tags": [
+    "health",
+    "exercise",
+    "fitness",
+    "breathing",
+    "wellbeing",
+    "seniors",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

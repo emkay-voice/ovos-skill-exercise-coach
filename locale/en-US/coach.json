@@ -1,0 +1,131 @@
+{
+  "routines": {
+    "chair": {
+      "name": "chair exercises",
+      "names": ["chair exercise", "chair workout", "chair gym", "seated exercise", "sitting exercise", "exercises on a chair", "exercises in a chair"],
+      "needs": "You need a sturdy chair without wheels.",
+      "intro": "A gentle workout sitting on a chair, about five minutes.",
+      "outro": "That was the chair workout. Well done!"
+    },
+    "band": {
+      "name": "band exercises",
+      "names": ["band exercise", "resistance band", "exercise band", "elastic band", "band workout", "rubber band"],
+      "needs": "You need a chair and an exercise band. Hold it so it is a little tight, never so tight that it hurts.",
+      "intro": "Strength for your arms, shoulders and back, sitting down.",
+      "outro": "That was the band workout. Well done!"
+    },
+    "balance": {
+      "name": "balance exercises",
+      "names": ["balance exercise", "balance training", "balance workout", "standing exercise"],
+      "needs": "Stand behind a sturdy chair, and hold on to its back the whole time.",
+      "intro": "Balance and strong legs, standing by a chair.",
+      "outro": "That was the balance workout. Well done!"
+    },
+    "calm_breathing": {
+      "name": "calm breathing",
+      "names": ["calm breathing", "calming breath", "relaxing breath", "relax breathing", "long exhale"],
+      "needs": "",
+      "intro": "Breathing out longer than you breathe in calms you down. In for four, out for six.",
+      "outro": "Notice how calm you feel. Well done."
+    },
+    "box_breathing": {
+      "name": "box breathing",
+      "names": ["box breathing", "square breathing", "box breath"],
+      "needs": "",
+      "intro": "Four sides of four: in for four, hold for four, out for four, hold for four. Good for focus.",
+      "outro": "That was box breathing. Well done."
+    },
+    "sleep_breathing": {
+      "name": "four seven eight breathing",
+      "names": ["4 7 8", "four seven eight", "sleep breathing", "breathing for sleep", "breathe to sleep"],
+      "needs": "",
+      "intro": "In for four, hold for seven, out for eight. A calm way to fall asleep. If holding your breath is hard, just hold it shorter.",
+      "outro": "That was four seven eight breathing. Sleep well."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "marching",
+      "how": ["Sit tall, away from the back of the chair.", "Lift one knee, then the other, as if you were marching."]
+    },
+    "arm_raise": {
+      "name": "arms up",
+      "how": ["Let your arms hang by your sides.", "Lift them up over your head, and lower them again, slowly."]
+    },
+    "shoulder_shrug": {
+      "name": "shoulder shrugs",
+      "how": ["Lift your shoulders up towards your ears.", "Then let them drop and relax."]
+    },
+    "knee_extension": {
+      "name": "leg straightening",
+      "how": ["Straighten one leg out in front of you, hold it a moment, and lower it again."]
+    },
+    "heel_toe": {
+      "name": "heels and toes",
+      "how": ["Keep your feet on the floor.", "Lift your toes, then your heels, in turn."]
+    },
+    "sit_to_stand": {
+      "name": "standing up",
+      "how": ["Sit near the front of the chair, feet a little apart.", "Lean forward and stand up, with your arms out in front of you.", "Then sit down again, slowly. Use your hands if you need to."]
+    },
+    "band_row": {
+      "name": "rowing",
+      "how": ["Put the band around your feet and hold an end in each hand.", "Pull your hands back towards your ribs, elbows close to your body.", "Then let your arms reach forward again."]
+    },
+    "band_pull_apart": {
+      "name": "pull apart",
+      "how": ["Hold the band in front of your chest, with both hands.", "Pull your hands apart, out to the sides, and back together again."]
+    },
+    "band_curl": {
+      "name": "arm curls",
+      "how": ["Stand on the middle of the band and hold the ends.", "Keep your elbows by your sides and bend your arms, bringing your hands up to your shoulders.", "Lower them again, slowly."]
+    },
+    "band_side_raise": {
+      "name": "side raises",
+      "how": ["Stand on the band and hold the ends, arms down.", "Lift your arms out to the sides, up to shoulder height, and down again."]
+    },
+    "heel_raise": {
+      "name": "heel raises",
+      "how": ["Hold on to the chair.", "Rise up on your toes, and lower your heels again, slowly."]
+    },
+    "back_leg_raise": {
+      "name": "leg back",
+      "how": ["Hold on to the chair, and stand tall.", "Lift one leg straight back, without leaning forward, and lower it again."]
+    },
+    "side_leg_raise": {
+      "name": "leg to the side",
+      "how": ["Hold on to the chair, and stand tall.", "Lift one leg out to the side, and lower it again."]
+    },
+    "one_leg_stand": {
+      "name": "standing on one leg",
+      "how": ["Hold on to the chair.", "Lift one foot off the floor, and stand on the other leg."]
+    }
+  },
+  "say": {
+    "safety": "Move gently, and stop if anything hurts or you feel dizzy.",
+    "first": "First: {name}.",
+    "next": "Next: {name}.",
+    "last": "And the last one: {name}.",
+    "go": "Here we go.",
+    "times": "{count} times.",
+    "times_each_side": "{count} times on each side.",
+    "hold_for": "Hold for {count} seconds.",
+    "relax": "And relax.",
+    "other_side": "Now the other side.",
+    "rest": "Have a little rest.",
+    "breathe_in": "Breathe in.",
+    "breathe_out": "Breathe out.",
+    "hold_full": "Hold.",
+    "hold_empty": "Hold.",
+    "round": "Round {count}.",
+    "breathing_start": "Sit comfortably, with your shoulders relaxed. Let's start.",
+    "stopped": "Okay, we'll stop here.",
+    "which": "Which one would you like? {list}",
+    "which_breathing": "Which breathing exercise? {list}",
+    "list": "I can guide you through {list}.",
+    "or": "or",
+    "and": "and",
+    "unknown": "I didn't catch which one. Just ask again when you're ready.",
+    "busy": "We're in the middle of a workout. Say stop if you want to end it."
+  }
+}

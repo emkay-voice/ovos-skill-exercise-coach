@@ -1,0 +1,14 @@
+{
+ "coach.title": "Træningscoach",
+ "coach.intro": "Stolegymnastik, elastik, balance og vejrtrækning, guidet med stemmen og med et levende billede af hver øvelse. Sig fx »lad os lave stolegymnastik«.",
+ "coach.level": "Hvor meget",
+ "coach.level.hint": "Antallet af gentagelser, sekunder og vejrtrækninger.",
+ "coach.level.easier": "Lidt mindre",
+ "coach.level.normal": "Normalt",
+ "coach.level.harder": "Lidt mere",
+ "coach.rest": "Pause mellem øvelserne (sekunder)",
+ "coach.count": "Tæl gentagelserne højt",
+ "coach.pictures": "Vis billederne på skærmen",
+ "coach.safety": "Mind mig om at tage det roligt",
+ "coach.safety.hint": "Siges i starten af hvert træningsprogram."
+}

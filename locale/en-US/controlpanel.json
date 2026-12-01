@@ -1,0 +1,14 @@
+{
+ "coach.title": "Exercise coach",
+ "coach.intro": "Chair exercises, an exercise band, balance and breathing, guided by voice with a moving picture of each exercise. Say for example \"let's do chair exercises\".",
+ "coach.level": "How much",
+ "coach.level.hint": "The number of repetitions, seconds and breaths.",
+ "coach.level.easier": "A little less",
+ "coach.level.normal": "Normal",
+ "coach.level.harder": "A little more",
+ "coach.rest": "Rest between exercises (seconds)",
+ "coach.count": "Count the repetitions aloud",
+ "coach.pictures": "Show the pictures on the screen",
+ "coach.safety": "Remind me to go gently",
+ "coach.safety.hint": "Said at the start of every workout."
+}

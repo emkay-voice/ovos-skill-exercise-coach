@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Træningscoach",
+  "description": "Øvelser derhjemme, guidet med stemmen og med levende billeder: stolegymnastik, elastik, balance ved en stol og rolig vejrtrækning. Uden fitnesscenter.",
+  "examples": [
+    "Lad os lave stolegymnastik",
+    "Start elastikøvelser",
+    "Lad os lave balanceøvelser",
+    "Firkant-vejrtrækning",
+    "Hjælp mig med at trække vejret",
+    "Hvilke øvelser kender du"
+  ],
+  "tags": [
+    "health",
+    "exercise",
+    "fitness",
+    "breathing",
+    "wellbeing",
+    "seniors",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

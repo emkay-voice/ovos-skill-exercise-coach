@@ -1,0 +1,72 @@
+{
+ "controlpanel": 1,
+ "id": "exercise-coach",
+ "title": "coach.title",
+ "group": "everyday",
+ "order": 60,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.exercise_coach.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "coach.intro"
+  },
+  {
+   "type": "form",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "level",
+     "label": "coach.level",
+     "type": "select",
+     "default": "normal",
+     "hint": "coach.level.hint",
+     "options": [
+      {
+       "value": "easier",
+       "label": "coach.level.easier"
+      },
+      {
+       "value": "normal",
+       "label": "coach.level.normal"
+      },
+      {
+       "value": "harder",
+       "label": "coach.level.harder"
+      }
+     ]
+    },
+    {
+     "name": "rest_seconds",
+     "label": "coach.rest",
+     "type": "number",
+     "default": 5,
+     "min": 0,
+     "max": 60,
+     "step": 1
+    },
+    {
+     "name": "count_aloud",
+     "label": "coach.count",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "show_pictures",
+     "label": "coach.pictures",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "safety_note",
+     "label": "coach.safety",
+     "type": "checkbox",
+     "default": true,
+     "hint": "coach.safety.hint"
+    }
+   ]
+  }
+ ]
+}

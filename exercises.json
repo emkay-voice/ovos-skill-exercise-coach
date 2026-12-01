@@ -1,0 +1,17 @@
+{
+  "_about": "The exercises, the same in every language. tempo: seconds for one repetition, also how long one movement in the picture takes. kind: reps (counted) or hold (held for a number of seconds). sides: done on one side, then the other. Picture: images/<name>.svg, and <name>_other.svg for the other side. The words are in locale/<lang>/coach.json.",
+  "seated_march": {"kind": "reps", "tempo": 2},
+  "arm_raise": {"kind": "reps", "tempo": 3},
+  "shoulder_shrug": {"kind": "reps", "tempo": 3},
+  "knee_extension": {"kind": "reps", "tempo": 3, "sides": true},
+  "heel_toe": {"kind": "reps", "tempo": 2.5},
+  "sit_to_stand": {"kind": "reps", "tempo": 4},
+  "band_row": {"kind": "reps", "tempo": 3},
+  "band_pull_apart": {"kind": "reps", "tempo": 3},
+  "band_curl": {"kind": "reps", "tempo": 3},
+  "band_side_raise": {"kind": "reps", "tempo": 3},
+  "heel_raise": {"kind": "reps", "tempo": 3},
+  "back_leg_raise": {"kind": "reps", "tempo": 3, "sides": true},
+  "side_leg_raise": {"kind": "reps", "tempo": 3, "sides": true},
+  "one_leg_stand": {"kind": "hold", "sides": true}
+}

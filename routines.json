@@ -1,0 +1,23 @@
+{
+  "_about": "The routines, the same in every language. A workout lists [exercise, repetitions] (seconds for an exercise that is held). A breathing routine lists its phases, [phase, seconds], and how many rounds. The level setting makes the numbers smaller or bigger. The words are in locale/<lang>/coach.json.",
+  "chair": {
+    "steps": [["seated_march", 12], ["arm_raise", 8], ["shoulder_shrug", 8], ["knee_extension", 8],
+              ["heel_toe", 10], ["sit_to_stand", 6], ["seated_march", 12]]
+  },
+  "band": {
+    "steps": [["seated_march", 10], ["band_row", 10], ["band_pull_apart", 10], ["band_curl", 10],
+              ["band_side_raise", 8], ["shoulder_shrug", 8]]
+  },
+  "balance": {
+    "steps": [["heel_raise", 10], ["side_leg_raise", 8], ["back_leg_raise", 8], ["one_leg_stand", 10]]
+  },
+  "calm_breathing": {
+    "breathing": [["in", 4], ["out", 6]], "rounds": 6
+  },
+  "box_breathing": {
+    "breathing": [["in", 4], ["hold_full", 4], ["out", 4], ["hold_empty", 4]], "rounds": 4
+  },
+  "sleep_breathing": {
+    "breathing": [["in", 4], ["hold_full", 7], ["out", 8]], "rounds": 4
+  }
+}

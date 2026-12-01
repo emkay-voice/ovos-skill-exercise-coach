@@ -1,0 +1,447 @@
+# Copyright 2026 emkay-voice
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Draw the exercise pictures (SVG) in Emkay's style.
+
+    python tools/draw.py            # writes images/*.svg
+    python tools/draw.py --sheet    # also docs/exercises.svg, all of them
+
+A picture is a stick figure with Emkay's face, drawn from the front or the
+side, on a chair or standing by one. An exercise is two or more poses: the
+figure moves between them (SMIL, which runs inside <img> and in every
+browser), either over and over in the time of one repetition, or once into
+a position it then holds. White lines on a dark screen, grey for the far
+arm and leg and the chair, green for an exercise band, blue for breathing.
+There is no text in the pictures, so every language uses the same files.
+
+To add an exercise: add its poses to EXERCISES and run this script. A test
+checks that the files in images/ match it.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+WHITE, GREY, FAR, BLUE, BAND = "#fff", "#555", "#6f6f6f", "#22a7f0", "#7ee0a0"
+ROOT = Path(__file__).resolve().parent.parent
+
+STYLE = (".blink{animation:blink 6s infinite;transform-box:fill-box;transform-origin:center}"
+         "@keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.35)}"
+         "96%{transform:scaleY(1)}}")
+
+
+def svg(body):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" '
+            f'stroke-linecap="round" stroke-linejoin="round"><style>{STYLE}</style>{body}</svg>\n')
+
+
+def limb(start, a1, a2, l1, l2):
+    """Two segments from `start`. Angles in degrees: 0 points straight
+    down, 90 towards +x (right, or forward in the side view), 180 up."""
+    x, y = start
+    r1, r2 = math.radians(a1), math.radians(a2)
+    mx, my = x + l1 * math.sin(r1), y + l1 * math.cos(r1)
+    return [(x, y), (mx, my), (mx + l2 * math.sin(r2), my + l2 * math.cos(r2))]
+
+
+def shift(points, dx, dy):
+    return [(x + dx, y + dy) for x, y in points]
+
+
+# ---------------------------------------------------------------------------
+# Faces and furniture
+# ---------------------------------------------------------------------------
+
+def front_face(cx, cy, r=34):
+    s = r / 46
+    ex, ey, er = 17 * s, -4 * s, 9 * s
+    eyes = "".join(
+        f'<g class="blink"><circle cx="{x:.1f}" cy="{cy + ey:.1f}" r="{er:.1f}" stroke="{GREY}" '
+        f'stroke-width="{5 * s:.1f}"/><path d="M{x - er:.1f} {cy + ey:.1f}a{er:.1f} {er:.1f} 0 0 1 '
+        f'{2 * er:.1f} 0" stroke="{WHITE}" stroke-width="{5 * s:.1f}"/></g>'
+        for x in (cx - ex, cx + ex))
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#000" stroke="{WHITE}" '
+            f'stroke-width="{8 * s:.1f}"/>{eyes}'
+            f'<path d="M{cx - 10 * s:.1f} {cy + 18 * s:.1f}q{10 * s:.1f} {7 * s:.1f} {20 * s:.1f} 0" '
+            f'stroke="{WHITE}" stroke-width="{5 * s:.1f}"/>')
+
+
+def side_face(cx, cy, r=32):
+    ex, ey, er = cx + 13, cy - 4, 7
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#000" stroke="{WHITE}" stroke-width="6.5"/>'
+            f'<g class="blink"><circle cx="{ex}" cy="{ey}" r="{er}" stroke="{GREY}" stroke-width="4.5"/>'
+            f'<path d="M{ex - er} {ey}a{er} {er} 0 0 1 {2 * er} 0" stroke="{WHITE}" stroke-width="4.5"/></g>'
+            f'<path d="M{cx + 11} {cy + 15}q8 3 14 -4" stroke="{WHITE}" stroke-width="4.5"/>')
+
+
+def floor():
+    return f'<path d="M60 378H340" stroke="#2a2a2a" stroke-width="4"/>'
+
+
+CHAIRS = {
+    # a chair seen from the front, the figure sitting on it
+    "front": f'<g stroke="{GREY}" stroke-width="9"><path d="M140 296H260M150 296V376M250 296V376"/></g>',
+    # seen from the side, the figure sitting on it facing right
+    "side": f'<g stroke="{GREY}" stroke-width="9"><path d="M132 298H232M140 298V376M226 298V376M140 298V196"/></g>',
+    # standing on the left of it, holding the back (side view)
+    "hold_side": f'<g stroke="{GREY}" stroke-width="9"><path d="M292 212V376M292 296H360M354 296V376"/></g>',
+    # standing in front of it, right hand on the back (front view)
+    "hold_front": f'<g stroke="{GREY}" stroke-width="9"><path d="M276 210H316M296 210V376M276 296H316"/></g>',
+}
+
+
+# ---------------------------------------------------------------------------
+# Poses. A pose is a dict of polylines (lists of points) plus "head". The
+# same keys must keep the same number of points in every pose of an
+# exercise, so the lines can morph from one pose to the next.
+#   far_*   grey, drawn first (the arm and leg on the far side)
+#   band*   the exercise band, green
+#   arm*    arms; a hand is drawn at the end
+#   others  white body lines
+# ---------------------------------------------------------------------------
+
+def seated_front(**change):
+    p = {
+        "spine": [(200, 168), (200, 282)],
+        "shoulders": [(166, 176), (234, 176)],
+        "hips": [(182, 284), (218, 284)],
+        "leg_l": [(182, 284), (176, 304), (176, 368), (162, 370)],
+        "leg_r": [(218, 284), (224, 304), (224, 368), (238, 370)],
+        "arm_l": [(166, 176), (158, 230), (172, 284)],
+        "arm_r": [(234, 176), (242, 230), (228, 284)],
+        "head": (200, 130),
+    }
+    p.update(change)
+    return p
+
+
+def seated_side(**change):
+    p = {
+        "far_leg": [(182, 286), (256, 287), (256, 362), (280, 366)],
+        "far_arm": [(181, 175), (190, 228), (228, 262)],
+        "spine": [(185, 170), (185, 229), (185, 288)],
+        "leg": [(185, 288), (262, 290), (262, 364), (288, 368)],
+        "arm": [(185, 178), (196, 231), (234, 266)],
+        "head": (192, 132),
+    }
+    p.update(change)
+    return p
+
+
+def standing_side(**change):
+    p = {
+        "far_leg": [(211, 220), (212, 292), (212, 362), (234, 366)],
+        "far_arm": [(211, 111), (246, 163), (283, 210)],
+        "spine": [(215, 105), (215, 162), (215, 222)],
+        "leg": [(215, 222), (216, 294), (216, 364), (240, 368)],
+        "arm": [(215, 113), (250, 165), (287, 212)],
+        "head": (221, 70),
+    }
+    p.update(change)
+    return p
+
+
+def standing_front(**change):
+    p = {
+        "spine": [(200, 105), (200, 222)],
+        "shoulders": [(168, 112), (232, 112)],
+        "hips": [(184, 224), (216, 224)],
+        "leg_l": [(184, 224), (182, 294), (180, 364), (166, 368)],
+        "leg_r": [(216, 224), (218, 294), (220, 364), (234, 368)],
+        "arm_l": [(168, 112), (160, 168), (158, 222)],
+        "arm_r": [(232, 112), (262, 162), (284, 208)],
+        "head": (200, 70),
+    }
+    p.update(change)
+    return p
+
+
+def moved(pose, dy, keep=()):
+    """The whole pose moved up or down, except the parts in `keep`."""
+    out = {}
+    for key, value in pose.items():
+        if key in keep:
+            out[key] = value
+        elif key == "head":
+            out[key] = (value[0], value[1] + dy)
+        else:
+            out[key] = shift(value, 0, dy)
+    return out
+
+
+# Arms reaching forward at shoulder height, seated, side view
+SEATED_REACH = {"arm": [(185, 178), (226, 180), (268, 182)],
+                "far_arm": [(181, 175), (222, 177), (264, 179)]}
+
+
+def _sit_to_stand():
+    sit = seated_side(**SEATED_REACH,
+                      leg=[(185, 288), (255, 290), (238, 364), (262, 368)],
+                      far_leg=[(182, 286), (250, 287), (234, 362), (258, 366)])
+    stand = {
+        "far_leg": [(228, 212), (232, 288), (234, 362), (258, 366)],
+        "far_arm": [(228, 104), (270, 106), (312, 108)],
+        "spine": [(232, 100), (232, 157), (232, 214)],
+        "leg": [(232, 214), (236, 290), (238, 364), (262, 368)],
+        "arm": [(232, 108), (274, 110), (316, 112)],
+        "head": (238, 64),
+    }
+    return [sit, stand]
+
+
+def _band_row():
+    legs = {"leg": [(185, 288), (260, 282), (328, 300), (338, 280)],
+            "far_leg": [(182, 286), (254, 280), (322, 298), (332, 278)]}
+    reach = seated_side(**legs, arm=[(185, 178), (233, 205), (276, 230)],
+                        far_arm=[(181, 175), (229, 202), (272, 227)],
+                        band=[(336, 284), (276, 230)])
+    row = seated_side(**legs, arm=[(185, 178), (157, 226), (206, 235)],
+                      far_arm=[(181, 175), (153, 223), (202, 232)],
+                      band=[(336, 284), (206, 235)])
+    return [reach, row]
+
+
+def _band_front(arm_l_a, arm_l_b, anchor_feet=True):
+    """A seated band exercise seen from the front, symmetrical arms."""
+    def mirror(points):
+        return [(400 - x, y) for x, y in points]
+
+    def pose(arm_l):
+        arm_r = mirror(arm_l)
+        extra = {"arm_l": arm_l, "arm_r": arm_r}
+        if anchor_feet:
+            extra["band_l"] = [(170, 369), arm_l[-1]]
+            extra["band_r"] = [(230, 369), arm_r[-1]]
+        else:
+            extra["band"] = [arm_l[-1], arm_r[-1]]
+        return seated_front(**extra)
+    return [pose(arm_l_a), pose(arm_l_b)]
+
+
+def _heel_raise():
+    stand = standing_side()
+    up = moved(stand, -14, keep=("arm", "far_arm"))
+    up["leg"] = [(215, 208), (216, 280), (216, 352), (240, 368)]
+    up["far_leg"] = [(211, 206), (212, 278), (212, 350), (234, 366)]
+    up["arm"] = [(215, 99), (252, 156), (287, 212)]
+    up["far_arm"] = [(211, 97), (248, 154), (283, 210)]
+    return [stand, up]
+
+
+EXERCISES = {
+    # name: (view, chair, poses, mode) – mode "loop" repeats the movement in
+    # the time of one repetition, "once" moves into a position and holds it
+    "seated_march": ("front", "front", [
+        seated_front(leg_l=[(182, 284), (178, 262), (178, 330), (164, 332)]),
+        seated_front(leg_r=[(218, 284), (222, 262), (222, 330), (236, 332)]),
+    ], "loop"),
+    "arm_raise": ("front", "front", [
+        seated_front(),
+        seated_front(arm_l=limb((166, 176), 192, 186, 54, 50), arm_r=limb((234, 176), 168, 174, 54, 50)),
+    ], "loop"),
+    "shoulder_shrug": ("front", "front", [
+        seated_front(),
+        seated_front(shoulders=[(166, 160), (234, 160)],
+                     arm_l=[(166, 160), (158, 216), (172, 278)], arm_r=[(234, 160), (242, 216), (228, 278)]),
+    ], "loop"),
+    "knee_extension": ("side", "side", [
+        seated_side(),
+        seated_side(leg=[(185, 288), (262, 290), (334, 286), (340, 262)]),
+    ], "loop"),
+    "heel_toe": ("side", "side", [
+        seated_side(leg=[(185, 288), (262, 290), (262, 364), (284, 348)],
+                    far_leg=[(182, 286), (256, 287), (256, 362), (278, 346)]),
+        seated_side(leg=[(185, 288), (262, 284), (266, 350), (290, 368)],
+                    far_leg=[(182, 286), (256, 281), (260, 348), (284, 366)]),
+    ], "loop"),
+    "sit_to_stand": ("side", "side", _sit_to_stand(), "loop"),
+    "band_row": ("side", "side", _band_row(), "loop"),
+    "band_pull_apart": ("front", "front", _band_front(
+        [(166, 176), (174, 200), (192, 206)], [(166, 176), (128, 188), (92, 194)], anchor_feet=False), "loop"),
+    "band_curl": ("front", "front", _band_front(
+        [(166, 176), (162, 232), (170, 286)], [(166, 176), (162, 232), (170, 182)]), "loop"),
+    "band_side_raise": ("front", "front", _band_front(
+        [(166, 176), (158, 228), (156, 278)], [(166, 176), (114, 178), (64, 182)]), "loop"),
+    "heel_raise": ("side", "hold_side", _heel_raise(), "loop"),
+    "back_leg_raise": ("side", "hold_side", [
+        standing_side(),
+        standing_side(leg=[(215, 222), (186, 288), (158, 352), (170, 372)]),
+    ], "loop"),
+    "side_leg_raise": ("front", "hold_front", [
+        standing_front(),
+        standing_front(leg_l=[(184, 224), (158, 290), (134, 354), (120, 358)]),
+    ], "loop"),
+    "one_leg_stand": ("front", "hold_front", [
+        standing_front(),
+        standing_front(leg_l=[(184, 224), (176, 272), (186, 332), (172, 334)]),
+    ], "once"),
+}
+
+# ---------------------------------------------------------------------------
+# Drawing a pose sequence
+# ---------------------------------------------------------------------------
+
+def _d(points):
+    return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in points)
+
+
+def _anim(attr, values, dur, mode):
+    """SMIL animation over `values`; nothing if they are all the same."""
+    if len(set(values)) == 1:
+        return ""
+    if mode == "loop":
+        values = values + values[:1]
+        repeat = 'repeatCount="indefinite"'
+    else:
+        repeat = 'fill="freeze"'
+    n = len(values) - 1
+    times = ";".join(f"{i / n:.3f}".rstrip("0").rstrip(".") or "0" for i in range(n + 1))
+    splines = ";".join([".45 0 .55 1"] * n)
+    return (f'<animate attributeName="{attr}" values="{";".join(values)}" dur="{dur}s" '
+            f'keyTimes="{times}" calcMode="spline" keySplines="{splines}" {repeat}/>')
+
+
+def figure(view, poses, mode="loop", dur=2.0):
+    first = poses[0]
+    keys = [k for k in first if k != "head"]
+    for pose in poses:
+        assert set(pose) == set(first), "every pose needs the same parts"
+        for key in keys:
+            assert len(pose[key]) == len(first[key]), key
+    order = ([k for k in keys if k.startswith("far_")] + [k for k in keys if k.startswith("band")]
+             + [k for k in keys if not k.startswith(("far_", "band", "arm"))]
+             + [k for k in keys if k.startswith("arm")])
+    body = ""
+    for key in order:
+        if key.startswith("far_"):
+            colour, width = FAR, 10
+        elif key.startswith("band"):
+            colour, width = BAND, 5
+        else:
+            colour, width = WHITE, 13 if key == "spine" else 11
+        values = [_d(pose[key]) for pose in poses]
+        body += (f'<path d="{values[0]}" stroke="{colour}" stroke-width="{width}">'
+                 f'{_anim("d", values, dur, mode)}</path>')
+        if key.startswith(("arm", "far_arm")):
+            hx = [f"{pose[key][-1][0]:.1f}" for pose in poses]
+            hy = [f"{pose[key][-1][1]:.1f}" for pose in poses]
+            fill = FAR if key.startswith("far_") else WHITE
+            body += (f'<circle cx="{hx[0]}" cy="{hy[0]}" r="7" fill="{fill}">'
+                     f'{_anim("cx", hx, dur, mode)}{_anim("cy", hy, dur, mode)}</circle>')
+    hx0, hy0 = first["head"]
+    moves = [f"{pose['head'][0] - hx0:.1f} {pose['head'][1] - hy0:.1f}" for pose in poses]
+    head_move = _anim("transform", moves, dur, mode).replace(
+        "<animate ", '<animateTransform type="translate" ')
+    face = front_face(hx0, hy0) if view == "front" else side_face(hx0, hy0)
+    # the spine and neck go behind the head
+    return body + f"<g>{face}{head_move}</g>"
+
+
+def exercise_svg(name, dur=2.0, mirror=False):
+    view, chair, poses, mode = EXERCISES[name]
+    inner = floor() + CHAIRS[chair] + figure(view, poses, mode, dur)
+    if mirror:
+        inner = f'<g transform="translate(400 0) scale(-1 1)">{inner}</g>'
+    return svg(inner)
+
+
+# ---------------------------------------------------------------------------
+# Breathing: Emkay's face in a disc that grows when you breathe in, shrinks
+# when you breathe out, and stays while you hold your breath.
+# ---------------------------------------------------------------------------
+
+SMALL, BIG = 0.62, 1.0
+
+
+def breathing(state, seconds=0):
+    guide = (f'<circle cx="200" cy="200" r="176" stroke="#333" stroke-width="3" '
+             f'stroke-dasharray="4 10"/>')
+    disc = (f'<circle cx="200" cy="200" r="176" fill="{BLUE}" fill-opacity=".16" '
+            f'stroke="{BLUE}" stroke-width="6"/>')
+    if state in ("in", "out"):
+        a, b = (SMALL, BIG) if state == "in" else (BIG, SMALL)
+        motion = (f'<animateTransform attributeName="transform" type="scale" values="{a};{b}" '
+                  f'dur="{seconds}s" fill="freeze" calcMode="spline" keyTimes="0;1" '
+                  f'keySplines=".45 0 .55 1"/>')
+        disc = (f'<g transform="translate(200 200)"><g transform="scale({a})">'
+                f'<g transform="translate(-200 -200)">{disc}</g>{motion}</g></g>')
+    else:
+        scale = {"hold_full": BIG, "hold_empty": SMALL, "rest": SMALL}[state]
+        ring = ""
+        if state.startswith("hold"):
+            # a slow, quiet pulse of the edge: the breath is held, not gone
+            ring = (f'<circle cx="200" cy="200" r="{176 * scale + 10:.0f}" stroke="{BLUE}" '
+                    f'stroke-width="3" opacity=".5"><animate attributeName="opacity" '
+                    f'values=".15;.6;.15" dur="2s" repeatCount="indefinite"/></circle>')
+        disc = (f'<g transform="translate(200 200) scale({scale}) translate(-200 -200)">'
+                f'{disc}</g>{ring}')
+    return svg(guide + disc + front_face(200, 200, 74))
+
+
+def breath_image(phase, seconds):
+    """The picture of one breathing phase, as the skill names it."""
+    if phase in ("in", "out"):
+        return f"breathe_{phase}_{seconds:g}.svg"
+    return f"breathe_{phase}.svg"
+
+
+def all_images():
+    """Every picture the skill uses, from exercises.json and routines.json:
+    the tempo of each exercise sets how fast its picture moves."""
+    exercises = json.loads((ROOT / "exercises.json").read_text())
+    routines = json.loads((ROOT / "routines.json").read_text())
+    images = {}
+    for name in EXERCISES:
+        info = exercises[name]
+        dur = info.get("tempo", 2)
+        images[f"{name}.svg"] = exercise_svg(name, dur)
+        if info.get("sides"):
+            images[f"{name}_other.svg"] = exercise_svg(name, dur, mirror=True)
+    images["breathe_rest.svg"] = breathing("rest")
+    for routine in routines.values():
+        if not isinstance(routine, dict):
+            continue
+        for phase, seconds in routine.get("breathing", []):
+            images[breath_image(phase, seconds)] = breathing(phase, seconds)
+    return images
+
+
+def sheet(images, names, size=200, per_row=5):
+    rows = math.ceil(len(names) / per_row)
+    parts = "".join(
+        images[n].replace("<svg ", f'<svg x="{(i % per_row) * size}" y="{(i // per_row) * size}" '
+                                   f'width="{size}" height="{size}" ', 1)
+        for i, n in enumerate(names))
+    w, h = per_row * size, rows * size
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
+            f'<rect width="{w}" height="{h}" rx="16" fill="#000"/>{parts}</svg>\n')
+
+
+def main(out=ROOT / "images", with_sheet=False):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    images = all_images()
+    for name, text in images.items():
+        (out / name).write_text(text)
+    if with_sheet:
+        names = [f"{n}.svg" for n in EXERCISES] + ["breathe_in_4.svg"]
+        (ROOT / "docs").mkdir(exist_ok=True)
+        (ROOT / "docs" / "exercises.svg").write_text(sheet(images, names))
+    return images
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if a != "--sheet"]
+    made = main(args[0] if args else ROOT / "images", with_sheet="--sheet" in sys.argv)
+    print(len(made), "pictures")

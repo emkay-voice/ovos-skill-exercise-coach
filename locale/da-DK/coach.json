@@ -1,0 +1,214 @@
+{
+  "routines": {
+    "chair": {
+      "name": "stolegymnastik",
+      "names": [
+        "stolegymnastik",
+        "stoleøvelser",
+        "stoleøvelse",
+        "øvelser på en stol",
+        "øvelser på stolen",
+        "siddende øvelser",
+        "gymnastik på stolen",
+        "stoletræning"
+      ],
+      "needs": "Du skal bruge en solid stol uden hjul.",
+      "intro": "Et roligt træningsprogram, siddende på en stol. Det tager omkring fem minutter.",
+      "outro": "Det var stolegymnastikken. Godt gået!"
+    },
+    "band": {
+      "name": "elastikøvelser",
+      "names": [
+        "elastikøvelser",
+        "elastikøvelse",
+        "elastik",
+        "træningselastik",
+        "elastiktræning",
+        "øvelser med elastik"
+      ],
+      "needs": "Du skal bruge en stol og en træningselastik. Hold den, så den er lidt stram, men aldrig så stram, at det gør ondt.",
+      "intro": "Styrke til arme, skuldre og ryg, mens du sidder ned.",
+      "outro": "Det var elastikøvelserne. Godt gået!"
+    },
+    "balance": {
+      "name": "balanceøvelser",
+      "names": [
+        "balanceøvelser",
+        "balanceøvelse",
+        "balancetræning",
+        "stående øvelser"
+      ],
+      "needs": "Stil dig bag en solid stol, og hold fast i ryglænet hele tiden.",
+      "intro": "Balance og stærke ben, stående ved en stol.",
+      "outro": "Det var balanceøvelserne. Godt gået!"
+    },
+    "calm_breathing": {
+      "name": "rolig vejrtrækning",
+      "names": [
+        "rolig vejrtrækning",
+        "beroligende vejrtrækning",
+        "afslappende vejrtrækning",
+        "lang udånding"
+      ],
+      "needs": "",
+      "intro": "Når du ånder længere ud, end du ånder ind, falder du til ro. Ind i fire, ud i seks.",
+      "outro": "Mærk, hvor rolig du er nu. Godt gået."
+    },
+    "box_breathing": {
+      "name": "firkant-vejrtrækning",
+      "names": [
+        "firkant-vejrtrækning",
+        "firkantvejrtrækning",
+        "firkant vejrtrækning",
+        "boksvejrtrækning",
+        "box breathing",
+        "kasse-vejrtrækning"
+      ],
+      "needs": "",
+      "intro": "Fire sider på fire: ind i fire, hold i fire, ud i fire, hold i fire. God til at samle tankerne.",
+      "outro": "Det var firkant-vejrtrækning. Godt gået."
+    },
+    "sleep_breathing": {
+      "name": "fire-syv-otte-vejrtrækning",
+      "names": [
+        "4 7 8",
+        "fire syv otte",
+        "fire-syv-otte",
+        "søvnvejrtrækning",
+        "vejrtrækning til at sove"
+      ],
+      "needs": "",
+      "intro": "Ind i fire, hold vejret i syv, ud i otte. En rolig måde at falde i søvn på. Hvis det er svært at holde vejret, så hold det bare kortere.",
+      "outro": "Det var fire-syv-otte-vejrtrækning. Sov godt."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "march",
+      "how": [
+        "Sid ret op, lidt fri af ryglænet.",
+        "Løft det ene knæ, og så det andet, som om du marcherer."
+      ]
+    },
+    "arm_raise": {
+      "name": "armene op",
+      "how": [
+        "Lad armene hænge ned langs siden.",
+        "Løft dem op over hovedet, og sænk dem igen, langsomt."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "skuldertræk",
+      "how": [
+        "Løft skuldrene op mod ørerne.",
+        "Lad dem så falde ned, og slap af."
+      ]
+    },
+    "knee_extension": {
+      "name": "strakt ben",
+      "how": [
+        "Stræk det ene ben ud foran dig, hold det et øjeblik, og sænk det igen."
+      ]
+    },
+    "heel_toe": {
+      "name": "hæl og tå",
+      "how": [
+        "Hold fødderne i gulvet.",
+        "Løft tæerne, og så hælene, på skift."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "rejse sig op",
+      "how": [
+        "Sid ude på forkanten af stolen, med fødderne lidt fra hinanden.",
+        "Læn dig frem, og rejs dig op med armene strakt frem foran dig.",
+        "Sæt dig så ned igen, langsomt. Brug hænderne, hvis du har brug for det."
+      ]
+    },
+    "band_row": {
+      "name": "roning",
+      "how": [
+        "Læg elastikken om fødderne, og hold en ende i hver hånd.",
+        "Træk hænderne tilbage mod ribbenene, med albuerne tæt ind til kroppen.",
+        "Lad så armene række frem igen."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "træk ud til siden",
+      "how": [
+        "Hold elastikken foran brystet med begge hænder.",
+        "Træk hænderne fra hinanden, ud til siderne, og tilbage igen."
+      ]
+    },
+    "band_curl": {
+      "name": "armbøjninger",
+      "how": [
+        "Sæt fødderne på midten af elastikken, og hold i enderne.",
+        "Hold albuerne ind til siden, og bøj armene, så hænderne kommer op til skuldrene.",
+        "Sænk dem igen, langsomt."
+      ]
+    },
+    "band_side_raise": {
+      "name": "armløft til siden",
+      "how": [
+        "Sæt fødderne på elastikken, og hold i enderne med armene nede.",
+        "Løft armene ud til siden, op i skulderhøjde, og ned igen."
+      ]
+    },
+    "heel_raise": {
+      "name": "tåhævninger",
+      "how": [
+        "Hold fast i stolen.",
+        "Gå op på tæerne, og sænk hælene igen, langsomt."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "benet bagud",
+      "how": [
+        "Hold fast i stolen, og stå ret op.",
+        "Løft det ene ben strakt bagud, uden at læne dig frem, og sænk det igen."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "benet ud til siden",
+      "how": [
+        "Hold fast i stolen, og stå ret op.",
+        "Løft det ene ben ud til siden, og sænk det igen."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "stå på ét ben",
+      "how": [
+        "Hold fast i stolen.",
+        "Løft den ene fod fra gulvet, og stå på det andet ben."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Bevæg dig roligt, og stop, hvis noget gør ondt, eller hvis du bliver svimmel.",
+    "first": "Først: {name}.",
+    "next": "Nu: {name}.",
+    "last": "Og den sidste: {name}.",
+    "go": "Så kører vi.",
+    "times": "{count} gange.",
+    "times_each_side": "{count} gange til hver side.",
+    "hold_for": "Hold i {count} sekunder.",
+    "relax": "Og slap af.",
+    "other_side": "Nu den anden side.",
+    "rest": "Hvil dig et øjeblik.",
+    "breathe_in": "Ånd ind.",
+    "breathe_out": "Ånd ud.",
+    "hold_full": "Hold vejret.",
+    "hold_empty": "Hold.",
+    "round": "Runde {count}.",
+    "breathing_start": "Sid godt, med afslappede skuldre. Så begynder vi.",
+    "stopped": "Okay, så stopper vi her.",
+    "which": "Hvad har du lyst til? {list}",
+    "which_breathing": "Hvilken vejrtrækningsøvelse? {list}",
+    "list": "Jeg kan guide dig gennem {list}.",
+    "or": "eller",
+    "and": "og",
+    "unknown": "Jeg fangede ikke, hvilken du mente. Spørg bare igen, når du er klar.",
+    "busy": "Vi er midt i et træningsprogram. Sig stop, hvis du vil holde op."
+  }
+}
