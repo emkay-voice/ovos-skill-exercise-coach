@@ -476,6 +476,11 @@
     "now": [
       "Now!",
       "Go!"
+    ],
+    "music_intro_style": [
+      "Get ready – the music is {name}, as {style}.",
+      "Get ready, while we hear {name} as {style}.",
+      "Get set – here's {name}, {style} style."
     ]
   },
   "music": {

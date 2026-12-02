@@ -398,7 +398,8 @@
     ],
     "no_instrument": "Jam bandak ez du jotzeko instrumenturik, beraz oraingoan ez da musikarik egongo.",
     "music_intro": "Prestatu: musika {name} da.",
-    "now": "Orain!"
+    "now": "Orain!",
+    "music_intro_style": "Prestatu: musika {name} da, {style} estiloan."
   },
   "music": {
     "piano": "gimnasia pianoa",

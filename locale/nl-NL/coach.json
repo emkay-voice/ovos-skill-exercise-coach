@@ -402,7 +402,8 @@
     ],
     "no_instrument": "De jamband heeft geen instrument om op te spelen, dus deze keer geen muziek.",
     "music_intro": "Maak je klaar – de muziek is {name}.",
-    "now": "Nu!"
+    "now": "Nu!",
+    "music_intro_style": "Maak je klaar – de muziek is {name} als {style}."
   },
   "music": {
     "piano": "gymnastiekpiano",

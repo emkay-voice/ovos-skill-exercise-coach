@@ -35,5 +35,9 @@
   "ca": "La marxa d'Emkay",
   "gl": "A marcha de Emkay",
   "eu": "Emkayren martxa"
- }
+ },
+ "styles": [
+  "march",
+  "piano"
+ ]
 }

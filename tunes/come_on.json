@@ -35,5 +35,8 @@
   "ca": "Som-hi",
   "gl": "Imos",
   "eu": "Goazen"
- }
+ },
+ "styles": [
+  "rock"
+ ]
 }

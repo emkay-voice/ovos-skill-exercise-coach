@@ -40,9 +40,10 @@ def test_counting_keeps_the_pace_of_the_picture(texts, data):
     coach, log, _ = make(texts, data)
     coach.run("chair")
     start = next(i for i, e in enumerate(log) if e[0] == "say" and e[2] == "Here we go.")
-    # three, two, one - a second apart - then the picture moves, and "now!"
+    # three, two, one - in the time of a repetition - then the picture moves, and "now!"
+    tempo = exercises["seated_march"]["tempo"]
     assert [e[2] for e in log[start + 1:start + 4]] == ["3", "2", "1"]
-    assert [b[1] - a[1] for a, b in zip(log[start + 1:start + 4], log[start + 2:start + 5])] == [1.0, 1.0, 1.0]
+    assert [b[1] - a[1] for a, b in zip(log[start + 1:start + 4], log[start + 2:start + 5])] == [tempo] * 3
     ready_at = start
     start += 3
     show = log[start + 1]
@@ -115,7 +116,8 @@ def test_stop_ends_at_once(texts, data):
 
 
 def _counting_started(log):
-    return next(e[1] for e in log if e[0] == "say" and e[2] == "1")
+    """When the first movement is: "now!"."""
+    return next(e[1] for e in log if e[0] == "say" and e[2] == "Now!")
 
 
 def test_pause_and_continue_at_the_same_repetition(texts, data):

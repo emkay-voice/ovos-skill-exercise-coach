@@ -114,9 +114,12 @@ with rock").
 The music plays for the exercise itself. While the coach explains an
 exercise and while you rest it is quiet. After "here we go" the band plays
 a four-bar intro and builds up in it, one instrument after another; the
-coach says what the music is ("get ready – the music is Can-can"), then
-counts down "three, two, one", a number a second, and on the first bar with
-the whole band says "now!" – the first movement – and counts on from "two".
+coach says what the music is ("get ready – the music is Can-can, as
+reggae"; the style is left out for the coach's own themes in a style they
+were written for), then counts down "three, two, one" in the exercise's own
+time, and on the first bar with the whole band says "now!" – the first
+movement, as simply the next number – and counts on from "two". The intro is
+as long as that takes.
 Without music the countdown is the same, on the clock. When the exercise is done the band ends on a last chord. Every exercise gets another
 tune within the style, so it does not sound the same every time: about half
 the time one of the coach's own themes (in `tunes/`, written for it, in the

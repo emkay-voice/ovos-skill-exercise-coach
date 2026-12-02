@@ -35,5 +35,9 @@
   "ca": "Amunt i salta",
   "gl": "Arriba e salta",
   "eu": "Gora eta salto"
- }
+ },
+ "styles": [
+  "funk",
+  "radio"
+ ]
 }

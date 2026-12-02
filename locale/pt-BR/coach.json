@@ -401,7 +401,8 @@
     ],
     "no_instrument": "A jam band não tem nenhum instrumento para tocar, então desta vez não tem música.",
     "music_intro": "Prepare-se: a música é {name}.",
-    "now": "Já!"
+    "now": "Já!",
+    "music_intro_style": "Prepare-se: a música é {name} em versão {style}."
   },
   "music": {
     "piano": "piano de ginástica",

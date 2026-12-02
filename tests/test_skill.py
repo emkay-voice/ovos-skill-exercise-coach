@@ -133,9 +133,9 @@ def test_music_from_the_jam_band(skill):
     assert all(s["finish"] for s in calls["stop"])
     said = skill.said
     go = said.index("Here we go.")
-    assert said[go + 1:go + 8] == ["<music>", "Get ready – the music is Tune 1.", "three", "two", "one",
-                                   "Now!", "two"]
-    assert starts[0]["intro"] == 4 and starts[0]["lang"] == "en-US"
+    assert said[go + 1:go + 8] == ["<music>", "Get ready – the music is Tune 1, as gymnastics piano.",
+                                   "three", "two", "one", "Now!", "two"]
+    assert starts[0]["intro"] == 5 and starts[0]["lang"] == "en-US"     # 4 s to name it, 3 x 2 s to count
     # the counting waits for the intro: "one" is on the top, not before
     assert calls["one_at"] >= calls["top"][0] - 0.01
     end = said.index("<end>", go)
@@ -418,9 +418,12 @@ def test_three_two_one_now(skill):
         return say(text, **kw)
     skill._say = said
     skill.handle_routine(utterance("chair exercises"))
-    top = calls["top"][0]
-    assert [times[w] for w in ("three", "two", "one")] == [pytest.approx(top - k, abs=0.02) for k in (3, 2, 1)]
-    assert calls["one_at"] == pytest.approx(top, abs=0.02)
+    # the first exercise (seated march) has a repetition each 2 seconds: the
+    # countdown goes in the same time, so "now!" is simply the next one
+    top = calls["one_at"]
+    assert top == pytest.approx(calls["top"][0], abs=0.02)        # with the whole band
+    assert [times[w] for w in ("three", "two", "one")] == [pytest.approx(top - 2 * k, abs=0.02) for k in (3, 2, 1)]
+    assert times["two"] - times["three"] == pytest.approx(2.0, abs=0.02)
 
 
 def test_three_two_one_without_music(skill):
@@ -437,7 +440,7 @@ def test_a_pause_in_the_intro_starts_the_music_again(skill):
     said = skill._say
 
     def pausing(text, **kw):
-        if text.startswith("Get ready") and len(calls["start"]) == 1:
+        if text.startswith("Get ready") and len(calls["start"]) == 1 and "Paused" not in str(skill.said):
             skill._controls.pause()
         elif text.startswith("Paused."):
             skill._controls.resume()
@@ -459,3 +462,32 @@ def test_the_ready_picture_stands_still(skill):
                 motion={"exercise": "arm_raise", "mirror": False, "start": 5.0, "tempo": 3.0, "frozen": 5.0})
     from ovos_skill_exercise_coach.drawing import frame
     assert _picture(skill).startswith(frame("arm_raise", 0.0)[:-6]) and not skill.frames_due
+
+
+def test_the_style_is_named_with_the_tune_unless_it_is_at_home(skill):
+    import ovos_skill_exercise_coach as package
+    calls = _band(skill, mark=True)
+
+    def start(message):               # the band plays what was asked, by its own name
+        tune = message.data.get("tune")
+        own = {t["id"]: t for t in message.data.get("own", [])}
+        title = own[tune]["names"][0] if tune in own else "Can-can"
+        skill.bus.emit(message.response({"ok": True, "bar_start": time.time() + 0.5,
+                                         "top_start": time.time() + 8.5, "tempo": 120, "beats_per_bar": 4,
+                                         "tune": tune if tune in own else "can_can", "title": title}))
+    skill.bus.remove_all_listeners("ovos.jamband.background.start")
+    skill.bus.on("ovos.jamband.background.start", start)
+    package.random.random = lambda: 0.1                  # the coach's own themes
+    skill.settings["music"] = "rock"
+    skill.handle_routine(utterance("chair exercises"))
+    assert "Get ready – the music is Come on." in skill.said             # rock: its home
+    package.random.random = lambda: 0.99
+    skill.said.clear()
+    skill.settings["music"] = "reggae"
+    skill.handle_routine(utterance("chair exercises"))
+    assert "Get ready – the music is Can-can, as reggae." in skill.said
+
+
+def test_the_intro_fits_the_countdown(skill):
+    from ovos_skill_exercise_coach import ExerciseCoachSkill as S
+    assert S._intro_bars(1) == 4 and S._intro_bars(2) == 5 and S._intro_bars(3) == 7 and S._intro_bars(None) == 4

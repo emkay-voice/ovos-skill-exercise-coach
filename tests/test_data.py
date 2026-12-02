@@ -43,7 +43,7 @@ def _shape(value):
 
 def _fields(value):
     variants = value if isinstance(value, list) else [value]
-    return [{f for f in ("{name}", "{count}", "{list}") if f in v} for v in variants]
+    return [{f for f in ("{name}", "{count}", "{list}", "{style}") if f in v} for v in variants]
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -123,7 +123,7 @@ def test_every_name_finds_its_routine(lang):
 
 #: what the coach may say in different ways: the words around the training
 FILLER = {"go", "rest", "halfway", "last_rep", "other_side", "relax", "cheer", "continue", "again",
-          "skipped", "week_first", "week_count", "streak", "music_intro", "now"}
+          "skipped", "week_first", "week_count", "streak", "music_intro", "music_intro_style", "now"}
 
 
 def test_only_the_filler_varies():

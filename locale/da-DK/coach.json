@@ -482,6 +482,11 @@
     "now": [
       "Nu!",
       "Start!"
+    ],
+    "music_intro_style": [
+      "Gør dig klar – musikken er {name} som {style}.",
+      "Gør klar, imens vi hører {name} som {style}.",
+      "Vi gør klar – her er {name} som {style}."
     ]
   },
   "music": {

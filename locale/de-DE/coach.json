@@ -409,7 +409,8 @@
     ],
     "no_instrument": "Die Jam-Band hat kein Instrument zum Spielen, also diesmal keine Musik.",
     "music_intro": "Mach dich bereit – die Musik ist {name}.",
-    "now": "Jetzt!"
+    "now": "Jetzt!",
+    "music_intro_style": "Mach dich bereit – die Musik ist {name} als {style}."
   },
   "music": {
     "piano": "Gymnastikklavier",
@@ -417,11 +418,11 @@
     "funk": "Funk",
     "jazz": "Jazz",
     "march": "Marschmusik",
-    "rock": "rock",
-    "reggae": "reggae",
-    "disco": "disco",
-    "blues": "blues",
-    "bossa": "bossa nova",
-    "tango": "tango"
+    "rock": "Rock",
+    "reggae": "Reggae",
+    "disco": "Disco",
+    "blues": "Blues",
+    "bossa": "Bossa Nova",
+    "tango": "Tango"
   }
 }

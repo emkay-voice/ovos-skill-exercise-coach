@@ -35,5 +35,8 @@
   "ca": "A poc a poc",
   "gl": "Amodo e con calma",
   "eu": "Poliki eta lasai"
- }
+ },
+ "styles": [
+  "tango"
+ ]
 }

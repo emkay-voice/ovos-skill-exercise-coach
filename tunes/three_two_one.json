@@ -35,5 +35,9 @@
   "ca": "Tres, dos, u",
   "gl": "Tres, dous, un",
   "eu": "Hiru, bi, bat"
- }
+ },
+ "styles": [
+  "disco",
+  "radio"
+ ]
 }

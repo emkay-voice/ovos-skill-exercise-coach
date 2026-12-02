@@ -95,7 +95,9 @@ ROUTINE_MUSIC = {
 WORKOUT_TEMPO, BREATHING_TEMPO = 120, 60
 BREATHING_MUSIC = ("pop", ["strings"])
 #: bars of music before the first count of an exercise
-INTRO_BARS = 4               # the band builds up in it: a part comes in each bar
+INTRO_BARS = 4               # at least; the band builds up in it: a part comes in each bar
+#: seconds the coach takes to say what the music is, before "three, two, one"
+NAMING_SECONDS = 4.0
 #: the coach's own themes (tunes/*.json, as the jam band's tune files),
 #: played about this often; the rest of the time a tune of the band's library
 OWN_SHARE = 0.5
@@ -403,7 +405,7 @@ class ExerciseCoachSkill(ConversationalSkill):
             return None, False
         return random.choice(ROUTINE_MUSIC.get(routine_id, tuple(MUSIC))), wants
 
-    def _music_begin(self):
+    def _music_begin(self, tempo=None):
         """The music for one exercise (or a breathing session): from its
         intro; the counting starts on the bar after it (_align). Called by
         the coach after "here we go"."""
@@ -416,7 +418,7 @@ class ExerciseCoachSkill(ConversationalSkill):
         volume = self._volume_now
         data = {"style": style, "parts": parts, "volume": volume, "source": self.skill_id,
                 "tempo": BREATHING_TEMPO if breathing else WORKOUT_TEMPO,
-                "intro": BREATHING_INTRO_BARS if breathing else INTRO_BARS, "steady": True,
+                "intro": BREATHING_INTRO_BARS if breathing else self._intro_bars(tempo), "steady": True,
                 "lang": self.lang}
         if not breathing:
             data.update(self._tune_wish())
@@ -441,7 +443,20 @@ class ExerciseCoachSkill(ConversationalSkill):
         top = base + (float(data["top_start"]) - float(data["bar_start"]) if "top_start" in data
                       else 0.0)
         self._music = {"choice": choice, "beat": beat, "bar": bar, "base": base, "top": top}
-        return {"top": top, "beat": beat, "title": str(data.get("title") or "")}
+        # the style is named with the tune ("Can-can, as reggae"), unless it is
+        # the coach's own theme in a style it was written for
+        tune = str(data.get("tune") or "")
+        at_home = choice in OWN_TUNES.get(tune, {}).get("styles", [])
+        style = "" if breathing or at_home else texts["music"].get(choice, "")
+        return {"top": top, "beat": beat, "title": str(data.get("title") or ""), "style": style}
+
+    @staticmethod
+    def _intro_bars(tempo):
+        """Bars of intro: room to name the music and count "three, two, one"
+        in the time of a repetition - so "now!" comes with the whole band."""
+        bar = 4 * 60.0 / WORKOUT_TEMPO
+        need = NAMING_SECONDS + 3 * float(tempo or 1.0)
+        return max(INTRO_BARS, math.ceil(need / bar))
 
     def _tune_wish(self):
         """Which tune: one of the coach's own themes about half the time,

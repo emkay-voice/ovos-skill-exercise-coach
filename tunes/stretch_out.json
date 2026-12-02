@@ -35,5 +35,9 @@
   "ca": "Estira't",
   "gl": "Estírate",
   "eu": "Luzatu"
- }
+ },
+ "styles": [
+  "jazz",
+  "bossa"
+ ]
 }
