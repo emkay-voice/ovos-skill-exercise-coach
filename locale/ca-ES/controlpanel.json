@@ -65,5 +65,9 @@
  "coach.music.salsa": "Salsa",
  "coach.music.rumba": "Rumba",
  "coach.music.country": "Country",
- "coach.music.quadrille": "Quadrilla"
+ "coach.music.quadrille": "Quadrilla",
+ "coach.breaks": "Pausa curta mentre treballo, cada (minuts)",
+ "coach.breaks.hint": "Els dies feiners, entre les hores de sota. 45 és un bon començament; 0 per no fer pauses. No quan no ets al dispositiu, si ho pot saber.",
+ "coach.break_from": "Pauses des de",
+ "coach.break_to": "Pauses fins a"
 }

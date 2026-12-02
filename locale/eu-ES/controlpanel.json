@@ -65,5 +65,9 @@
  "coach.music.salsa": "Salsa",
  "coach.music.rumba": "Rumba",
  "coach.music.country": "Country",
- "coach.music.quadrille": "Kuadrilla"
+ "coach.music.quadrille": "Kuadrilla",
+ "coach.breaks": "Atseden laburra lanean ari naizen bitartean, (minuturo)",
+ "coach.breaks.hint": "Lanegunetan, beheko orduen artean. 45 hasiera ona da; 0 atsedenik ez izateko. Ez gailutik kanpo zaudenean, jakin badezake.",
+ "coach.break_from": "Atsedenak noiztik",
+ "coach.break_to": "Atsedenak noiz arte"
 }

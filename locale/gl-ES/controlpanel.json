@@ -65,5 +65,9 @@
  "coach.music.salsa": "Salsa",
  "coach.music.rumba": "Rumba",
  "coach.music.country": "Country",
- "coach.music.quadrille": "Cuadrilla"
+ "coach.music.quadrille": "Cuadrilla",
+ "coach.breaks": "Pausa curta mentres traballo, cada (minutos)",
+ "coach.breaks.hint": "Os días laborables, entre as horas de abaixo. 45 é un bo comezo; 0 para non facer pausas. Non cando non estás no dispositivo, se pode sabelo.",
+ "coach.break_from": "Pausas desde",
+ "coach.break_to": "Pausas ata"
 }

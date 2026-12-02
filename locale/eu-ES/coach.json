@@ -406,7 +406,10 @@
     "tour_no_band": "Jam banda instalatuta, musika entzungo da kontaketaren erritmoan.",
     "tour_change": "Entrenatzaileak musika aukeratzen du, edo zuk esaten duzu; adibidez: {example}. Dena kontrol panelean ere konfigura dezakezu. Ariketan zehar esan dezakezu: pausa, jarraitu, saltatu, berriro, zenbat falta diren, ozenago, baxuago edo gelditu.",
     "tour_ask": "Zein entrenamendu egin nahi duzu?",
-    "tour_example": "{morning}, {rock} musikarekin"
+    "tour_example": "{morning}, {rock} musikarekin",
+    "break_title": "Atseden hartzeko ordua",
+    "break_start": "Hasi",
+    "break_later": "10 minutu barru"
   },
   "music": {
     "piano": "gimnasia pianoa",

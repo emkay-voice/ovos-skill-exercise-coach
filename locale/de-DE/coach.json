@@ -417,7 +417,10 @@
     "tour_no_band": "Mit der installierten Jamband läuft Musik mit, im Takt des Zählens.",
     "tour_change": "Der Coach wählt die Musik, oder du sagst es – zum Beispiel: {example}. Alles lässt sich auch im Kontrollzentrum einstellen. Während des Trainings kannst du Pause, weiter, überspringen, noch einmal, wie viele noch, lauter, leiser oder Stopp sagen.",
     "tour_ask": "Welches Training möchtest du machen?",
-    "tour_example": "{morning} mit {rock}"
+    "tour_example": "{morning} mit {rock}",
+    "break_title": "Zeit für eine Pause",
+    "break_start": "Start",
+    "break_later": "In 10 Minuten"
   },
   "music": {
     "piano": "Gymnastikklavier",

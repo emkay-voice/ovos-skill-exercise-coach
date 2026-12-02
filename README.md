@@ -95,6 +95,22 @@ The settings are on the coach's own page in
 | `cool_down` | true | Offer a minute of calm breathing after a workout |
 | `reminder_time` | empty | A time like `10:00`: every day then, the coach suggests a routine |
 | `reminder_routine` | `morning` | What it suggests: a routine, or `any` for something different each day |
+| `break_minutes` | 0 | A short break while you work: every so many minutes (45 is a good start) the coach offers the office break; 0 for none |
+| `break_from`, `break_to` | `08:00`, `16:00` | The breaks come on weekdays between these times |
+
+## Breaks while you work
+
+With `break_minutes` set, the coach offers the office break every so often on
+weekdays, between `break_from` and `break_to`. It asks by voice, and it also
+sends `ovos.attention` on the bus, so a device that can show it does – Emkay
+shows a notification with *Start* and *In 10 minutes* when it is behind
+other windows, and comes to the front when you tap *Start*
+([emkay-voice/emkay#173](https://github.com/emkay-voice/emkay/issues/173)).
+Tap or say yes, and the break starts; *In 10 minutes* asks again then.
+
+No break when you are away: if the device has a presence sensor
+(`presence_user_active`, e.g. [ovos-phal-plugin-browser](https://github.com/emkay-voice/ovos-phal-plugin-browser)'s,
+turned on in its settings), the coach asks it first.
 
 ## The control panel's page
 

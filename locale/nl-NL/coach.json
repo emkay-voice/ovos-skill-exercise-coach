@@ -410,7 +410,10 @@
     "tour_no_band": "Met de jamband geïnstalleerd speelt er muziek mee, op de maat van het tellen.",
     "tour_change": "De coach kiest de muziek, of jij zegt het; bijvoorbeeld: {example}. Je kunt alles ook instellen in het configuratiescherm. Tijdens het trainen kun je pauze, verder, overslaan, nog een keer, hoeveel nog, harder, zachter of stop zeggen.",
     "tour_ask": "Welke training wil je doen?",
-    "tour_example": "{morning} met {rock}"
+    "tour_example": "{morning} met {rock}",
+    "break_title": "Tijd voor een pauze",
+    "break_start": "Start",
+    "break_later": "Over 10 minuten"
   },
   "music": {
     "piano": "gymnastiekpiano",

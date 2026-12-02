@@ -283,6 +283,30 @@
        "label": "coach.routine.morning"
       }
      ]
+    },
+    {
+     "name": "break_minutes",
+     "label": "coach.breaks",
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 240,
+     "step": 5,
+     "hint": "coach.breaks.hint"
+    },
+    {
+     "name": "break_from",
+     "label": "coach.break_from",
+     "type": "text",
+     "default": "08:00",
+     "max_length": 5
+    },
+    {
+     "name": "break_to",
+     "label": "coach.break_to",
+     "type": "text",
+     "default": "16:00",
+     "max_length": 5
     }
    ],
    "heading": "coach.settings"

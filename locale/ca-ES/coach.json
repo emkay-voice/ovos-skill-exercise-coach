@@ -407,7 +407,10 @@
     "tour_no_band": "Amb la jam band instal·lada, sona música al ritme del compte.",
     "tour_change": "L'entrenador tria la música, o la dius tu; per exemple: {example}. També ho pots configurar tot al tauler de control. Durant l'exercici pots dir pausa, continua, salta, una altra vegada, quants en queden, més fort, més fluix o para.",
     "tour_ask": "Quin entrenament vols fer?",
-    "tour_example": "{morning} amb {rock}"
+    "tour_example": "{morning} amb {rock}",
+    "break_title": "Hora de fer una pausa",
+    "break_start": "Comença",
+    "break_later": "D'aquí a 10 minuts"
   },
   "music": {
     "piano": "piano de gimnàstica",

@@ -65,5 +65,9 @@
  "coach.music.salsa": "Salsa",
  "coach.music.rumba": "Rumba",
  "coach.music.country": "Country",
- "coach.music.quadrille": "Quadrilha"
+ "coach.music.quadrille": "Quadrilha",
+ "coach.breaks": "Pausa curta enquanto trabalho, a cada (minutos)",
+ "coach.breaks.hint": "Em dias úteis, entre os horários abaixo. 45 é um bom começo; 0 para nenhuma pausa. Não quando você está longe do dispositivo, se ele puder saber.",
+ "coach.break_from": "Pausas a partir das",
+ "coach.break_to": "Pausas até as"
 }

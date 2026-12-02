@@ -573,3 +573,75 @@ def test_a_waltz_has_three_beats_in_the_bar(skill):
     skill.settings["music"] = "waltz"
     skill.handle_routine(utterance("chair exercises"))
     assert calls["start"][0]["style"] == "waltz" and calls["start"][0]["intro"] == 7
+
+
+# -- breaks while you work (emkay-voice/emkay#173) ------------------------------
+
+def _break_skill(skill, present=True):
+    skill.settings.update({"music": "off", "cool_down": False})
+    skill._work_time = lambda now=None: True
+    state = "on" if present else "off"
+    skill.bus.on("ovos.phal.sensor.get", lambda m: skill.bus.emit(m.response(
+        {"sensors": {"presence_user_active": {"state": state, "attributes": {}}}})))
+    sent = []
+    for t in ("ovos.attention", "ovos.attention.clear"):
+        skill.bus.on(t, lambda m: sent.append((m.msg_type, m.data)))
+    return sent
+
+
+def test_breaks_are_scheduled_every_so_many_minutes(skill):
+    scheduled = []
+    skill.schedule_repeating_event = lambda handler, when, freq, name=None: scheduled.append((freq, name))
+    skill.settings["break_minutes"] = 45
+    skill._schedule_breaks()
+    assert scheduled == [(2700, "exercise_break")]
+    skill.settings["break_minutes"] = 0
+    skill._schedule_breaks()
+    assert len(scheduled) == 1
+
+
+def test_breaks_only_on_weekdays_between_the_times(skill):
+    import datetime
+    skill.settings.update({"break_from": "08:00", "break_to": "16:00"})
+    assert skill._work_time(datetime.datetime(2026, 12, 2, 10, 0))        # a Wednesday
+    assert not skill._work_time(datetime.datetime(2026, 12, 2, 17, 0))
+    assert not skill._work_time(datetime.datetime(2026, 12, 5, 10, 0))    # a Saturday
+
+
+def test_a_break_asks_shows_and_starts(skill):
+    sent = _break_skill(skill)
+    skill.answers.append("yes")
+    skill.handle_break()
+    assert skill.said[0] == "Time to move a little! Shall we do office break?"
+    kind, data = sent[0]
+    assert kind == "ovos.attention" and data["id"] == "exercise_coach.break"
+    assert [a["id"] for a in data["actions"]] == ["start", "later"]
+    assert data["actions"][1]["focus"] is False
+    assert ("ovos.attention.clear", {"id": "exercise_coach.break"}) in sent
+    assert "Back to work, a little looser. Well done!" in skill.said
+
+
+def test_a_tap_on_start_starts_and_later_comes_back(skill):
+    _break_skill(skill)
+    skill.handle_break()                         # no answer by voice: the notification waits
+    assert skill._break_open
+    skill.handle_attention_action(Message("ovos.attention.action",
+                                          {"id": "exercise_coach.break", "action": "start"}))
+    assert "Back to work, a little looser. Well done!" in skill.said
+    # a second tap (or a late "yes") does nothing
+    skill.said.clear()
+    skill.handle_attention_action(Message("ovos.attention.action",
+                                          {"id": "exercise_coach.break", "action": "start"}))
+    assert skill.said == []
+    later = []
+    skill.schedule_event = lambda handler, when, name=None: later.append(name)
+    skill.handle_break()
+    skill.handle_attention_action(Message("ovos.attention.action",
+                                          {"id": "exercise_coach.break", "action": "later"}))
+    assert later == ["exercise_break_later"]
+
+
+def test_no_break_when_you_are_away(skill):
+    sent = _break_skill(skill, present=False)
+    skill.handle_break()
+    assert skill.said == [] and sent == []
