@@ -373,3 +373,29 @@ def test_every_style_of_the_band(skill, words, style):
         assert "brass" in calls["start"][0]["parts"]
     if "piano" in words:
         assert "brass" not in calls["start"][0]["parts"]
+
+
+def test_the_coachs_own_themes(skill):
+    """About half the time the band plays one of the coach's own themes,
+    which the coach brings along; not the same one twice running."""
+    import ovos_skill_exercise_coach as package
+    from ovos_skill_exercise_coach import OWN_TUNES
+    calls = _band(skill)
+    package.random.random = lambda: 0.1
+    skill.settings["music"] = "rock"
+    skill.handle_routine(utterance("chair exercises"))
+    first, second = calls["start"][0], calls["start"][1]
+    assert first["tune"] == "coach:come_on" and first["own"] == [OWN_TUNES["coach:come_on"]]
+    assert first["own"][0]["notes"] and first["own"][0]["chords"]
+    package.random.random = lambda: 0.99
+
+
+def test_own_themes_add_up():
+    from ovos_skill_exercise_coach import OWN_TUNES
+    assert len(OWN_TUNES) >= 5
+    for tid, tune in OWN_TUNES.items():
+        bars = tune["notes"]
+        assert len(tune["chords"]) == len(bars), tid
+        for i, bar in enumerate(bars):
+            beats = sum(float(tok.partition(":")[2] or 1) for tok in bar.split())
+            assert abs(beats - 4) < 1e-9, (tid, i + 1)

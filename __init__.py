@@ -96,9 +96,25 @@ WORKOUT_TEMPO, BREATHING_TEMPO = 120, 60
 BREATHING_MUSIC = ("pop", ["strings"])
 #: bars of music before the first count of an exercise
 INTRO_BARS = 2
+#: the coach's own themes (tunes/*.json, as the jam band's tune files),
+#: played about this often; the rest of the time a tune of the band's library
+OWN_SHARE = 0.5
 BREATHING_INTRO_BARS = 1
 CONTROLS = ("resume", "pause", "skip", "again", "left")
 HISTORY_KEEP = 1000
+
+
+def _own_tunes():
+    """The coach's own themes, for the jam band ("own" in background.start)."""
+    tunes = {}
+    for path in sorted((HERE / "tunes").glob("*.json")):
+        tune = json.loads(path.read_text(encoding="utf-8"))
+        tune["id"] = f"coach:{path.stem}"
+        tunes[tune["id"]] = tune
+    return tunes
+
+
+OWN_TUNES = _own_tunes()
 
 
 def _load(name):
@@ -402,7 +418,7 @@ class ExerciseCoachSkill(ConversationalSkill):
                 "tempo": BREATHING_TEMPO if breathing else WORKOUT_TEMPO,
                 "intro": BREATHING_INTRO_BARS if breathing else INTRO_BARS, "steady": True}
         if not breathing:
-            data.update(tune="any", **{"not": self._tunes[-3:]})   # a tune not heard just now
+            data.update(self._tune_wish())
         answer = self.bus.wait_for_response(Message("ovos.jamband.background.start", data),
                                             "ovos.jamband.background.start.response", timeout=5)
         data = answer.data if answer else {}
@@ -424,6 +440,16 @@ class ExerciseCoachSkill(ConversationalSkill):
         top = base + (float(data["top_start"]) - float(data["bar_start"]) if "top_start" in data
                       else 0.0)
         self._music = {"choice": choice, "beat": beat, "bar": bar, "base": base, "top": top}
+
+    def _tune_wish(self):
+        """Which tune: one of the coach's own themes about half the time,
+        else any of the band's library - not one heard just now."""
+        recent = self._tunes[-3:]
+        own = [t for t in OWN_TUNES if t not in recent]
+        if own and random.random() < OWN_SHARE:
+            tune = random.choice(own)
+            return {"tune": tune, "own": [OWN_TUNES[tune]]}
+        return {"tune": "any", "not": [t for t in recent if not t.startswith("coach:")]}
 
     def _music_end(self, finish=True):
         """The exercise is over: the band ends on a last chord (or at once)."""

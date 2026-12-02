@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-exercise-coach"
-version = "0.1.0a8"
+version = "0.1.0a9"
 description = "Guided exercises at home, by voice and with moving pictures: chair exercises, an exercise band, dumbbells, balance, stretching, a standing workout and calm breathing - with the jam band playing along if you like. No gym needed."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -44,4 +44,4 @@ packages = ["ovos_skill_exercise_coach"]
 ovos_skill_exercise_coach = ""
 
 [tool.setuptools.package-data]
-ovos_skill_exercise_coach = ["locale/**/*", "images/*.svg", "*.json", "*.png", "controlpanel.svg"]
+ovos_skill_exercise_coach = ["locale/**/*", "images/*.svg", "tunes/*.json", "*.json", "*.png", "controlpanel.svg"]

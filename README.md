@@ -115,8 +115,12 @@ The music plays for the exercise itself. While the coach explains an
 exercise and while you rest it is quiet. After "here we go" the band plays
 an intro, the counting starts on the bar after it ("one"), and when the
 exercise is done the band ends on a last chord. Every exercise gets another
-tune within the style (a well-known melody from the jam band's library), so
-it does not sound the same every time. Every workout is at 120 beats a
+tune within the style, so it does not sound the same every time: about half
+the time one of the coach's own themes (in `tunes/`, written for it, in the
+jam band's tune format - "The Emkay march", "Up and hop", "Stretch out",
+"Come on", "Three, two, one", "Slow and steady"), which it brings along to
+the band, and otherwise a well-known melody from the jam band's library (its
+own themes need ovos-skill-jamband 0.3.0a7). Every workout is at 120 beats a
 minute and every exercise's tempo is a whole number of beats, so the
 counting, the moving picture and the music go together. Breathing gets soft
 strings at 60, a beat a second.

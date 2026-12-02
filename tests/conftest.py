@@ -99,6 +99,7 @@ def skill():
     import ovos_skill_exercise_coach as package
     from ovos_skill_exercise_coach import coach as coach_module_for_pick
     package.random.choice = lambda options: options[0]
+    package.random.random = lambda: 0.99      # the band's library, unless a test says otherwise
     coach_module_for_pick.random.choice = lambda options: options[0]
     # the moving picture's next frames are kept, not timed: a test runs them
     s.frames_due = []
