@@ -402,6 +402,13 @@
     "piano": "gimnasia pianoa",
     "radio": "irratiko gimnasia",
     "funk": "funk",
-    "jazz": "jazz"
+    "jazz": "jazz",
+    "march": "martxa musika",
+    "rock": "rock",
+    "reggae": "reggae",
+    "disco": "disco",
+    "blues": "blues",
+    "bossa": "bossa nova",
+    "tango": "tango"
   }
 }

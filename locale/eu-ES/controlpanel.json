@@ -50,5 +50,12 @@
  "coach.routine.calm_breathing": "Arnasketa lasaia",
  "coach.routine.box_breathing": "Arnasketa karratua",
  "coach.routine.sleep_breathing": "Lau zazpi zortzi arnasketa",
- "coach.music.auto": "Entrenatzaileak aukeratzen du"
+ "coach.music.auto": "Entrenatzaileak aukeratzen du",
+ "coach.music.march": "Martxa musika (banda)",
+ "coach.music.rock": "Rock",
+ "coach.music.reggae": "Reggae",
+ "coach.music.disco": "Disco",
+ "coach.music.blues": "Blues",
+ "coach.music.bossa": "Bossa nova",
+ "coach.music.tango": "Tango"
 }

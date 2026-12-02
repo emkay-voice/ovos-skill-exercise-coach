@@ -134,6 +134,34 @@
       {
        "value": "jazz",
        "label": "coach.music.jazz"
+      },
+      {
+       "value": "march",
+       "label": "coach.music.march"
+      },
+      {
+       "value": "rock",
+       "label": "coach.music.rock"
+      },
+      {
+       "value": "reggae",
+       "label": "coach.music.reggae"
+      },
+      {
+       "value": "disco",
+       "label": "coach.music.disco"
+      },
+      {
+       "value": "blues",
+       "label": "coach.music.blues"
+      },
+      {
+       "value": "bossa",
+       "label": "coach.music.bossa"
+      },
+      {
+       "value": "tango",
+       "label": "coach.music.tango"
       }
      ]
     },

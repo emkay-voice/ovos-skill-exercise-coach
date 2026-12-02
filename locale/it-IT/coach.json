@@ -403,6 +403,13 @@
     "piano": "pianoforte da ginnastica",
     "radio": "ginnastica alla radio",
     "funk": "funk",
-    "jazz": "jazz"
+    "jazz": "jazz",
+    "march": "musica da marcia",
+    "rock": "rock",
+    "reggae": "reggae",
+    "disco": "disco",
+    "blues": "blues",
+    "bossa": "bossa nova",
+    "tango": "tango"
   }
 }

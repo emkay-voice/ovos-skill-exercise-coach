@@ -50,5 +50,12 @@
  "coach.routine.calm_breathing": "Rustige ademhaling",
  "coach.routine.box_breathing": "Vierkantsademhaling",
  "coach.routine.sleep_breathing": "Vier zeven acht ademhaling",
- "coach.music.auto": "De coach kiest"
+ "coach.music.auto": "De coach kiest",
+ "coach.music.march": "Marsmuziek (fanfare)",
+ "coach.music.rock": "Rock",
+ "coach.music.reggae": "Reggae",
+ "coach.music.disco": "Disco",
+ "coach.music.blues": "Blues",
+ "coach.music.bossa": "Bossa nova",
+ "coach.music.tango": "Tango"
 }

@@ -357,3 +357,19 @@ def test_panel(skill):
     assert _panel(skill, "history") == {"items": []}
     assert _panel(skill, "start", {"id": "nope"})["error"]
     assert _panel(skill, "stop") == {"stopped": False}
+
+
+@pytest.mark.parametrize("words, style", [("morning exercises with rock", "rock"),
+                                          ("morning exercises with reggae", "reggae"),
+                                          ("chair exercises with a marching band", "march"),
+                                          ("chair exercises with gymnastics piano", "march"),
+                                          ("office break with bossa nova", "bossa"),
+                                          ("stretching with tango", "tango")])
+def test_every_style_of_the_band(skill, words, style):
+    calls = _band(skill)
+    skill.handle_routine(utterance(words))
+    assert calls["start"][0]["style"] == style
+    if "marching" in words:
+        assert "brass" in calls["start"][0]["parts"]
+    if "piano" in words:
+        assert "brass" not in calls["start"][0]["parts"]

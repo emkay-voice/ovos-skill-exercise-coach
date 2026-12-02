@@ -406,6 +406,13 @@
     "piano": "gymnastiekpiano",
     "radio": "radiogymnastiek",
     "funk": "funk",
-    "jazz": "jazz"
+    "jazz": "jazz",
+    "march": "marsmuziek",
+    "rock": "rock",
+    "reggae": "reggae",
+    "disco": "disco",
+    "blues": "blues",
+    "bossa": "bossa nova",
+    "tango": "tango"
   }
 }

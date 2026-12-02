@@ -76,13 +76,21 @@ MUSIC = {
     "radio": ("pop", ["drums", "bass", "piano", "strings"]),     # radio gymnastics, a bit more modern
     "funk": ("funk", ["drums", "bass", "guitar", "piano", "brass"]),
     "jazz": ("swing", ["drums", "bass", "piano", "sax"]),
+    "march": ("march", ["drums", "bass", "piano", "brass"]),    # a brass band
+    "rock": ("rock", ["drums", "bass", "guitar", "organ"]),
+    "reggae": ("reggae", ["drums", "bass", "guitar", "organ"]),
+    "disco": ("disco", ["drums", "bass", "strings", "guitar", "brass"]),
+    "blues": ("blues", ["drums", "bass", "piano", "guitar", "organ"]),
+    "bossa": ("bossa", ["drums", "bass", "guitar", "piano", "sax"]),
+    "tango": ("tango", ["bandoneon", "bass", "piano", "strings"]),
 }
 DEFAULT_MUSIC = "piano"
 #: with the setting "auto" the coach chooses: one of these for the routine
 ROUTINE_MUSIC = {
-    "chair": ("piano", "jazz"), "morning": ("radio", "piano"), "standing": ("radio", "funk"),
-    "band": ("funk", "radio"), "dumbbells": ("funk", "radio"), "balance": ("piano", "jazz"),
-    "stretching": ("jazz", "piano"), "office_break": ("jazz", "funk"),
+    "chair": ("piano", "jazz", "march", "bossa"), "morning": ("radio", "piano", "rock", "march"),
+    "standing": ("radio", "funk", "rock", "disco"), "band": ("funk", "disco", "rock"),
+    "dumbbells": ("funk", "rock", "disco"), "balance": ("piano", "jazz", "bossa", "tango"),
+    "stretching": ("jazz", "bossa", "blues", "reggae"), "office_break": ("jazz", "funk", "reggae", "bossa"),
 }
 WORKOUT_TEMPO, BREATHING_TEMPO = 120, 60
 BREATHING_MUSIC = ("pop", ["strings"])

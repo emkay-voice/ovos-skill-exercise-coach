@@ -50,5 +50,12 @@
  "coach.routine.sleep_breathing": "Fire-syv-otte-vejrtrækning",
  "coach.routines": "Træningsprogrammer",
  "coach.settings": "Indstillinger",
- "coach.music.auto": "Coachen vælger"
+ "coach.music.auto": "Coachen vælger",
+ "coach.music.march": "Marchmusik (orkester)",
+ "coach.music.rock": "Rock",
+ "coach.music.reggae": "Reggae",
+ "coach.music.disco": "Disco",
+ "coach.music.blues": "Blues",
+ "coach.music.bossa": "Bossa nova",
+ "coach.music.tango": "Tango"
 }

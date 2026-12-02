@@ -50,5 +50,12 @@
  "coach.routine.calm_breathing": "Respirazione calma",
  "coach.routine.box_breathing": "Respirazione quadrata",
  "coach.routine.sleep_breathing": "Respirazione quattro sette otto",
- "coach.music.auto": "Sceglie il coach"
+ "coach.music.auto": "Sceglie il coach",
+ "coach.music.march": "Musica da marcia (banda)",
+ "coach.music.rock": "Rock",
+ "coach.music.reggae": "Reggae",
+ "coach.music.disco": "Disco",
+ "coach.music.blues": "Blues",
+ "coach.music.bossa": "Bossa nova",
+ "coach.music.tango": "Tango"
 }

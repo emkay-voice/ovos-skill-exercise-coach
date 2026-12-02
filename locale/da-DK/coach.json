@@ -478,6 +478,13 @@
     "piano": "gymnastikklaver",
     "radio": "radiogymnastik",
     "funk": "funk",
-    "jazz": "jazz"
+    "jazz": "jazz",
+    "march": "marchmusik",
+    "rock": "rock",
+    "reggae": "reggae",
+    "disco": "disco",
+    "blues": "blues",
+    "bossa": "bossa nova",
+    "tango": "tango"
   }
 }

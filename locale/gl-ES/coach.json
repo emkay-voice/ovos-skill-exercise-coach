@@ -403,6 +403,13 @@
     "piano": "piano de ximnasia",
     "radio": "ximnasia de radio",
     "funk": "funk",
-    "jazz": "jazz"
+    "jazz": "jazz",
+    "march": "música de marcha",
+    "rock": "rock",
+    "reggae": "reggae",
+    "disco": "disco",
+    "blues": "blues",
+    "bossa": "bossa nova",
+    "tango": "tango"
   }
 }

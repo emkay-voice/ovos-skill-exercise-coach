@@ -472,6 +472,13 @@
     "piano": "gymnastics piano",
     "radio": "radio gymnastics",
     "funk": "funk",
-    "jazz": "jazz"
+    "jazz": "jazz",
+    "march": "march music",
+    "rock": "rock",
+    "reggae": "reggae",
+    "disco": "disco",
+    "blues": "blues",
+    "bossa": "bossa nova",
+    "tango": "tango"
   }
 }

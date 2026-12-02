@@ -86,7 +86,7 @@ The settings are on the coach's own page in
 | `count_aloud` | true | Count the repetitions (and the seconds of a breath) aloud |
 | `show_pictures` | true | Show the moving pictures on the screen |
 | `safety_note` | true | Say "move gently, and stop if anything hurts" at the start |
-| `music` | `auto` | `auto` (the coach chooses, if the jam band is installed), `off`, `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk` or `jazz` |
+| `music` | `auto` | `auto` (the coach chooses, if the jam band is installed), `off`, `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk`, `jazz`, `march` (a brass band), `rock`, `reggae`, `disco`, `blues`, `bossa` or `tango` |
 | `music_volume` | 30 | How loud the music is, 10–100; it stays at this level while the coach speaks |
 | `cool_down` | true | Offer a minute of calm breathing after a workout |
 | `reminder_time` | empty | A time like `10:00`: every day then, the coach suggests a routine |
@@ -107,7 +107,9 @@ nobody is asked, since which music is hard to say before you have heard it.
 You can say it right away ("morning exercises with piano", "chair exercises
 with jazz", "... without music"), change it while you exercise ("play some
 funk", "louder", "no music"), or set it once and for all in the settings:
-the old gymnastics piano, radio gymnastics, funk or jazz.
+the old gymnastics piano, radio gymnastics, funk, jazz, a brass band's
+march, rock, reggae, disco, blues, bossa nova or tango ("morning exercises
+with rock").
 
 The music plays for the exercise itself. While the coach explains an
 exercise and while you rest it is quiet. After "here we go" the band plays

@@ -50,5 +50,12 @@
  "coach.routine.sleep_breathing": "Four seven eight breathing",
  "coach.routines": "Workouts",
  "coach.settings": "Settings",
- "coach.music.auto": "The coach chooses"
+ "coach.music.auto": "The coach chooses",
+ "coach.music.march": "March music (brass band)",
+ "coach.music.rock": "Rock",
+ "coach.music.reggae": "Reggae",
+ "coach.music.disco": "Disco",
+ "coach.music.blues": "Blues",
+ "coach.music.bossa": "Bossa nova",
+ "coach.music.tango": "Tango"
 }
