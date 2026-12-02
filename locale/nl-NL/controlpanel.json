@@ -65,5 +65,9 @@
  "coach.music.salsa": "Salsa",
  "coach.music.rumba": "Rumba",
  "coach.music.country": "Country",
- "coach.music.quadrille": "Quadrille"
+ "coach.music.quadrille": "Quadrille",
+ "coach.breaks": "Korte pauze tijdens het werk, elke (minuten)",
+ "coach.breaks.hint": "Op werkdagen, tussen de tijden hieronder. 45 is een goed begin; 0 voor geen pauzes. Niet als je niet bij het apparaat bent, als het dat kan zien.",
+ "coach.break_from": "Pauzes vanaf",
+ "coach.break_to": "Pauzes tot"
 }

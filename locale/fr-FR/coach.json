@@ -407,7 +407,10 @@
     "tour_no_band": "Avec le jam band installé, de la musique accompagne le comptage.",
     "tour_change": "Le coach choisit la musique, ou tu le dis ; par exemple : {example}. Tu peux aussi tout régler dans le panneau de configuration. Pendant l'entraînement, tu peux dire pause, continue, passe, encore une fois, combien il en reste, plus fort, moins fort ou stop.",
     "tour_ask": "Quel entraînement veux-tu faire ?",
-    "tour_example": "{morning} avec du {rock}"
+    "tour_example": "{morning} avec du {rock}",
+    "break_title": "C'est l'heure d'une pause",
+    "break_start": "Commencer",
+    "break_later": "Dans 10 minutes"
   },
   "music": {
     "piano": "piano de gym",

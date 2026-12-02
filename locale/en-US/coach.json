@@ -488,7 +488,10 @@
     "tour_no_band": "With the jam band installed, music plays along, in time with the counting.",
     "tour_change": "The coach picks the music, or you say it – for example: {example}. You can also set it all in the control panel. While you exercise, you can say pause, continue, skip, once more, how many are left, louder, quieter or stop.",
     "tour_ask": "Which workout would you like to do?",
-    "tour_example": "{morning} with {rock}"
+    "tour_example": "{morning} with {rock}",
+    "break_title": "Time for a break",
+    "break_start": "Start",
+    "break_later": "In 10 minutes"
   },
   "music": {
     "piano": "gymnastics piano",

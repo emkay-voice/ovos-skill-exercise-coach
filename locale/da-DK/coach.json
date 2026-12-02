@@ -494,7 +494,10 @@
     "tour_no_band": "Har du jambandet installeret, spiller der musik med, i takt med tællingen.",
     "tour_change": "Coachen vælger musikken, eller du siger det – for eksempel: {example}. Det hele kan også indstilles i kontrolpanelet. Undervejs kan du sige pause, fortsæt, spring over, en gang til, hvor mange mangler, højere, lavere eller stop.",
     "tour_ask": "Hvilken træning vil du lave?",
-    "tour_example": "{morning} med {rock}"
+    "tour_example": "{morning} med {rock}",
+    "break_title": "Tid til en pause",
+    "break_start": "Start",
+    "break_later": "Om 10 minutter"
   },
   "music": {
     "piano": "gymnastikklaver",

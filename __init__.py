@@ -18,7 +18,8 @@ Chair exercises, an exercise band, dumbbells, balance by a chair,
 stretching, a standing workout and breathing, with a moving picture of
 every exercise on the screen and, if you like, the jam band playing along.
 It keeps a log, so it can tell you how your week is going, and it can remind
-you to move every day. Made for Emkay, works on any OpenVoiceOS.
+you to move every day, or take a short break every so often while you work.
+Made for Emkay, works on any OpenVoiceOS.
 See README.md.
 """
 import base64
@@ -68,7 +69,14 @@ DEFAULTS = {
     "cool_down": True,
     "reminder_time": "",
     "reminder_routine": "morning",
+    "break_minutes": 0,
+    "break_from": "08:00",
+    "break_to": "16:00",
 }
+#: the break while you work: what it does, and when "In 10 minutes" comes back
+BREAK_ROUTINE = "office_break"
+BREAK_ID = "exercise_coach.break"
+LATER_MINUTES = 10
 #: the music to choose from: the jam band's style and who plays. Every
 #: workout is counted at 120 beats a minute; breathing at 60, a beat a second.
 MUSIC = {
@@ -243,6 +251,7 @@ class ExerciseCoachSkill(ConversationalSkill):
         self._tunes = []                      # the tunes played, the last ones not again
         self._touring = False                 # the tour of the workouts is on
         self._tour_stop = threading.Event()
+        self._break_open = False              # a break was offered and not answered yet
         super().__init__(*args, **kwargs)
 
     def initialize(self):
@@ -254,6 +263,7 @@ class ExerciseCoachSkill(ConversationalSkill):
                                   ("start", self.handle_panel_start),
                                   ("stop", self.handle_panel_stop)):
             self.add_event(BUS + msg_type, handler)
+        self.add_event("ovos.attention.action", self.handle_attention_action)
         self.settings_change_callback = self._schedule_reminder
         self._schedule_reminder()
 
@@ -834,6 +844,7 @@ class ExerciseCoachSkill(ConversationalSkill):
             self.cancel_scheduled_event("exercise_reminder")
         except Exception:
             pass
+        self._schedule_breaks()
         when = str(self._setting("reminder_time") or "").strip()
         try:
             hour, minute = (int(x) for x in when.split(":"))
@@ -861,6 +872,102 @@ class ExerciseCoachSkill(ConversationalSkill):
             self._start(routine_id)
         elif answer is False:
             self.speak(self._say_text(texts, "ok_later"))
+
+    # -- a break while you work --------------------------------------------
+    #
+    # Every break_minutes (0: off) on weekdays between break_from and
+    # break_to, the coach offers the office break. Not when you're away: the
+    # device's presence sensor (ovos-phal-plugin-browser's Idle Detection, or
+    # any PHAL plugin with presence_user_active) says so, if there is one.
+    # The coach asks by voice as always, and sends ovos.attention too, so a
+    # device can show it when the assistant is behind other windows (a
+    # notification with "Start" and "In 10 minutes" in Emkay, #173).
+
+    def _schedule_breaks(self):
+        for name in ("exercise_break", "exercise_break_later"):
+            try:
+                self.cancel_scheduled_event(name)
+            except Exception:
+                pass
+        minutes = self._number_setting("break_minutes", 0, 600)
+        if minutes < 5:
+            return
+        first = datetime.datetime.now().astimezone() + datetime.timedelta(minutes=minutes)
+        try:
+            self.schedule_repeating_event(self.handle_break, first, minutes * 60, name="exercise_break")
+        except Exception:
+            self.log.exception("Exercise coach: could not schedule the breaks")
+
+    @staticmethod
+    def _clock_time(text, default):
+        try:
+            hour, minute = (int(x) for x in str(text).strip().split(":"))
+            return datetime.time(hour, minute)
+        except (ValueError, TypeError):
+            return default
+
+    def _work_time(self, now=None):
+        """A weekday between break_from and break_to."""
+        now = now or datetime.datetime.now()
+        if now.weekday() >= 5:
+            return False
+        start = self._clock_time(self._setting("break_from"), datetime.time(8, 0))
+        end = self._clock_time(self._setting("break_to"), datetime.time(16, 0))
+        return start <= now.time() <= end
+
+    def _away(self):
+        """True only when the device's presence sensor says nobody is there."""
+        try:
+            reply = self.bus.wait_for_response(
+                Message("ovos.phal.sensor.get", {"sensor_ids": ["presence_user_active"]}),
+                "ovos.phal.sensor.get.response", timeout=2)
+        except Exception:
+            return False
+        state = ((reply.data.get("sensors") or {}).get("presence_user_active") or {}).get("state") \
+            if reply else None
+        return state in (False, "off", "idle", "false")
+
+    def _claim_break(self):
+        """The first answer to a break wins (voice or a tap), the rest are ignored."""
+        with self._lock:
+            open_, self._break_open = self._break_open, False
+        return open_
+
+    def handle_break(self, message=None, any_time=False):
+        if self._running:
+            return
+        if not any_time and not self._work_time():
+            return
+        if self._away():
+            return
+        if self._claim_break():                  # the last one was never answered: this one replaces it
+            self.bus.emit(Message("ovos.attention.clear", {"id": BREAK_ID}))
+        texts = self._texts()
+        name = texts["routines"][BREAK_ROUTINE]["name"]
+        question = self._say_text(texts, "reminder", name=name)
+        self._break_open = True
+        self.bus.emit(Message("ovos.attention", {
+            "id": BREAK_ID, "title": self._say_text(texts, "break_title"), "text": question,
+            "actions": [{"id": "start", "label": self._say_text(texts, "break_start")},
+                        {"id": "later", "label": self._say_text(texts, "break_later"), "focus": False}]}))
+        answer = self._yes(texts, question)
+        if answer is None or not self._claim_break():
+            return                               # no answer: the notification still waits for a tap
+        self.bus.emit(Message("ovos.attention.clear", {"id": BREAK_ID}))
+        if answer:
+            self._start(BREAK_ROUTINE)
+        else:
+            self.speak(self._say_text(texts, "ok_later"))
+
+    def handle_attention_action(self, message):
+        if message.data.get("id") != BREAK_ID or not self._claim_break():
+            return
+        if message.data.get("action") == "later":
+            when = datetime.datetime.now().astimezone() + datetime.timedelta(minutes=LATER_MINUTES)
+            self.schedule_event(lambda _=None: self.handle_break(any_time=True), when,
+                                name="exercise_break_later")
+            return
+        self._start(BREAK_ROUTINE)                # "start", or the notification itself
 
     # -- the control panel's page ------------------------------------------
 
