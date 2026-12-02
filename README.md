@@ -115,8 +115,9 @@ The music plays for the exercise itself. While the coach explains an
 exercise and while you rest it is quiet. After "here we go" the band plays
 a four-bar intro and builds up in it, one instrument after another; the
 coach says what the music is ("get ready – the music is Can-can"), then
-"and ..." two beats before the counting starts on the first bar with the
-whole band ("one"). When the exercise is done the band ends on a last chord. Every exercise gets another
+counts down "three, two, one", a number a second, and on the first bar with
+the whole band says "now!" – the first movement – and counts on from "two".
+Without music the countdown is the same, on the clock. When the exercise is done the band ends on a last chord. Every exercise gets another
 tune within the style, so it does not sound the same every time: about half
 the time one of the coach's own themes (in `tunes/`, written for it, in the
 jam band's tune format - "The Emkay march", "Up and hop", "Stretch out",
@@ -151,7 +152,8 @@ Qt GUI) show it as a still - so while you exercise the coach sends the
 picture as frames: a new still four times a second, the arms a little higher
 each time, starting on the first number. While the coach explains an
 exercise the figure shows the movement; from "here we go" it stands still in
-its starting position, through the music's intro, until "one". That way the figure, the counting
+its starting position, through the music's intro and "three, two, one",
+until "now!". That way the figure, the counting
 and the music go together on every screen, and the seconds left and the bar
 in the corner count down with it. A pause keeps the frame it was on.
 

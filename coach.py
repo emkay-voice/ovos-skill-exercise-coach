@@ -159,7 +159,8 @@ class Coach:
         self._clock = clock
         self._align = align or (lambda t, unit: t)
         self._music_begin, self._music_end = music or (lambda: None, lambda: None)
-        self.lead_beats = 2           # "and ..." this many beats before the first count
+        self.countdown_beats = 2      # "three, two, one": a number every two beats (a second at 120)
+        self._playing = None          # the music now playing ({"top", "beat", "title"}), or None
         self._pick = pick or (lambda options: random.choice(options))
         self.status = {}          # where we are, for "how many are left?"
 
@@ -291,14 +292,14 @@ class Coach:
                 # ready: the figure stands in the starting position until "one"
                 self._ready(image, title, name, step, other)
                 self.say(self.phrase("other_side" if other else "go"))
-                if not other:
-                    # the music starts here, with its intro: "one" on the bar after it
-                    self._lead_in(self._music_begin())
+                # the music starts here, with its intro; "now" on the bar after it.
+                # The other side: the music plays on, "three, two, one" to the bar
+                self._lead_in(self._begin() if not other else self._playing, named=not other)
                 self._count(amount, tempo, image, title, name, step, other)
                 if hold:
                     self.say(self.phrase("relax"))
         finally:
-            self._music_end()                  # a last chord; silence while resting
+            self._end()                        # a last chord; silence while resting
         self.say(self.phrase("cheer"))
 
     def _motion(self, name, other, start):
@@ -326,18 +327,29 @@ class Coach:
                     self.status["done"] = k - 1
                     if self.count_aloud:
                         last = k == total and total >= 5 and tempo >= 2
-                        self.say(self.phrase("last_rep") if last else self._number(k), counting=True)
+                        # "now!" on the first movement, then "two, three ..."
+                        word = self.phrase("now") if k == first else \
+                            self.phrase("last_rep") if last else self._number(k)
+                        self.say(word, counting=True)
                         if total >= 8 and tempo >= 3 and k == total // 2:
                             self.say(self.phrase("halfway"), counting=True)
                 self.until(start + (total - first + 1) * tempo, counting=True)
                 self.status["done"] = total
                 return
             except Paused:
-                self._music_end()
+                self._end()
                 self._show(image, title, name, step=step, paused=True)
                 self.wait_for_resume()
                 self._ready(image, title, name, step, other)
-                self._lead_in(self._music_begin(), named=False)
+                self._lead_in(self._begin(), named=False)
+
+    def _begin(self):
+        self._playing = self._music_begin()
+        return self._playing
+
+    def _end(self):
+        self._playing = None
+        self._music_end()
 
     def _ready(self, image, title, name, step, other=False):
         """The picture in the starting position, still: the movement starts
@@ -346,22 +358,29 @@ class Coach:
         self.show(image, title, name, step=step, motion=dict(self._motion(name, other, now), frozen=now))
 
     def _lead_in(self, music, named=True):
-        """While the band plays its intro: what the music is ("get ready -
-        the music is ..."), then "and ..." just before the bar the counting
-        starts on. A pause here stops the music; it starts again after."""
-        while music:
+        """Before the first movement: what the music is ("get ready - the
+        music is ..."), while the band plays its intro; then "three, two,
+        one", a number a second, the last just before the bar the counting
+        starts on - where the coach says "now!". Without music the same, on
+        the clock. A pause here stops the music; it starts again after."""
+        while True:
             try:
-                if named and music.get("title"):
+                if music and named and music.get("title"):
                     self.say(self.phrase("music_intro", name=music["title"]), counting=True)
-                beat = music["beat"]
-                start = self._align(self._clock() + self.lead_beats * beat, "bar")
-                self.until(start - self.lead_beats * beat, counting=True)
-                self.say(self.phrase("count_in"), counting=True)
+                step = self.countdown_beats * music["beat"] if music else 1.0
+                start = self._clock() + 3 * step
+                if music:
+                    start = self._align(start, "bar")
+                for i in (3, 2, 1):
+                    self.until(start - i * step, counting=True)
+                    if self.count_aloud:
+                        self.say(self._number(i), counting=True)
+                self.until(start, counting=True)
                 return
             except Paused:
-                self._music_end()
+                self._end()
                 self.wait_for_resume()
-                music, named = self._music_begin(), False
+                music, named = self._begin(), False
 
     def _breathing(self, routine, words):
         title = words["name"]
@@ -371,7 +390,7 @@ class Coach:
         rounds = scaled(routine.get("rounds", 4), self.level)
         pattern = routine["breathing"]
         done = 0
-        self._music_begin()
+        self._begin()
         try:
             while done < rounds:
                 self.status = {"breathing": True, "done": done, "total": rounds}
@@ -379,16 +398,16 @@ class Coach:
                     self._breath_round(pattern, title, (done + 1, rounds))
                     done += 1
                 except Paused:
-                    self._music_end()
+                    self._end()
                     self._show("breathe_rest.svg", title, paused=True)
                     self.wait_for_resume()
-                    self._music_begin()
+                    self._begin()
                 except Again:
                     continue
                 except Skipped:
                     break
         finally:
-            self._music_end()
+            self._end()
         self.status = {}
         self.show("breathe_rest.svg", title)
         self.say(words["outro"])

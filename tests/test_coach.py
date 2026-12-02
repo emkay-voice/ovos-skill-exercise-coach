@@ -40,6 +40,11 @@ def test_counting_keeps_the_pace_of_the_picture(texts, data):
     coach, log, _ = make(texts, data)
     coach.run("chair")
     start = next(i for i, e in enumerate(log) if e[0] == "say" and e[2] == "Here we go.")
+    # three, two, one - a second apart - then the picture moves, and "now!"
+    assert [e[2] for e in log[start + 1:start + 4]] == ["3", "2", "1"]
+    assert [b[1] - a[1] for a, b in zip(log[start + 1:start + 4], log[start + 2:start + 5])] == [1.0, 1.0, 1.0]
+    ready_at = start
+    start += 3
     show = log[start + 1]
     assert show[0] == "show" and show[2] == "seated_march.svg"
     tempo = exercises["seated_march"]["tempo"]
@@ -48,12 +53,12 @@ def test_counting_keeps_the_pace_of_the_picture(texts, data):
     motion = show[3]["motion"]
     assert motion["start"] == show[1] and motion["exercise"] and motion["tempo"] == tempo
     counts = [e for e in log[start + 2:start + 14] if e[0] == "say"]
-    assert [e[2] for e in counts] == [str(n) for n in range(1, 12)] + ["Last one!"]
+    assert [e[2] for e in counts] == ["Now!"] + [str(n) for n in range(2, 12)] + ["Last one!"]
     times = [e[1] for e in counts]
     assert all(abs((b - a) - tempo) < 1e-6 for a, b in zip(times, times[1:]))
     assert times[0] == show[1]
     # before that, from "here we go", the figure stands still in its starting position
-    ready = log[start - 1]
+    ready = log[ready_at - 1]
     assert ready[0] == "show" and ready[2] == "seated_march.svg"
     assert ready[3]["motion"]["frozen"] == ready[3]["motion"]["start"] and "countdown" not in ready[3]
 
@@ -74,8 +79,8 @@ def test_hold_counts_seconds_and_relaxes(texts, data):
     s = said(log)
     i = s.index("Hold for 10 seconds.")
     assert s[i + 1] == "Here we go."
-    assert s[i + 2:i + 12] == [str(n) for n in range(1, 11)]
-    assert s[i + 12] == "And relax."
+    assert s[i + 2:i + 15] == ["3", "2", "1", "Now!"] + [str(n) for n in range(2, 11)]
+    assert s[i + 15] == "And relax."
 
 
 def test_breathing_follows_its_pattern(texts, data):
@@ -122,7 +127,8 @@ def test_pause_and_continue_at_the_same_repetition(texts, data):
     s = said(log)
     p = s.index("Paused. Say continue when you're ready.")
     assert s[p - 1] == "3" and s[p + 1] == "Let's continue."
-    assert s[p + 2:p + 12] == [str(n) for n in range(3, 12)] + ["Last one!"]   # from the third march again
+    # three, two, one again, and from the third march: "now!", four, five ...
+    assert s[p + 2:p + 15] == ["3", "2", "1", "Now!"] + [str(n) for n in range(4, 12)] + ["Last one!"]
     paused = [e for e in log if e[0] == "show" and e[3].get("paused")]
     assert paused and paused[0][2] == "seated_march.svg"
     assert s[-1] == texts["en-US"]["routines"]["chair"]["outro"]
@@ -163,7 +169,7 @@ def test_counting_on_the_music(texts, data):
         return 0.3 + k * step
     coach, log, _ = make(texts, data, align=align)
     coach.run("chair")
-    ones = [e[1] for e in log if e[0] == "say" and e[2] == "1"]
+    ones = [e[1] for e in log if e[0] == "say" and e[2] == "Now!"]
     assert ones and all(abs(((t - 0.3) / 2.0) - round((t - 0.3) / 2.0)) < 1e-6 for t in ones)
 
 
@@ -190,8 +196,8 @@ def test_cheering_halfway_and_on_the_last(texts, data):
     coach.run("band")
     s = said(log)
     i = s.index("Next: rowing.")
-    counting = s[s.index("Here we go.", i) + 1:]
-    assert counting[:7] == ["1", "2", "3", "4", "5", "Halfway!", "6"]
+    counting = s[s.index("Here we go.", i) + 4:]          # after three, two, one
+    assert counting[:7] == ["Now!", "2", "3", "4", "5", "Halfway!", "6"]
     assert counting[10] == "Last one!"
 
 

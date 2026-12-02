@@ -473,10 +473,9 @@
       "Get set – here's {name}.",
       "Get ready. The music: {name}."
     ],
-    "count_in": [
-      "And",
-      "And now",
-      "Ready, and"
+    "now": [
+      "Now!",
+      "Go!"
     ]
   },
   "music": {

@@ -133,7 +133,8 @@ def test_music_from_the_jam_band(skill):
     assert all(s["finish"] for s in calls["stop"])
     said = skill.said
     go = said.index("Here we go.")
-    assert said[go + 1:go + 5] == ["<music>", "Get ready – the music is Tune 1.", "And", "one"]
+    assert said[go + 1:go + 8] == ["<music>", "Get ready – the music is Tune 1.", "three", "two", "one",
+                                   "Now!", "two"]
     assert starts[0]["intro"] == 4 and starts[0]["lang"] == "en-US"
     # the counting waits for the intro: "one" is on the top, not before
     assert calls["one_at"] >= calls["top"][0] - 0.01
@@ -223,7 +224,7 @@ def _band(skill, mark=False):
         say = skill._say
 
         def said(text, **kw):
-            if text == "one" and "one_at" not in calls:
+            if text == "Now!" and "one_at" not in calls:
                 calls["one_at"] = skill._clock()
             return say(text, **kw)
         skill._say = said
@@ -404,8 +405,9 @@ def test_own_themes_add_up():
             assert abs(beats - 4) < 1e-9, (tid, i + 1)
 
 
-def test_and_comes_two_beats_before_one(skill):
-    """'And ...' on the intro's last bar, two beats before the first count."""
+def test_three_two_one_now(skill):
+    """'Three, two, one' a second apart at the end of the intro, the last
+    just before the bar where the coach says 'now!' and the figure moves."""
     calls = _band(skill, mark=True)
     skill.settings["music"] = "funk"
     times = {}
@@ -416,9 +418,17 @@ def test_and_comes_two_beats_before_one(skill):
         return say(text, **kw)
     skill._say = said
     skill.handle_routine(utterance("chair exercises"))
-    top, beat = calls["top"][0], 0.5
-    assert times["And"] == pytest.approx(top - 2 * beat, abs=0.02)
+    top = calls["top"][0]
+    assert [times[w] for w in ("three", "two", "one")] == [pytest.approx(top - k, abs=0.02) for k in (3, 2, 1)]
     assert calls["one_at"] == pytest.approx(top, abs=0.02)
+
+
+def test_three_two_one_without_music(skill):
+    skill.settings["music"] = "off"
+    skill.settings["cool_down"] = False
+    skill.handle_routine(utterance("chair exercises"))
+    go = skill.said.index("Here we go.")
+    assert skill.said[go + 1:go + 6] == ["three", "two", "one", "Now!", "two"]
 
 
 def test_a_pause_in_the_intro_starts_the_music_again(skill):
@@ -440,7 +450,7 @@ def test_a_pause_in_the_intro_starts_the_music_again(skill):
     assert any(s.startswith("Paused.") for s in log[first + 2:first + 5])
     assert log.count("Get ready – the music is Tune 2.") == 0
     again = log.index("<music>", first + 1)
-    assert log[again + 1] == "And" and log[again + 2] == "one"
+    assert log[again + 1:again + 5] == ["three", "two", "one", "Now!"]
 
 
 def test_the_ready_picture_stands_still(skill):

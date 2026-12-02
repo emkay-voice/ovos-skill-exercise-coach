@@ -409,7 +409,7 @@
     ],
     "no_instrument": "Die Jam-Band hat kein Instrument zum Spielen, also diesmal keine Musik.",
     "music_intro": "Mach dich bereit – die Musik ist {name}.",
-    "count_in": "Und"
+    "now": "Jetzt!"
   },
   "music": {
     "piano": "Gymnastikklavier",

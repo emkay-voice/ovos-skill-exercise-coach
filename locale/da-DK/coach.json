@@ -479,10 +479,9 @@
       "Vi gør klar – her er {name}.",
       "Gør dig klar. Musikken: {name}."
     ],
-    "count_in": [
-      "Og",
-      "Og nu",
-      "Klar, og"
+    "now": [
+      "Nu!",
+      "Start!"
     ]
   },
   "music": {
