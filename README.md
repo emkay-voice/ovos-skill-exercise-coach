@@ -149,7 +149,9 @@ On the OVOS GUI the picture is shown on the system image page
 SVG - the Mark II's screens (ovos-gui-visage, which Emkay uses too, and the
 Qt GUI) show it as a still - so while you exercise the coach sends the
 picture as frames: a new still four times a second, the arms a little higher
-each time, starting on the first number. That way the figure, the counting
+each time, starting on the first number. While the coach explains an
+exercise the figure shows the movement; from "here we go" it stands still in
+its starting position, through the music's intro, until "one". That way the figure, the counting
 and the music go together on every screen, and the seconds left and the bar
 in the corner count down with it. A pause keeps the frame it was on.
 

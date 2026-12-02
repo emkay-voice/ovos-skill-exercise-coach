@@ -288,6 +288,8 @@ class Coach:
             for side, other in enumerate(sides, start=1):
                 self.status["side"] = side
                 image = f"{name}_other.svg" if other else f"{name}.svg"
+                # ready: the figure stands in the starting position until "one"
+                self._ready(image, title, name, step, other)
                 self.say(self.phrase("other_side" if other else "go"))
                 if not other:
                     # the music starts here, with its intro: "one" on the bar after it
@@ -334,7 +336,14 @@ class Coach:
                 self._music_end()
                 self._show(image, title, name, step=step, paused=True)
                 self.wait_for_resume()
+                self._ready(image, title, name, step, other)
                 self._lead_in(self._music_begin(), named=False)
+
+    def _ready(self, image, title, name, step, other=False):
+        """The picture in the starting position, still: the movement starts
+        on the first count (it was shown moving while it was explained)."""
+        now = self._clock()
+        self.show(image, title, name, step=step, motion=dict(self._motion(name, other, now), frozen=now))
 
     def _lead_in(self, music, named=True):
         """While the band plays its intro: what the music is ("get ready -

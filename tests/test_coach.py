@@ -52,6 +52,10 @@ def test_counting_keeps_the_pace_of_the_picture(texts, data):
     times = [e[1] for e in counts]
     assert all(abs((b - a) - tempo) < 1e-6 for a, b in zip(times, times[1:]))
     assert times[0] == show[1]
+    # before that, from "here we go", the figure stands still in its starting position
+    ready = log[start - 1]
+    assert ready[0] == "show" and ready[2] == "seated_march.svg"
+    assert ready[3]["motion"]["frozen"] == ready[3]["motion"]["start"] and "countdown" not in ready[3]
 
 
 def test_one_side_then_the_other(texts, data):

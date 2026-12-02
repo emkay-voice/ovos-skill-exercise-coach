@@ -327,7 +327,7 @@ class ExerciseCoachSkill(ConversationalSkill):
             left = film["until"] - now if film["until"] is not None else None
             svg = overlay(svg, left, film["total"], film["step"], film["paused"])
             data = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
-            more = (not film["paused"] and motion is not None
+            more = (not film["paused"] and motion is not None and "frozen" not in motion
                     and (moves_at(motion, now) or (left is not None and left > 0)))
             if more and film["until"] is not None and left <= 0:
                 more = False

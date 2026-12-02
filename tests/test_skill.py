@@ -441,3 +441,11 @@ def test_a_pause_in_the_intro_starts_the_music_again(skill):
     assert log.count("Get ready – the music is Tune 2.") == 0
     again = log.index("<music>", first + 1)
     assert log[again + 1] == "And" and log[again + 2] == "one"
+
+
+def test_the_ready_picture_stands_still(skill):
+    skill._clock.t = 5.0
+    skill._show("arm_raise.svg", "Arm raise", "arm_raise", step=(1, 7),
+                motion={"exercise": "arm_raise", "mirror": False, "start": 5.0, "tempo": 3.0, "frozen": 5.0})
+    from ovos_skill_exercise_coach.drawing import frame
+    assert _picture(skill).startswith(frame("arm_raise", 0.0)[:-6]) and not skill.frames_due
