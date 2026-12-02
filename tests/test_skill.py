@@ -127,12 +127,14 @@ def test_music_from_the_jam_band(skill):
     assert len(starts) == 7 and len(calls["stop"]) >= 7
     first = starts[0]
     assert first["style"] == "march" and first["tempo"] == 120 and first["volume"] == 0.3
-    assert first["intro"] == 2 and first["steady"] is True and first["tune"] == "any"
+    assert first["steady"] is True and first["tune"] == "any"
+    assert first["parts"][0] == "piano"            # the piano begins the intro
     assert starts[1]["not"] == ["tune1"] and starts[4]["not"] == ["tune2", "tune3", "tune4"]
     assert all(s["finish"] for s in calls["stop"])
     said = skill.said
     go = said.index("Here we go.")
-    assert said[go + 1] == "<music>" and said[go + 2] == "one"
+    assert said[go + 1:go + 5] == ["<music>", "Get ready – the music is Tune 1.", "And", "one"]
+    assert starts[0]["intro"] == 4 and starts[0]["lang"] == "en-US"
     # the counting waits for the intro: "one" is on the top, not before
     assert calls["one_at"] >= calls["top"][0] - 0.01
     end = said.index("<end>", go)
@@ -145,7 +147,7 @@ def test_the_coach_chooses_the_music_without_asking(skill):
     calls = _band(skill)
     skill.handle_routine(utterance("morning exercises"))      # the setting is "auto"
     assert calls["start"][0]["style"] == "pop"                # the morning's first: radio gymnastics
-    assert not any("music" in s.lower() for s in skill.said)
+    assert not any("?" in s for s in skill.said if "music" in s.lower())     # nobody is asked
 
 
 def test_no_jam_band_no_music_and_no_words(skill):
@@ -205,7 +207,8 @@ def _band(skill, mark=False):
             skill.said.append("<music>")
         skill.bus.emit(message.response({"ok": True, "bar_start": now + 0.5, "top_start": top,
                                          "tempo": message.data["tempo"], "beats_per_bar": 4,
-                                         "tune": f"tune{len(calls['start'])}"}))
+                                         "tune": f"tune{len(calls['start'])}",
+                                         "title": f"Tune {len(calls['start'])}"}))
 
     def stop(message):
         calls["stop"].append(message.data)
@@ -399,3 +402,42 @@ def test_own_themes_add_up():
         for i, bar in enumerate(bars):
             beats = sum(float(tok.partition(":")[2] or 1) for tok in bar.split())
             assert abs(beats - 4) < 1e-9, (tid, i + 1)
+
+
+def test_and_comes_two_beats_before_one(skill):
+    """'And ...' on the intro's last bar, two beats before the first count."""
+    calls = _band(skill, mark=True)
+    skill.settings["music"] = "funk"
+    times = {}
+    say = skill._say
+
+    def said(text, **kw):
+        times.setdefault(text, skill._clock())
+        return say(text, **kw)
+    skill._say = said
+    skill.handle_routine(utterance("chair exercises"))
+    top, beat = calls["top"][0], 0.5
+    assert times["And"] == pytest.approx(top - 2 * beat, abs=0.02)
+    assert calls["one_at"] == pytest.approx(top, abs=0.02)
+
+
+def test_a_pause_in_the_intro_starts_the_music_again(skill):
+    calls = _band(skill, mark=True)
+    skill.settings["music"] = "funk"
+    said = skill._say
+
+    def pausing(text, **kw):
+        if text.startswith("Get ready") and len(calls["start"]) == 1:
+            skill._controls.pause()
+        elif text.startswith("Paused."):
+            skill._controls.resume()
+        return said(text, **kw)
+    skill._say = pausing
+    skill.handle_routine(utterance("chair exercises"))
+    log = skill.said
+    first = log.index("<music>")
+    assert log[first + 1].startswith("Get ready") and log[first + 2] == "<end>"
+    assert any(s.startswith("Paused.") for s in log[first + 2:first + 5])
+    assert log.count("Get ready – the music is Tune 2.") == 0
+    again = log.index("<music>", first + 1)
+    assert log[again + 1] == "And" and log[again + 2] == "one"

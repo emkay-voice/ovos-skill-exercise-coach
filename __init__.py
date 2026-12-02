@@ -72,7 +72,7 @@ DEFAULTS = {
 #: the music to choose from: the jam band's style and who plays. Every
 #: workout is counted at 120 beats a minute; breathing at 60, a beat a second.
 MUSIC = {
-    "piano": ("march", ["bass", "piano"]),                       # the old gymnastics piano on the radio
+    "piano": ("march", ["piano", "bass"]),                       # the old gymnastics piano on the radio
     "radio": ("pop", ["drums", "bass", "piano", "strings"]),     # radio gymnastics, a bit more modern
     "funk": ("funk", ["drums", "bass", "guitar", "piano", "brass"]),
     "jazz": ("swing", ["drums", "bass", "piano", "sax"]),
@@ -95,7 +95,7 @@ ROUTINE_MUSIC = {
 WORKOUT_TEMPO, BREATHING_TEMPO = 120, 60
 BREATHING_MUSIC = ("pop", ["strings"])
 #: bars of music before the first count of an exercise
-INTRO_BARS = 2
+INTRO_BARS = 4               # the band builds up in it: a part comes in each bar
 #: the coach's own themes (tunes/*.json, as the jam band's tune files),
 #: played about this often; the rest of the time a tune of the band's library
 OWN_SHARE = 0.5
@@ -409,14 +409,15 @@ class ExerciseCoachSkill(ConversationalSkill):
         the coach after "here we go"."""
         choice = self._choice
         if not choice or not self._running:
-            return
+            return None
         texts = self._texts()
         breathing = "breathing" in self.routines.get(self._running, {})
         style, parts = BREATHING_MUSIC if breathing else MUSIC[choice]
         volume = self._volume_now
         data = {"style": style, "parts": parts, "volume": volume, "source": self.skill_id,
                 "tempo": BREATHING_TEMPO if breathing else WORKOUT_TEMPO,
-                "intro": BREATHING_INTRO_BARS if breathing else INTRO_BARS, "steady": True}
+                "intro": BREATHING_INTRO_BARS if breathing else INTRO_BARS, "steady": True,
+                "lang": self.lang}
         if not breathing:
             data.update(self._tune_wish())
         answer = self.bus.wait_for_response(Message("ovos.jamband.background.start", data),
@@ -430,7 +431,7 @@ class ExerciseCoachSkill(ConversationalSkill):
                 self.speak(self._say_text(texts, "no_instrument" if error == "no_midi" else "no_music"))
             self._choice = None                  # not again for every exercise
             self._music = None
-            return
+            return None
         if data.get("tune"):
             self._tunes.append(data["tune"])
         beat = 60.0 / float(data["tempo"])
@@ -440,6 +441,7 @@ class ExerciseCoachSkill(ConversationalSkill):
         top = base + (float(data["top_start"]) - float(data["bar_start"]) if "top_start" in data
                       else 0.0)
         self._music = {"choice": choice, "beat": beat, "bar": bar, "base": base, "top": top}
+        return {"top": top, "beat": beat, "title": str(data.get("title") or "")}
 
     def _tune_wish(self):
         """Which tune: one of the coach's own themes about half the time,

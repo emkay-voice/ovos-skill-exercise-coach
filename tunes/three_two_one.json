@@ -23,5 +23,17 @@
   "A3:.5 A4:.5 A3:.5 A4:.5 G4:.5 F4:.5 E4:1",
   "F3:.5 F4:.5 F3:.5 F4:.5 E4:.5 D4:.5 C4:1",
   "C5:4"
- ]
+ ],
+ "say": {
+  "da": "Tre, to, en",
+  "de": "Drei, zwei, eins",
+  "nl": "Drie, twee, een",
+  "es": "Tres, dos, uno",
+  "fr": "Trois, deux, un",
+  "it": "Tre, due, uno",
+  "pt": "Três, dois, um",
+  "ca": "Tres, dos, u",
+  "gl": "Tres, dous, un",
+  "eu": "Hiru, bi, bat"
+ }
 }

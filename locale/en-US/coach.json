@@ -466,7 +466,18 @@
       "Very good.",
       "Nicely done!"
     ],
-    "no_instrument": "The jam band has no instrument to play on, so no music this time."
+    "no_instrument": "The jam band has no instrument to play on, so no music this time.",
+    "music_intro": [
+      "Get ready – the music is {name}.",
+      "Get ready, while we hear {name}.",
+      "Get set – here's {name}.",
+      "Get ready. The music: {name}."
+    ],
+    "count_in": [
+      "And",
+      "And now",
+      "Ready, and"
+    ]
   },
   "music": {
     "piano": "gymnastics piano",

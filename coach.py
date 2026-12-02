@@ -136,8 +136,10 @@ class Coach:
             number: number(n) returns n as a word in the language.
             controls: a Controls.
             music: (begin, end) - the music for one exercise: begin() starts
-                it with its intro (align then puts the first count after
-                the intro), end() lets it end on a last chord. None: none.
+                it with its intro and returns {"top" (the coach's clock, when
+                the intro is over), "beat", "title"} or None for no music;
+                align then puts the first count after the intro. end() lets
+                it end on a last chord. None: no music.
             align: align(t, unit) -> the time on or after t that is on the
                 music's next "bar" or "beat"; None without music.
             pick: chooses one of a phrase's ways of saying it (a list in
@@ -157,6 +159,7 @@ class Coach:
         self._clock = clock
         self._align = align or (lambda t, unit: t)
         self._music_begin, self._music_end = music or (lambda: None, lambda: None)
+        self.lead_beats = 2           # "and ..." this many beats before the first count
         self._pick = pick or (lambda options: random.choice(options))
         self.status = {}          # where we are, for "how many are left?"
 
@@ -288,7 +291,7 @@ class Coach:
                 self.say(self.phrase("other_side" if other else "go"))
                 if not other:
                     # the music starts here, with its intro: "one" on the bar after it
-                    self._music_begin()
+                    self._lead_in(self._music_begin())
                 self._count(amount, tempo, image, title, name, step, other)
                 if hold:
                     self.say(self.phrase("relax"))
@@ -331,7 +334,25 @@ class Coach:
                 self._music_end()
                 self._show(image, title, name, step=step, paused=True)
                 self.wait_for_resume()
-                self._music_begin()
+                self._lead_in(self._music_begin(), named=False)
+
+    def _lead_in(self, music, named=True):
+        """While the band plays its intro: what the music is ("get ready -
+        the music is ..."), then "and ..." just before the bar the counting
+        starts on. A pause here stops the music; it starts again after."""
+        while music:
+            try:
+                if named and music.get("title"):
+                    self.say(self.phrase("music_intro", name=music["title"]), counting=True)
+                beat = music["beat"]
+                start = self._align(self._clock() + self.lead_beats * beat, "bar")
+                self.until(start - self.lead_beats * beat, counting=True)
+                self.say(self.phrase("count_in"), counting=True)
+                return
+            except Paused:
+                self._music_end()
+                self.wait_for_resume()
+                music, named = self._music_begin(), False
 
     def _breathing(self, routine, words):
         title = words["name"]

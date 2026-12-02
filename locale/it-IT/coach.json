@@ -397,7 +397,9 @@
       "Ottimo!",
       "Molto bene."
     ],
-    "no_instrument": "La jam band non ha uno strumento su cui suonare, quindi niente musica questa volta."
+    "no_instrument": "La jam band non ha uno strumento su cui suonare, quindi niente musica questa volta.",
+    "music_intro": "Preparati: la musica è {name}.",
+    "count_in": "E"
   },
   "music": {
     "piano": "pianoforte da ginnastica",

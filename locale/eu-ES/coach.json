@@ -396,7 +396,9 @@
       "Bikain!",
       "Primeran."
     ],
-    "no_instrument": "Jam bandak ez du jotzeko instrumenturik, beraz oraingoan ez da musikarik egongo."
+    "no_instrument": "Jam bandak ez du jotzeko instrumenturik, beraz oraingoan ez da musikarik egongo.",
+    "music_intro": "Prestatu: musika {name} da.",
+    "count_in": "Eta"
   },
   "music": {
     "piano": "gimnasia pianoa",

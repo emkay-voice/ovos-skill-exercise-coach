@@ -23,5 +23,17 @@
   "A4:.5 A4:.5 G4:.5 E4:.5 G4:2",
   "F4:1 G4:1 A4:1 C5:1",
   "B4:1 G#4:1 A4:2"
- ]
+ ],
+ "say": {
+  "da": "Kom så",
+  "de": "Komm schon",
+  "nl": "Kom op",
+  "es": "Vamos",
+  "fr": "Allez",
+  "it": "Forza",
+  "pt": "Vamos",
+  "ca": "Som-hi",
+  "gl": "Imos",
+  "eu": "Goazen"
+ }
 }

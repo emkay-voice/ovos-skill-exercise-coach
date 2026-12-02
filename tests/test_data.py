@@ -123,7 +123,7 @@ def test_every_name_finds_its_routine(lang):
 
 #: what the coach may say in different ways: the words around the training
 FILLER = {"go", "rest", "halfway", "last_rep", "other_side", "relax", "cheer", "continue", "again",
-          "skipped", "week_first", "week_count", "streak"}
+          "skipped", "week_first", "week_count", "streak", "music_intro", "count_in"}
 
 
 def test_only_the_filler_varies():

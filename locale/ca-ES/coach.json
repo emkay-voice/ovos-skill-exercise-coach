@@ -397,7 +397,9 @@
       "Genial!",
       "Fantàstic."
     ],
-    "no_instrument": "La jam band no té cap instrument per tocar, així que aquesta vegada no hi haurà música."
+    "no_instrument": "La jam band no té cap instrument per tocar, així que aquesta vegada no hi haurà música.",
+    "music_intro": "Prepara't: la música és {name}.",
+    "count_in": "I"
   },
   "music": {
     "piano": "piano de gimnàstica",

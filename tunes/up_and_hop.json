@@ -23,5 +23,17 @@
   "C5:1 D5:.5 C5:.5 A4:2",
   "A4:.5 B4:.5 C5:1 B4:.5 A4:.5 G4:1",
   "C5:4"
- ]
+ ],
+ "say": {
+  "da": "Op og hop",
+  "de": "Auf und hopp",
+  "nl": "Op en hop",
+  "es": "Arriba y salta",
+  "fr": "Debout et hop",
+  "it": "Su e salta",
+  "pt": "Sobe e salta",
+  "ca": "Amunt i salta",
+  "gl": "Arriba e salta",
+  "eu": "Gora eta salto"
+ }
 }

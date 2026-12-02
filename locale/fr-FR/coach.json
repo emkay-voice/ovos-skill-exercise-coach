@@ -397,7 +397,9 @@
       "Super !",
       "Très bien."
     ],
-    "no_instrument": "La jam band n'a pas d'instrument pour jouer, donc pas de musique cette fois."
+    "no_instrument": "La jam band n'a pas d'instrument pour jouer, donc pas de musique cette fois.",
+    "music_intro": "Prépare-toi : la musique, c'est {name}.",
+    "count_in": "Et"
   },
   "music": {
     "piano": "piano de gym",

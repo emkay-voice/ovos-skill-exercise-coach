@@ -23,5 +23,17 @@
   "F4:1 A4:1 C5:2",
   "B4:1 A4:1 G4:1 D4:1",
   "E4:1 D4:1 C4:2"
- ]
+ ],
+ "say": {
+  "da": "Emkay-marchen",
+  "de": "Der Emkay-Marsch",
+  "nl": "De Emkay-mars",
+  "es": "La marcha de Emkay",
+  "fr": "La marche d'Emkay",
+  "it": "La marcia di Emkay",
+  "pt": "A marcha do Emkay",
+  "ca": "La marxa d'Emkay",
+  "gl": "A marcha de Emkay",
+  "eu": "Emkayren martxa"
+ }
 }

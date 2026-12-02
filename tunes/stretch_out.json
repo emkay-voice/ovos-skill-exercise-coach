@@ -23,5 +23,17 @@
   "B4:2 A4:2",
   "A4:1 G4:1 F4:1 D4:1",
   "C4:4"
- ]
+ ],
+ "say": {
+  "da": "Stræk ud",
+  "de": "Streck dich",
+  "nl": "Rek je uit",
+  "es": "Estírate",
+  "fr": "Étire-toi",
+  "it": "Allungati",
+  "pt": "Alongamento",
+  "ca": "Estira't",
+  "gl": "Estírate",
+  "eu": "Luzatu"
+ }
 }

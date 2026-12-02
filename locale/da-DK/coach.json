@@ -472,7 +472,18 @@
       "Rigtig fint.",
       "Flot arbejde!"
     ],
-    "no_instrument": "Jambandet har ikke noget instrument at spille på, så der bliver ingen musik denne gang."
+    "no_instrument": "Jambandet har ikke noget instrument at spille på, så der bliver ingen musik denne gang.",
+    "music_intro": [
+      "Gør dig klar – musikken er {name}.",
+      "Gør klar, imens vi hører {name}.",
+      "Vi gør klar – her er {name}.",
+      "Gør dig klar. Musikken: {name}."
+    ],
+    "count_in": [
+      "Og",
+      "Og nu",
+      "Klar, og"
+    ]
   },
   "music": {
     "piano": "gymnastikklaver",

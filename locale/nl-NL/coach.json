@@ -400,7 +400,9 @@
       "Top!",
       "Heel goed."
     ],
-    "no_instrument": "De jamband heeft geen instrument om op te spelen, dus deze keer geen muziek."
+    "no_instrument": "De jamband heeft geen instrument om op te spelen, dus deze keer geen muziek.",
+    "music_intro": "Maak je klaar – de muziek is {name}.",
+    "count_in": "En"
   },
   "music": {
     "piano": "gymnastiekpiano",
