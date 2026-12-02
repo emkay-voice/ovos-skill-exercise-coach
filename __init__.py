@@ -696,6 +696,7 @@ class ExerciseCoachSkill(ConversationalSkill):
                 self._show(f"{first}.svg", words["name"].capitalize(), first,
                            motion={"exercise": first, "mirror": False, "start": self._clock(), "tempo": tempo})
             self._tsay(f"{words['name'].capitalize()}: {words['intro']}")
+        self._end_tour_screen()             # the face again, to tell about the music
         self._tour_music(texts, tour=True)
         answer = self.get_response(self._say_text(texts, "tour_ask"))
         routine_id = find_routine(answer or "", texts) if answer else None

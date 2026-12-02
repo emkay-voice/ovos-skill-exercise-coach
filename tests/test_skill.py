@@ -122,8 +122,9 @@ def test_the_tour(skill, monkeypatch):
     assert [c["style"] for c in calls["start"][:3]] == ["march", "funk", "reggae"]
     assert "Gymnastics piano." in said and "Reggae." in said
     assert any("for example: morning exercises with rock" in s and "control panel" in s for s in said)
-    # pictures: a workout's first exercise, moving
+    # pictures: a workout's first exercise, moving; then the face for the music
     assert skill.pages and skill._touring is False
+    assert skill.released >= 1
     # and then the chair workout itself
     assert "That was the chair workout. Well done!" in said
 
