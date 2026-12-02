@@ -138,6 +138,10 @@ class Coach:
                 music's next "bar" or "beat"; None without music.
             pick: chooses one of a phrase's ways of saying it (a list in
                 coach.json), so the coach doesn't sound the same every time.
+                Only the words around the training vary - cheering, moving
+                on, resting, praise. The exercises themselves (their names,
+                how they are done, how many) are always said the same way,
+                so you know them again.
         """
         self.texts, self.exercises, self.routines = texts, exercises, routines
         self._say, self._show, self._number = say, show, number
@@ -278,6 +282,7 @@ class Coach:
             self._count(amount, tempo, image, title, name, step)
             if hold:
                 self.say(self.phrase("relax"))
+        self.say(self.phrase("cheer"))
 
     def _count(self, total, tempo, image, title, name, step):
         """One number per repetition (or second), on the clock - and on the

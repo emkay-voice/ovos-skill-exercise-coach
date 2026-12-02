@@ -391,7 +391,13 @@
     "cooldown_ask": "Rematamos cun minuto de respiración tranquila?",
     "surprise": "Que tal {name}?",
     "reminder": "Hora de moverse un pouco! Facemos {name}?",
-    "ok_later": "Vale, quizais máis tarde."
+    "ok_later": "Vale, quizais máis tarde.",
+    "cheer": [
+      "Ben!",
+      "Moi ben!",
+      "Xenial!",
+      "Estupendo."
+    ]
   },
   "music": {
     "piano": "piano de ximnasia",

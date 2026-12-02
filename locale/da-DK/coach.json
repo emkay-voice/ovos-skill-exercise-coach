@@ -355,17 +355,35 @@
     "go": [
       "Så kører vi.",
       "Kom så.",
-      "Så går vi i gang."
+      "Så går vi i gang.",
+      "Og så starter vi.",
+      "Klar? Så kører vi.",
+      "Lad os komme i gang."
     ],
     "times": "{count} gange.",
     "times_each_side": "{count} gange til hver side.",
     "hold_for": "Hold i {count} sekunder.",
-    "relax": "Og slap af.",
-    "other_side": "Nu den anden side.",
+    "relax": [
+      "Og slap af.",
+      "Og giv slip.",
+      "Slap af.",
+      "Og hvil.",
+      "Godt, og slap af."
+    ],
+    "other_side": [
+      "Nu den anden side.",
+      "Og nu den anden side.",
+      "Så tager vi den anden side.",
+      "Skift side.",
+      "Det samme på den anden side."
+    ],
     "rest": [
       "Hvil dig et øjeblik.",
       "Ryst det af, og hvil et øjeblik.",
-      "Træk vejret, og hvil dig lidt."
+      "Træk vejret, og hvil dig lidt.",
+      "Tag en lille pause.",
+      "Hvil lidt, det har du fortjent.",
+      "En kort pause. Træk vejret roligt."
     ],
     "breathe_in": "Ånd ind.",
     "breathe_out": "Ånd ud.",
@@ -382,9 +400,22 @@
     "unknown": "Jeg fangede ikke, hvilken du mente. Spørg bare igen, når du er klar.",
     "busy": "Vi er midt i et træningsprogram. Sig stop, hvis du vil holde op.",
     "paused": "Pause. Sig fortsæt, når du er klar.",
-    "continue": "Så fortsætter vi.",
-    "skipped": "Okay, den springer vi over.",
-    "again": "Okay, en gang til.",
+    "continue": [
+      "Så fortsætter vi.",
+      "Så kører vi videre.",
+      "Og videre.",
+      "Så er vi i gang igen."
+    ],
+    "skipped": [
+      "Okay, den springer vi over.",
+      "Fint, den springer vi over.",
+      "Okay, videre til den næste."
+    ],
+    "again": [
+      "Okay, en gang til.",
+      "Selvfølgelig, en gang til.",
+      "Okay, igen."
+    ],
     "left_reps": "{count} mere på den her.",
     "left_exercises": "{count} øvelser tilbage efter den her.",
     "left_last": "Det her er den sidste øvelse.",
@@ -392,27 +423,56 @@
     "no_music": "Jeg kunne ikke starte musikken. Er jambandet installeret?",
     "last_rep": [
       "Den sidste!",
-      "Og den sidste!"
+      "Og den sidste!",
+      "Den allersidste!",
+      "Sidste, flot!",
+      "Og så den sidste!"
     ],
     "halfway": [
       "Halvvejs!",
-      "Halvvejs, flot!"
+      "Halvvejs, flot!",
+      "Halvvejs, det er super!",
+      "Allerede halvvejs!",
+      "Halvvejs, bliv ved!",
+      "Nu er vi halvvejs!"
     ],
     "music_ask": "Skal der være musik til: {list}, eller ingen musik?",
     "music_on": "Musik: {name}.",
     "music_off": "Ikke mere musik.",
     "music_louder": "Lidt højere.",
     "music_quieter": "Lidt lavere.",
-    "week_first": "Det er din første træning i denne uge.",
-    "week_count": "Det er {count} træninger i denne uge.",
-    "streak": "{count} dage i træk. Bliv ved!",
+    "week_first": [
+      "Det er din første træning i denne uge.",
+      "Din første træning i denne uge – en god start!",
+      "Første gang i denne uge. Godt begyndt!"
+    ],
+    "week_count": [
+      "Det er {count} træninger i denne uge.",
+      "Allerede {count} træninger i denne uge!",
+      "Så er du oppe på {count} i denne uge. Flot!"
+    ],
+    "streak": [
+      "{count} dage i træk. Bliv ved!",
+      "{count} dage i træk – sådan skal det gøres!",
+      "Det er {count} dage i træk. Imponerende!"
+    ],
     "stats": "I denne uge har du trænet {count} gange, omkring {minutes} minutter.",
     "stats_none": "Du har ikke trænet med mig i denne uge endnu. Sig bare lad os træne, når du er klar.",
     "stats_total": "{count} gange i alt.",
     "cooldown_ask": "Skal vi slutte af med et minuts rolig vejrtrækning?",
     "surprise": "Hvad med {name}?",
     "reminder": "Tid til at bevæge sig lidt! Skal vi lave {name}?",
-    "ok_later": "Okay, så en anden gang."
+    "ok_later": "Okay, så en anden gang.",
+    "cheer": [
+      "Flot!",
+      "Godt klaret!",
+      "Super!",
+      "Dejligt.",
+      "Det var godt.",
+      "Godt gået!",
+      "Rigtig fint.",
+      "Flot arbejde!"
+    ]
   },
   "music": {
     "piano": "gymnastikklaver",

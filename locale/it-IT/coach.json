@@ -391,7 +391,13 @@
     "cooldown_ask": "Finiamo con un minuto di respirazione calma?",
     "surprise": "Che ne dici di {name}?",
     "reminder": "È ora di muoversi un po'! Facciamo {name}?",
-    "ok_later": "Va bene, magari più tardi."
+    "ok_later": "Va bene, magari più tardi.",
+    "cheer": [
+      "Bene!",
+      "Bravo!",
+      "Ottimo!",
+      "Molto bene."
+    ]
   },
   "music": {
     "piano": "pianoforte da ginnastica",

@@ -390,7 +390,13 @@
     "cooldown_ask": "Arnasketa lasaiko minutu batekin amaituko dugu?",
     "surprise": "Zer iruditzen zaizu {name}?",
     "reminder": "Pixka bat mugitzeko ordua da! {name} egingo dugu?",
-    "ok_later": "Ados, beharbada geroago."
+    "ok_later": "Ados, beharbada geroago.",
+    "cheer": [
+      "Ondo!",
+      "Oso ondo!",
+      "Bikain!",
+      "Primeran."
+    ]
   },
   "music": {
     "piano": "gimnasia pianoa",

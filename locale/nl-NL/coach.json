@@ -394,7 +394,13 @@
     "cooldown_ask": "Zullen we afsluiten met een minuutje rustige ademhaling?",
     "surprise": "Wat dacht je van {name}?",
     "reminder": "Tijd om even te bewegen! Zullen we {name} doen?",
-    "ok_later": "Oké, misschien later."
+    "ok_later": "Oké, misschien later.",
+    "cheer": [
+      "Mooi!",
+      "Goed gedaan!",
+      "Top!",
+      "Heel goed."
+    ]
   },
   "music": {
     "piano": "gymnastiekpiano",

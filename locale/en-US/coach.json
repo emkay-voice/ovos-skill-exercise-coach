@@ -349,17 +349,35 @@
     "go": [
       "Here we go.",
       "Let's go.",
-      "Off we go."
+      "Off we go.",
+      "And go.",
+      "Ready? Go.",
+      "Let's do it."
     ],
     "times": "{count} times.",
     "times_each_side": "{count} times on each side.",
     "hold_for": "Hold for {count} seconds.",
-    "relax": "And relax.",
-    "other_side": "Now the other side.",
+    "relax": [
+      "And relax.",
+      "And let go.",
+      "Relax.",
+      "And rest.",
+      "Good, and relax."
+    ],
+    "other_side": [
+      "Now the other side.",
+      "And now the other side.",
+      "Let's do the other side.",
+      "Switch sides.",
+      "Same on the other side."
+    ],
     "rest": [
       "Have a little rest.",
       "Shake it off, and rest a moment.",
-      "Breathe, and rest for a moment."
+      "Breathe, and rest for a moment.",
+      "Take a breather.",
+      "Rest a little, you've earned it.",
+      "A short break. Breathe calmly."
     ],
     "breathe_in": "Breathe in.",
     "breathe_out": "Breathe out.",
@@ -376,9 +394,22 @@
     "unknown": "I didn't catch which one. Just ask again when you're ready.",
     "busy": "We're in the middle of a workout. Say stop if you want to end it.",
     "paused": "Paused. Say continue when you're ready.",
-    "continue": "Let's continue.",
-    "skipped": "Okay, let's skip that one.",
-    "again": "Okay, once more.",
+    "continue": [
+      "Let's continue.",
+      "Let's carry on.",
+      "And on we go.",
+      "Back to it."
+    ],
+    "skipped": [
+      "Okay, let's skip that one.",
+      "Fine, we skip that one.",
+      "Okay, on to the next."
+    ],
+    "again": [
+      "Okay, once more.",
+      "Sure, one more time.",
+      "Okay, again."
+    ],
     "left_reps": "{count} more to go on this one.",
     "left_exercises": "{count} exercises left after this one.",
     "left_last": "This is the last exercise.",
@@ -386,27 +417,56 @@
     "no_music": "I couldn't start the music. Is the jam band installed?",
     "last_rep": [
       "Last one!",
-      "And the last one!"
+      "And the last one!",
+      "The very last!",
+      "Last one, nice!",
+      "And one more – the last!"
     ],
     "halfway": [
       "Halfway!",
-      "Halfway there!"
+      "Halfway there!",
+      "Halfway, great work!",
+      "Already halfway!",
+      "Halfway, keep it up!",
+      "Half done!"
     ],
     "music_ask": "Would you like some music with it: {list}, or no music?",
     "music_on": "Music: {name}.",
     "music_off": "No more music.",
     "music_louder": "A bit louder.",
     "music_quieter": "A bit quieter.",
-    "week_first": "That's your first workout this week.",
-    "week_count": "That's {count} workouts this week.",
-    "streak": "{count} days in a row. Keep it up!",
+    "week_first": [
+      "That's your first workout this week.",
+      "Your first workout this week – a good start!",
+      "First one this week. Well begun!"
+    ],
+    "week_count": [
+      "That's {count} workouts this week.",
+      "{count} workouts this week already!",
+      "That makes {count} this week. Great!"
+    ],
+    "streak": [
+      "{count} days in a row. Keep it up!",
+      "{count} days in a row – that's how it's done!",
+      "That's {count} days running. Impressive!"
+    ],
     "stats": "This week you've exercised {count} times, about {minutes} minutes.",
     "stats_none": "You haven't exercised with me this week yet. Just say let's exercise when you're ready.",
     "stats_total": "{count} times in all.",
     "cooldown_ask": "Shall we finish with a minute of calm breathing?",
     "surprise": "How about {name}?",
     "reminder": "Time to move a little! Shall we do {name}?",
-    "ok_later": "Okay, maybe later."
+    "ok_later": "Okay, maybe later.",
+    "cheer": [
+      "Nice!",
+      "Well done!",
+      "Great!",
+      "Lovely.",
+      "That was good.",
+      "Good job!",
+      "Very good.",
+      "Nicely done!"
+    ]
   },
   "music": {
     "piano": "gymnastics piano",

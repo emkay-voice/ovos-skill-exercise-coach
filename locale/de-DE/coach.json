@@ -401,7 +401,13 @@
     "cooldown_ask": "Wollen wir mit einer Minute ruhigem Atmen abschließen?",
     "surprise": "Wie wäre es mit {name}?",
     "reminder": "Zeit für ein bisschen Bewegung! Wollen wir {name} machen?",
-    "ok_later": "Okay, dann vielleicht später."
+    "ok_later": "Okay, dann vielleicht später.",
+    "cheer": [
+      "Super!",
+      "Gut gemacht!",
+      "Prima!",
+      "Sehr gut."
+    ]
   },
   "music": {
     "piano": "Gymnastikklavier",

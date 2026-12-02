@@ -391,7 +391,13 @@
     "cooldown_ask": "Acabem amb un minut de respiració tranquil·la?",
     "surprise": "Què et sembla {name}?",
     "reminder": "Hora de moure's una mica! Fem {name}?",
-    "ok_later": "D'acord, potser més tard."
+    "ok_later": "D'acord, potser més tard.",
+    "cheer": [
+      "Bé!",
+      "Molt bé!",
+      "Genial!",
+      "Fantàstic."
+    ]
   },
   "music": {
     "piano": "piano de gimnàstica",

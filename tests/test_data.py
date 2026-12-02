@@ -41,6 +41,11 @@ def _shape(value):
     return type(value).__name__
 
 
+def _fields(value):
+    variants = value if isinstance(value, list) else [value]
+    return [{f for f in ("{name}", "{count}", "{list}") if f in v} for v in variants]
+
+
 @pytest.mark.parametrize("lang", LANGS)
 def test_every_language_has_every_text(lang, data):
     exercises, routines = data
@@ -50,8 +55,10 @@ def test_every_language_has_every_text(lang, data):
     assert set(texts["exercises"]) == set(exercises)
     assert set(texts["say"]) == set(english["say"])
     for key, text in english["say"].items():
-        for field in ("{name}", "{count}", "{list}"):
-            assert (field in text) == (field in texts["say"][key]), (lang, key)
+        wanted = _fields(text)[0]
+        # every way of saying it fills in the same things
+        for fields in _fields(texts["say"][key]) + _fields(text):
+            assert fields == wanted, (lang, key)
     for routine in texts["routines"].values():
         assert routine["name"] and routine["names"] and routine["intro"] and routine["outro"]
 
@@ -112,3 +119,23 @@ def test_every_name_finds_its_routine(lang):
     for routine_id, words in texts["routines"].items():
         for name in [words["name"]] + words["names"]:
             assert find_routine(name, texts) == routine_id, (lang, name)
+
+
+#: what the coach may say in different ways: the words around the training
+FILLER = {"go", "rest", "halfway", "last_rep", "other_side", "relax", "cheer", "continue", "again",
+          "skipped", "week_first", "week_count", "streak"}
+
+
+def test_only_the_filler_varies():
+    """The exercises are said the same way every time (names, how-to, how
+    many); the cheering and moving on may vary."""
+    english = load(ROOT / "locale" / "en-US" / "coach.json")
+    for key, text in english["say"].items():
+        if isinstance(text, list):
+            assert key in FILLER or key in ("surprise",), key
+    for lang in ("en-US", "da-DK"):
+        texts = load(ROOT / "locale" / lang / "coach.json")
+        for key in ("go", "rest", "halfway", "last_rep", "cheer"):
+            assert len(texts["say"][key]) >= 5, (lang, key)
+    for ex in english["exercises"].values():
+        assert isinstance(ex["name"], str) and all(isinstance(line, str) for line in ex["how"])
