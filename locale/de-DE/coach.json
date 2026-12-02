@@ -410,7 +410,14 @@
     "no_instrument": "Die Jam-Band hat kein Instrument zum Spielen, also diesmal keine Musik.",
     "music_intro": "Mach dich bereit – die Musik ist {name}.",
     "now": "Jetzt!",
-    "music_intro_style": "Mach dich bereit – die Musik ist {name} als {style}."
+    "music_intro_style": "Mach dich bereit – die Musik ist {name} als {style}.",
+    "tour_start": "Ich kann dich durch diese Trainings führen.",
+    "tour_breathing": "Und es gibt Atemübungen.",
+    "tour_music": "Während du trainierst, spielt die Jamband mit, im Takt des Zählens – zu jeder Übung eine neue Melodie. Du kannst wählen zwischen {list}. Ein paar Beispiele:",
+    "tour_no_band": "Mit der installierten Jamband läuft Musik mit, im Takt des Zählens.",
+    "tour_change": "Der Coach wählt die Musik, oder du sagst es – zum Beispiel: {example}. Alles lässt sich auch im Kontrollzentrum einstellen. Während des Trainings kannst du Pause, weiter, überspringen, noch einmal, wie viele noch, lauter, leiser oder Stopp sagen.",
+    "tour_ask": "Welches Training möchtest du machen?",
+    "tour_example": "{morning} mit {rock}"
   },
   "music": {
     "piano": "Gymnastikklavier",

@@ -402,7 +402,14 @@
     "no_instrument": "A jam band não tem nenhum instrumento para tocar, então desta vez não tem música.",
     "music_intro": "Prepare-se: a música é {name}.",
     "now": "Já!",
-    "music_intro_style": "Prepare-se: a música é {name} em versão {style}."
+    "music_intro_style": "Prepare-se: a música é {name} em versão {style}.",
+    "tour_start": "Posso te guiar por estes treinos.",
+    "tour_breathing": "E também há exercícios de respiração.",
+    "tour_music": "Enquanto você se exercita, a jam band toca junto, no ritmo da contagem, com uma melodia nova para cada exercício. Você pode escolher entre {list}. Alguns exemplos:",
+    "tour_no_band": "Com a jam band instalada, a música acompanha a contagem.",
+    "tour_change": "O treinador escolhe a música, ou você diz; por exemplo: {example}. Também dá para configurar tudo no painel de controle. Durante o treino, você pode dizer pausa, continuar, pular, de novo, quantos faltam, mais alto, mais baixo ou parar.",
+    "tour_ask": "Qual treino você quer fazer?",
+    "tour_example": "{morning} com {rock}"
   },
   "music": {
     "piano": "piano de ginástica",

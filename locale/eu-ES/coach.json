@@ -399,7 +399,14 @@
     "no_instrument": "Jam bandak ez du jotzeko instrumenturik, beraz oraingoan ez da musikarik egongo.",
     "music_intro": "Prestatu: musika {name} da.",
     "now": "Orain!",
-    "music_intro_style": "Prestatu: musika {name} da, {style} estiloan."
+    "music_intro_style": "Prestatu: musika {name} da, {style} estiloan.",
+    "tour_start": "Entrenamendu hauetan zehar gida zaitzaket.",
+    "tour_breathing": "Eta arnasketa ariketak ere badaude.",
+    "tour_music": "Ariketak egiten dituzun bitartean, jam bandak zurekin jotzen du, kontaketaren erritmoan, ariketa bakoitzerako melodia berri batekin. Hauen artean aukera dezakezu: {list}. Adibide batzuk:",
+    "tour_no_band": "Jam banda instalatuta, musika entzungo da kontaketaren erritmoan.",
+    "tour_change": "Entrenatzaileak musika aukeratzen du, edo zuk esaten duzu; adibidez: {example}. Dena kontrol panelean ere konfigura dezakezu. Ariketan zehar esan dezakezu: pausa, jarraitu, saltatu, berriro, zenbat falta diren, ozenago, baxuago edo gelditu.",
+    "tour_ask": "Zein entrenamendu egin nahi duzu?",
+    "tour_example": "{morning}, {rock} musikarekin"
   },
   "music": {
     "piano": "gimnasia pianoa",

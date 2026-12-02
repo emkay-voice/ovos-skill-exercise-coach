@@ -403,7 +403,14 @@
     "no_instrument": "De jamband heeft geen instrument om op te spelen, dus deze keer geen muziek.",
     "music_intro": "Maak je klaar – de muziek is {name}.",
     "now": "Nu!",
-    "music_intro_style": "Maak je klaar – de muziek is {name} als {style}."
+    "music_intro_style": "Maak je klaar – de muziek is {name} als {style}.",
+    "tour_start": "Ik kan je door deze trainingen leiden.",
+    "tour_breathing": "En er zijn ademhalingsoefeningen.",
+    "tour_music": "Terwijl je traint, speelt de jamband mee, op de maat van het tellen, met een nieuwe melodie voor elke oefening. Je kunt kiezen uit {list}. Een paar voorbeelden:",
+    "tour_no_band": "Met de jamband geïnstalleerd speelt er muziek mee, op de maat van het tellen.",
+    "tour_change": "De coach kiest de muziek, of jij zegt het; bijvoorbeeld: {example}. Je kunt alles ook instellen in het configuratiescherm. Tijdens het trainen kun je pauze, verder, overslaan, nog een keer, hoeveel nog, harder, zachter of stop zeggen.",
+    "tour_ask": "Welke training wil je doen?",
+    "tour_example": "{morning} met {rock}"
   },
   "music": {
     "piano": "gymnastiekpiano",

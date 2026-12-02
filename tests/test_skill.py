@@ -103,11 +103,60 @@ def test_pictures_can_be_switched_off(skill):
     assert skill.pages == [] and skill.released == 0
 
 
-def test_list(skill):
-    skill.handle_list(utterance("what exercises do you know"))
-    assert skill.said[0].startswith("I can guide you through chair exercises, band exercises, balance exercises, "
-                                    "dumbbell exercises, stretching, office break")
-    assert skill.said[0].endswith("box breathing and four seven eight breathing.")
+def test_the_tour(skill, monkeypatch):
+    """'Which workouts can we do?': each workout with its picture and what it
+    is, the music with a few bars of some styles, how to change it - and
+    then the one you choose starts."""
+    import ovos_skill_exercise_coach as package
+    monkeypatch.setattr(package, "SAMPLE_SECONDS", 0)
+    monkeypatch.setattr(package, "RING_SECONDS", 0)
+    calls = _band(skill)
+    skill.settings["music"] = "off"
+    skill.answers = ["chair exercises please"]
+    skill.handle_list(utterance("what workouts can we do"))
+    said = skill.said
+    assert said[0] == "I can take you through these workouts."
+    assert said[1] == "Chair exercises: A gentle workout sitting on a chair, about five minutes."
+    assert "And there are breathing exercises." in said
+    assert any(s.startswith("While you exercise, the jam band plays along") and "reggae" in s for s in said)
+    assert [c["style"] for c in calls["start"][:3]] == ["march", "funk", "reggae"]
+    assert "Gymnastics piano." in said and "Reggae." in said
+    assert any("for example: morning exercises with rock" in s and "control panel" in s for s in said)
+    # pictures: a workout's first exercise, moving
+    assert skill.pages and skill._touring is False
+    # and then the chair workout itself
+    assert "That was the chair workout. Well done!" in said
+
+
+def test_the_tour_without_the_band(skill):
+    skill.answers = [None]
+    skill.handle_list(utterance("which workouts are there"))
+    assert "With the jam band installed, music plays along, in time with the counting." in skill.said
+    assert not any(s.startswith("While you exercise") for s in skill.said)
+    assert skill.said[-1].startswith("The coach picks the music")
+
+
+def test_asking_about_the_music(skill, monkeypatch):
+    import ovos_skill_exercise_coach as package
+    monkeypatch.setattr(package, "SAMPLE_SECONDS", 0)
+    monkeypatch.setattr(package, "RING_SECONDS", 0)
+    calls = _band(skill)
+    skill.handle_music_info(utterance("which music styles are there"))
+    assert len(calls["start"]) == 3 and all(s["finish"] for s in calls["stop"])
+    assert not any(s.startswith("Chair exercises:") for s in skill.said)
+
+
+def test_stop_ends_the_tour(skill):
+    said = skill.speak
+
+    def speak(text, *a, **k):
+        said(text, *a, **k)
+        if len(skill.said) == 3:
+            assert skill.can_stop(None)
+            skill.stop()
+    skill.speak = speak
+    skill.handle_list(utterance("what workouts can we do"))
+    assert len(skill.said) == 3 and not skill._touring
 
 
 def test_numbers_in_words(skill):
@@ -461,7 +510,7 @@ def test_the_ready_picture_stands_still(skill):
     skill._show("arm_raise.svg", "Arm raise", "arm_raise", step=(1, 7),
                 motion={"exercise": "arm_raise", "mirror": False, "start": 5.0, "tempo": 3.0, "frozen": 5.0})
     from ovos_skill_exercise_coach.drawing import frame
-    assert _picture(skill).startswith(frame("arm_raise", 0.0)[:-6]) and not skill.frames_due
+    assert frame("arm_raise", 0.0).split("</svg>")[0] in _picture(skill) and not skill.frames_due
 
 
 def test_the_style_is_named_with_the_tune_unless_it_is_at_home(skill):
@@ -491,3 +540,17 @@ def test_the_style_is_named_with_the_tune_unless_it_is_at_home(skill):
 def test_the_intro_fits_the_countdown(skill):
     from ovos_skill_exercise_coach import ExerciseCoachSkill as S
     assert S._intro_bars(1) == 4 and S._intro_bars(2) == 5 and S._intro_bars(3) == 7 and S._intro_bars(None) == 4
+
+
+def test_after_the_last_one_the_figure_is_back_in_its_starting_position(skill):
+    """A hold (here: a stretch held for 10 seconds) ends in the starting
+    position, not in the held one."""
+    from ovos_skill_exercise_coach.drawing import frame
+    hold = next(n for n, e in skill.exercises.items() if e.get("kind") == "hold")
+    skill._clock.t = 0.0
+    skill._show(f"{hold}.svg", "Hold", hold, countdown=10, step=(1, 5),
+                motion={"exercise": hold, "mirror": False, "start": 0.0, "tempo": 2.0})
+    while skill.frames_due:
+        _next_frame(skill)
+    assert frame(hold, 0.0).split("</svg>")[0] in _picture(skill)            # the starting position
+    assert frame(hold, 1.0).split("</svg>")[0] not in _picture(skill)        # not the held one

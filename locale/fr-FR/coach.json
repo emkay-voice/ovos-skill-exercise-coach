@@ -400,7 +400,14 @@
     "no_instrument": "La jam band n'a pas d'instrument pour jouer, donc pas de musique cette fois.",
     "music_intro": "Prépare-toi : la musique, c'est {name}.",
     "now": "Partez !",
-    "music_intro_style": "Prépare-toi : la musique, c'est {name} version {style}."
+    "music_intro_style": "Prépare-toi : la musique, c'est {name} version {style}.",
+    "tour_start": "Je peux te guider dans ces entraînements.",
+    "tour_breathing": "Et il y a aussi des exercices de respiration.",
+    "tour_music": "Pendant que tu t'entraînes, le jam band joue avec toi, au rythme du comptage, avec un nouvel air pour chaque exercice. Tu peux choisir entre {list}. Quelques exemples :",
+    "tour_no_band": "Avec le jam band installé, de la musique accompagne le comptage.",
+    "tour_change": "Le coach choisit la musique, ou tu le dis ; par exemple : {example}. Tu peux aussi tout régler dans le panneau de configuration. Pendant l'entraînement, tu peux dire pause, continue, passe, encore une fois, combien il en reste, plus fort, moins fort ou stop.",
+    "tour_ask": "Quel entraînement veux-tu faire ?",
+    "tour_example": "{morning} avec du {rock}"
   },
   "music": {
     "piano": "piano de gym",

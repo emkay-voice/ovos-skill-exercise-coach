@@ -71,7 +71,11 @@ workout this week, or the third, and how many days in a row.
 - *"Chair exercises with funk"*, *"Morning exercises without music"*
 - *"Surprise me with a workout"* – the coach picks one that needs nothing but you (and a chair)
 - *"How much have I exercised this week?"*
-- *"What exercises do you know?"*
+- *"What workouts can we do?"* – a tour: each workout with its picture
+  moving and what it is, the music with a few bars of some of the styles,
+  how to change it all (by voice or in the control panel) – and then "which
+  one would you like to do?", and the one you name starts.
+- *"Which music styles are there?"* – just the music part of the tour.
 
 ## Settings
 
@@ -156,7 +160,8 @@ picture as frames: a new still four times a second, the arms a little higher
 each time, starting on the first number. While the coach explains an
 exercise the figure shows the movement; from "here we go" it stands still in
 its starting position, through the music's intro and "three, two, one",
-until "now!". That way the figure, the counting
+until "now!". When the last one is done, it goes back to its starting
+position (also after a stretch that is held). That way the figure, the counting
 and the music go together on every screen, and the seconds left and the bar
 in the corner count down with it. A pause keeps the frame it was on.
 

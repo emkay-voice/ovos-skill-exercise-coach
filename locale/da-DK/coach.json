@@ -487,7 +487,14 @@
       "Gør dig klar – musikken er {name} som {style}.",
       "Gør klar, imens vi hører {name} som {style}.",
       "Vi gør klar – her er {name} som {style}."
-    ]
+    ],
+    "tour_start": "Jeg kan guide dig gennem de her træninger.",
+    "tour_breathing": "Og så er der vejrtrækningsøvelser.",
+    "tour_music": "Mens du træner, spiller jambandet med, i takt med tællingen – en ny melodi til hver øvelse. Du kan vælge mellem {list}. Her er et par eksempler:",
+    "tour_no_band": "Har du jambandet installeret, spiller der musik med, i takt med tællingen.",
+    "tour_change": "Coachen vælger musikken, eller du siger det – for eksempel: {example}. Det hele kan også indstilles i kontrolpanelet. Undervejs kan du sige pause, fortsæt, spring over, en gang til, hvor mange mangler, højere, lavere eller stop.",
+    "tour_ask": "Hvilken træning vil du lave?",
+    "tour_example": "{morning} med {rock}"
   },
   "music": {
     "piano": "gymnastikklaver",

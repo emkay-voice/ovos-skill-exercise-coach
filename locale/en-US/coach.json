@@ -481,7 +481,14 @@
       "Get ready – the music is {name}, as {style}.",
       "Get ready, while we hear {name} as {style}.",
       "Get set – here's {name}, {style} style."
-    ]
+    ],
+    "tour_start": "I can take you through these workouts.",
+    "tour_breathing": "And there are breathing exercises.",
+    "tour_music": "While you exercise, the jam band plays along, in time with the counting – a new tune for every exercise. You can choose between {list}. A few examples:",
+    "tour_no_band": "With the jam band installed, music plays along, in time with the counting.",
+    "tour_change": "The coach picks the music, or you say it – for example: {example}. You can also set it all in the control panel. While you exercise, you can say pause, continue, skip, once more, how many are left, louder, quieter or stop.",
+    "tour_ask": "Which workout would you like to do?",
+    "tour_example": "{morning} with {rock}"
   },
   "music": {
     "piano": "gymnastics piano",

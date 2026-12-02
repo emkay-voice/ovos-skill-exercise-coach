@@ -85,6 +85,11 @@ MUSIC = {
     "tango": ("tango", ["bandoneon", "bass", "piano", "strings"]),
 }
 DEFAULT_MUSIC = "piano"
+#: the tour plays a few bars of these styles
+TOUR_SAMPLES = ("piano", "funk", "reggae")
+SAMPLE_SECONDS = 6.0
+RING_SECONDS = 1.5
+
 #: with the setting "auto" the coach chooses: one of these for the routine
 ROUTINE_MUSIC = {
     "chair": ("piano", "jazz", "march", "bossa"), "morning": ("radio", "piano", "rock", "march"),
@@ -104,6 +109,10 @@ OWN_SHARE = 0.5
 BREATHING_INTRO_BARS = 1
 CONTROLS = ("resume", "pause", "skip", "again", "left")
 HISTORY_KEEP = 1000
+
+
+class _TourStopped(Exception):
+    """"Stop" during the tour."""
 
 
 def _own_tunes():
@@ -216,6 +225,8 @@ class ExerciseCoachSkill(ConversationalSkill):
         self._choice_asked = False            # asked for (said or set), not chosen by the coach
         self._volume_now = 0.3
         self._tunes = []                      # the tunes played, the last ones not again
+        self._touring = False                 # the tour of the workouts is on
+        self._tour_stop = threading.Event()
         super().__init__(*args, **kwargs)
 
     def initialize(self):
@@ -325,8 +336,10 @@ class ExerciseCoachSkill(ConversationalSkill):
             now = self._clock()
             motion = film["motion"]
             at = motion.get("frozen", now) if motion else now
-            svg = still(motion, at) or (IMAGES / film["image"]).read_text(encoding="utf-8")
             left = film["until"] - now if film["until"] is not None else None
+            if motion and "exercise" in motion and left is not None and left <= 0:
+                at = motion["start"]           # done: back in the starting position
+            svg = still(motion, at) or (IMAGES / film["image"]).read_text(encoding="utf-8")
             svg = overlay(svg, left, film["total"], film["step"], film["paused"])
             data = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
             more = (not film["paused"] and motion is not None and "frozen" not in motion
@@ -621,9 +634,108 @@ class ExerciseCoachSkill(ConversationalSkill):
 
     @intent_handler("list.intent")
     def handle_list(self, message):
+        """A tour: every workout with its picture and what it is, the music
+        (with a few bars of some styles), how to change it all - and then
+        which one you would like to do."""
+        self._guided(self._tour)
+
+    @intent_handler("music.intent")
+    def handle_music_info(self, message):
+        """The music part of the tour."""
+        self._guided(self._tour_music)
+
+    # -- the tour --------------------------------------------------------------
+
+    def _guided(self, part):
         texts = self._texts()
-        names = join_list(self._names(texts, list(self.routines)), texts["say"]["and"])
-        self.speak(self._say_text(texts, "list", list=names))
+        with self._lock:
+            if self._running or self._touring:
+                self.speak(self._say_text(texts, "busy"))
+                return
+            self._touring = True
+            self._tour_stop.clear()
+        try:
+            part(texts)
+        except _TourStopped:
+            pass
+        finally:
+            self._tour_stop.set()
+            self._end_tour_screen()
+            with self._lock:
+                self._touring = False
+
+    def _end_tour_screen(self):
+        self._end_film()
+        if self._gui_shown:
+            self._gui_shown = False
+            self._last_frame = None
+            self.gui.release()
+
+    def _tsay(self, text):
+        if self._tour_stop.is_set():
+            raise _TourStopped()
+        self.speak(text, wait=True)
+        if self._tour_stop.is_set():
+            raise _TourStopped()
+
+    def _tour(self, texts):
+        self._tsay(self._say_text(texts, "tour_start"))
+        said_breathing = False
+        for routine_id, routine in self.routines.items():
+            words = texts["routines"][routine_id]
+            if "breathing" in routine:
+                if not said_breathing:
+                    self._tsay(self._say_text(texts, "tour_breathing"))
+                    said_breathing = True
+                phase, seconds = routine["breathing"][0]
+                self._show("breathe_rest.svg", words["name"].capitalize(),
+                           motion={"breath": phase, "seconds": float(seconds), "start": self._clock()})
+            else:
+                first = routine["steps"][0][0]
+                tempo = float(self.exercises[first].get("tempo", 2))
+                self._show(f"{first}.svg", words["name"].capitalize(), first,
+                           motion={"exercise": first, "mirror": False, "start": self._clock(), "tempo": tempo})
+            self._tsay(f"{words['name'].capitalize()}: {words['intro']}")
+        self._tour_music(texts, tour=True)
+        answer = self.get_response(self._say_text(texts, "tour_ask"))
+        routine_id = find_routine(answer or "", texts) if answer else None
+        if routine_id:
+            self._tour_stop.set()
+            self._end_tour_screen()
+            with self._lock:
+                self._touring = False
+            self._start(routine_id, answer)
+
+    def _tour_music(self, texts, tour=False):
+        """The music, and a few bars of some of the styles; then how to
+        change it all (by voice, or in the control panel)."""
+        names = [texts["music"][k] for k in MUSIC]
+        if self._band_here():
+            self._tsay(self._say_text(texts, "tour_music", list=join_list(names, texts["say"]["and"])))
+            for choice in TOUR_SAMPLES:
+                self._sample(texts, choice)
+        else:
+            self._tsay(self._say_text(texts, "tour_no_band"))
+        example = self._say_text(texts, "tour_example", morning=texts["routines"]["morning"]["name"],
+                                 rock=texts["music"]["rock"])
+        self._tsay(self._say_text(texts, "tour_change", example=example))
+
+    def _sample(self, texts, choice):
+        """A few bars of one style, named while it plays."""
+        style, parts = MUSIC[choice]
+        data = {"style": style, "parts": parts, "tempo": WORKOUT_TEMPO, "tune": "any", "steady": True,
+                "volume": self._number_setting("music_volume", 0, 100) / 100, "source": self.skill_id}
+        answer = self.bus.wait_for_response(Message("ovos.jamband.background.start", data),
+                                            "ovos.jamband.background.start.response", timeout=5)
+        if not answer or not answer.data.get("ok"):
+            return
+        until = time.monotonic() + SAMPLE_SECONDS
+        try:
+            self._tsay(texts["music"][choice].capitalize() + ".")
+            self._tour_stop.wait(max(0.0, until - time.monotonic()))
+        finally:
+            self.bus.emit(Message("ovos.jamband.background.stop", {"finish": True, "source": self.skill_id}))
+        self._tour_stop.wait(RING_SECONDS)         # the last chord rings
 
     @intent_handler("stats.intent")
     def handle_stats(self, message):
@@ -786,9 +898,12 @@ class ExerciseCoachSkill(ConversationalSkill):
     # -- stop ----------------------------------------------------------------
 
     def can_stop(self, message):
-        return self._running is not None
+        return self._running is not None or self._touring
 
     def stop(self):
+        if self._touring and self._running is None:
+            self._tour_stop.set()
+            return True
         if self._running is None:
             return False
         self._controls.stop()
