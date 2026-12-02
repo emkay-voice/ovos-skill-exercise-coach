@@ -436,7 +436,6 @@
       "Halvvejs, bliv ved!",
       "Nu er vi halvvejs!"
     ],
-    "music_ask": "Skal der være musik til: {list}, eller ingen musik?",
     "music_on": "Musik: {name}.",
     "music_off": "Ikke mere musik.",
     "music_louder": "Lidt højere.",

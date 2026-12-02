@@ -13,7 +13,6 @@
  "coach.safety.hint": "Wordt aan het begin van elke training gezegd.",
  "coach.music": "Muziek",
  "coach.music.hint": "Gespeeld door de jamband (ovos-skill-jamband), in de maat met het tellen.",
- "coach.music.ask": "Elke keer vragen",
  "coach.music.off": "Geen muziek",
  "coach.music.piano": "Gymnastiekpiano, zoals vroeger",
  "coach.music.radio": "Radiogymnastiek",
@@ -50,5 +49,6 @@
  "coach.routine.morning": "Ochtendgymnastiek",
  "coach.routine.calm_breathing": "Rustige ademhaling",
  "coach.routine.box_breathing": "Vierkantsademhaling",
- "coach.routine.sleep_breathing": "Vier zeven acht ademhaling"
+ "coach.routine.sleep_breathing": "Vier zeven acht ademhaling",
+ "coach.music.auto": "De coach kiest"
 }

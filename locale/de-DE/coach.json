@@ -387,7 +387,6 @@
       "Halbzeit!",
       "Die Hälfte geschafft!"
     ],
-    "music_ask": "Möchtest du Musik dazu: {list}, oder keine Musik?",
     "music_on": "Musik: {name}.",
     "music_off": "Keine Musik mehr.",
     "music_louder": "Etwas lauter.",

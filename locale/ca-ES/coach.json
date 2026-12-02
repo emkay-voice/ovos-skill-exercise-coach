@@ -377,7 +377,6 @@
       "A la meitat!",
       "Ja som a la meitat!"
     ],
-    "music_ask": "Vols música: {list}, o sense música?",
     "music_on": "Música: {name}.",
     "music_off": "Sense música.",
     "music_louder": "Una mica més fort.",

@@ -377,7 +377,6 @@
       "A metà!",
       "Siamo a metà!"
     ],
-    "music_ask": "Vuoi un po' di musica: {list}, o niente musica?",
     "music_on": "Musica: {name}.",
     "music_off": "Niente più musica.",
     "music_louder": "Un po' più forte.",

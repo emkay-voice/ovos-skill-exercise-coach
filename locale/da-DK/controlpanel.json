@@ -28,7 +28,6 @@
  "coach.routine.meta": "Omkring {minutes} min",
  "coach.start": "Start på enheden",
  "coach.started": "Den starter på enheden.",
- "coach.music.ask": "Spørg mig hver gang",
  "coach.cool_down": "Tilbyd rolig vejrtrækning efter træningen",
  "coach.cool_down.hint": "Et minut til at falde ned, hvis du siger ja.",
  "coach.reminder": "Daglig påmindelse kl.",
@@ -50,5 +49,6 @@
  "coach.routine.box_breathing": "Firkant-vejrtrækning",
  "coach.routine.sleep_breathing": "Fire-syv-otte-vejrtrækning",
  "coach.routines": "Træningsprogrammer",
- "coach.settings": "Indstillinger"
+ "coach.settings": "Indstillinger",
+ "coach.music.auto": "Coachen vælger"
 }

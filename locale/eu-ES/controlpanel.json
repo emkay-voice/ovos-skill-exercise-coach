@@ -13,7 +13,6 @@
  "coach.safety.hint": "Entrenamendu bakoitzaren hasieran esaten da.",
  "coach.music": "Musika",
  "coach.music.hint": "Jam bandak jotzen du (ovos-skill-jamband), kontaketaren erritmoan.",
- "coach.music.ask": "Galdetu aldi bakoitzean",
  "coach.music.off": "Musikarik ez",
  "coach.music.piano": "Gimnasia pianoa, lehen bezala",
  "coach.music.radio": "Irratiko gimnasia",
@@ -50,5 +49,6 @@
  "coach.routine.morning": "Goizeko gimnasia",
  "coach.routine.calm_breathing": "Arnasketa lasaia",
  "coach.routine.box_breathing": "Arnasketa karratua",
- "coach.routine.sleep_breathing": "Lau zazpi zortzi arnasketa"
+ "coach.routine.sleep_breathing": "Lau zazpi zortzi arnasketa",
+ "coach.music.auto": "Entrenatzaileak aukeratzen du"
 }

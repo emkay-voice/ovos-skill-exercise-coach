@@ -13,7 +13,6 @@
  "coach.safety.hint": "Se dice al principio de cada entrenamiento.",
  "coach.music": "Música",
  "coach.music.hint": "La toca la jam band (ovos-skill-jamband), al ritmo de la cuenta.",
- "coach.music.ask": "Preguntarme cada vez",
  "coach.music.off": "Sin música",
  "coach.music.piano": "Piano de gimnasia, como antes",
  "coach.music.radio": "Gimnasia de radio",
@@ -50,5 +49,6 @@
  "coach.routine.morning": "Gimnasia de la mañana",
  "coach.routine.calm_breathing": "Respiración tranquila",
  "coach.routine.box_breathing": "Respiración cuadrada",
- "coach.routine.sleep_breathing": "Respiración cuatro siete ocho"
+ "coach.routine.sleep_breathing": "Respiración cuatro siete ocho",
+ "coach.music.auto": "El entrenador elige"
 }

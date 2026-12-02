@@ -63,8 +63,8 @@ DEFAULTS = {
     "count_aloud": True,
     "show_pictures": True,
     "safety_note": True,
-    "music": "ask",
-    "music_volume": 45,
+    "music": "auto",
+    "music_volume": 30,
     "cool_down": True,
     "reminder_time": "",
     "reminder_routine": "morning",
@@ -78,8 +78,17 @@ MUSIC = {
     "jazz": ("swing", ["drums", "bass", "piano", "sax"]),
 }
 DEFAULT_MUSIC = "piano"
+#: with the setting "auto" the coach chooses: one of these for the routine
+ROUTINE_MUSIC = {
+    "chair": ("piano", "jazz"), "morning": ("radio", "piano"), "standing": ("radio", "funk"),
+    "band": ("funk", "radio"), "dumbbells": ("funk", "radio"), "balance": ("piano", "jazz"),
+    "stretching": ("jazz", "piano"), "office_break": ("jazz", "funk"),
+}
 WORKOUT_TEMPO, BREATHING_TEMPO = 120, 60
 BREATHING_MUSIC = ("pop", ["strings"])
+#: bars of music before the first count of an exercise
+INTRO_BARS = 2
+BREATHING_INTRO_BARS = 1
 CONTROLS = ("resume", "pause", "skip", "again", "left")
 HISTORY_KEEP = 1000
 
@@ -176,7 +185,11 @@ class ExerciseCoachSkill(ConversationalSkill):
         self._last_frame = None
         self._shown_frames = 0
         self._clock = time.monotonic          # the coach's clock (the tests use their own)
-        self._music = None                    # what plays: {"choice", "base", "beat", "bar", "volume"}
+        self._music = None                    # what plays: {"choice", "base", "top", "beat", "bar"}
+        self._choice = None                   # the routine's music (a key of MUSIC), or None
+        self._choice_asked = False            # asked for (said or set), not chosen by the coach
+        self._volume_now = 0.3
+        self._tunes = []                      # the tunes played, the last ones not again
         super().__init__(*args, **kwargs)
 
     def initialize(self):
@@ -344,94 +357,89 @@ class ExerciseCoachSkill(ConversationalSkill):
                 return choice
         return None
 
-    def _music_choice(self, texts, routine_id, utterance):
-        """The music for this routine: a choice in MUSIC, or None.
-        What was said ("... with funk", "... without music") wins over the
-        setting; with the setting "ask", the coach asks."""
+    def _music_choice(self, routine_id, utterance):
+        """The music for this routine: (a choice in MUSIC or None, whether
+        it was asked for). What was said ("... with funk", "... without
+        music") wins over the setting; with the setting "auto" (or the old
+        "ask") the coach chooses - when the jam band is here. Nobody is
+        asked: which music is hard to answer before you have heard it."""
         utterance = utterance or ""
         if self.voc_match(utterance, "music_off"):
-            return None
+            return None, False
         said = self._style_in(utterance)
         if said:
-            return said
+            return said, True
         setting = str(self._setting("music")).lower()
-        wants = self.voc_match(utterance, "music_on")
+        wants = bool(self.voc_match(utterance, "music_on"))
         if setting in MUSIC:
-            return setting
+            return setting, True
         if setting == "off" and not wants:
-            return None
-        if not self._band_here():
-            return None
-        if wants:
-            return DEFAULT_MUSIC
-        if "breathing" in self.routines[routine_id]:
-            return None                       # breathing is asked about only when you want music
-        names = join_list([texts["music"][c] for c in MUSIC], texts["say"]["or"])
-        self.speak(self._say_text(texts, "music_ask", list=names), wait=True)
-        answer = self.get_response() or ""
-        if self.voc_match(answer, "no") or self.voc_match(answer, "music_off"):
-            return None
-        chosen = self._style_in(answer)
-        if chosen:
-            return chosen
-        if self.voc_match(answer, "yes") or self.voc_match(answer, "music_on"):
-            return DEFAULT_MUSIC
-        return None
+            return None, False
+        if not wants and not self._band_here():
+            return None, False
+        return random.choice(ROUTINE_MUSIC.get(routine_id, tuple(MUSIC))), wants
 
-    def _music_start(self, choice, breathing, texts, say_it=False):
-        """Ask the jam band to play. True if it does."""
+    def _music_begin(self):
+        """The music for one exercise (or a breathing session): from its
+        intro; the counting starts on the bar after it (_align). Called by
+        the coach after "here we go"."""
+        choice = self._choice
+        if not choice or not self._running:
+            return
+        texts = self._texts()
+        breathing = "breathing" in self.routines.get(self._running, {})
         style, parts = BREATHING_MUSIC if breathing else MUSIC[choice]
-        volume = self._number_setting("music_volume", 0, 100) / 100
-        if self._music:
-            volume = self._music.get("volume", volume)
-        answer = self.bus.wait_for_response(
-            Message("ovos.jamband.background.start", {
-                "style": style, "parts": parts,
+        volume = self._volume_now
+        data = {"style": style, "parts": parts, "volume": volume, "source": self.skill_id,
                 "tempo": BREATHING_TEMPO if breathing else WORKOUT_TEMPO,
-                "volume": volume, "source": self.skill_id}),
-            "ovos.jamband.background.start.response", timeout=5)
+                "intro": BREATHING_INTRO_BARS if breathing else INTRO_BARS, "steady": True}
+        if not breathing:
+            data.update(tune="any", **{"not": self._tunes[-3:]})   # a tune not heard just now
+        answer = self.bus.wait_for_response(Message("ovos.jamband.background.start", data),
+                                            "ovos.jamband.background.start.response", timeout=5)
         data = answer.data if answer else {}
         if not data.get("ok"):
             error = data.get("error")
-            if error == "no_midi":                # the band is there, its instrument is not
-                self.speak(self._say_text(texts, "no_instrument"))
-            elif error != "busy":                 # busy: you are jamming, no need to say anything
-                # no answer: no jam band, or one from before it could play
-                # along (it can from 0.3.0a5)
-                self.speak(self._say_text(texts, "no_music"))
+            if self._choice_asked and error != "busy":     # busy: you are jamming yourself
+                # no_midi: the band is there, its instrument is not; no answer:
+                # no jam band, or one from before it could play along (0.3.0a6)
+                self.speak(self._say_text(texts, "no_instrument" if error == "no_midi" else "no_music"))
+            self._choice = None                  # not again for every exercise
             self._music = None
-            return False
+            return
+        if data.get("tune"):
+            self._tunes.append(data["tune"])
         beat = 60.0 / float(data["tempo"])
+        bar = beat * int(data.get("beats_per_bar", 4))
         # the band's clock is the wall clock; the coach's is the monotonic one
-        self._music = {"choice": choice, "beat": beat, "bar": beat * int(data.get("beats_per_bar", 4)),
-                       "base": float(data["bar_start"]) - time.time() + time.monotonic(),
-                       "volume": volume, "breathing": breathing}
-        if say_it:
-            self.speak(self._say_text(texts, "music_on", name=texts["music"].get(choice, choice)))
-        return True
+        base = float(data["bar_start"]) - time.time() + self._clock()
+        top = base + (float(data["top_start"]) - float(data["bar_start"]) if "top_start" in data
+                      else 0.0)
+        self._music = {"choice": choice, "beat": beat, "bar": bar, "base": base, "top": top}
 
-    def _align(self, t, unit):
-        """The coach's clock on the music's next bar (or beat); t without music."""
-        m = self._music
-        if not m:
-            return t
-        step = m["bar"] if unit == "bar" else m["beat"]
-        if t <= m["base"]:
-            return m["base"]
-        return m["base"] + math.ceil((t - m["base"]) / step - 1e-9) * step
-
-    def _music_stop(self, finish):
+    def _music_end(self, finish=True):
+        """The exercise is over: the band ends on a last chord (or at once)."""
         if self._music:
             self.bus.emit(Message("ovos.jamband.background.stop", {"finish": finish,
                                                                    "source": self.skill_id}))
         self._music = None
 
-    def _music_volume(self, change, texts):
+    def _align(self, t, unit):
+        """The coach's clock on the music's next bar (or beat) - not before
+        the intro is over; t without music."""
         m = self._music
         if not m:
-            return
-        m["volume"] = max(0.1, min(1.0, m["volume"] + change))
-        self.bus.emit(Message("ovos.jamband.background.volume", {"volume": m["volume"]}))
+            return t
+        step = m["bar"] if unit == "bar" else m["beat"]
+        if t <= m["top"]:
+            return m["top"]
+        return m["base"] + math.ceil((t - m["base"]) / step - 1e-9) * step
+
+    def _music_volume(self, change, texts):
+        """Louder or quieter: now, and for the rest of the routine."""
+        self._volume_now = max(0.1, min(1.0, self._volume_now + change))
+        if self._music:
+            self.bus.emit(Message("ovos.jamband.background.volume", {"volume": self._volume_now}))
         self.speak(self._say_text(texts, "music_louder" if change > 0 else "music_quieter"))
 
     # -- the log -------------------------------------------------------------
@@ -479,28 +487,29 @@ class ExerciseCoachSkill(ConversationalSkill):
             self._running = routine_id
             self._controls = Controls()
         try:
-            choice = self._music_choice(texts, routine_id, utterance)
-            completed = self._run(routine_id, texts, choice)
+            choice, asked = self._music_choice(routine_id, utterance)
+            completed = self._run(routine_id, texts, choice, asked)
             if (completed and routine_id in COOL_DOWN_AFTER and self._flag("cool_down")
                     and not self._controls.stopped):
                 if self._yes(texts, self._say_text(texts, "cooldown_ask")):
                     with self._lock:
                         self._running = "calm_breathing"
-                    self._run("calm_breathing", texts, choice)
+                    self._run("calm_breathing", texts, self._choice, False)
         finally:
             with self._lock:
                 self._running = None
                 self._coach = None
 
-    def _run(self, routine_id, texts, choice):
+    def _run(self, routine_id, texts, choice, asked=False):
         """One routine, with or without music. True if it ran to the end."""
         with self._lock:
             self._running = routine_id
-        if choice:
-            self._music_start(choice, "breathing" in self.routines[routine_id], texts)
+        self._choice, self._choice_asked = choice, asked
+        self._volume_now = self._number_setting("music_volume", 0, 100) / 100
         self._coach = Coach(texts, self.exercises, self.routines,
                             say=self._say, show=self._show, number=self._number,
                             controls=self._controls, align=self._align, clock=self._clock,
+                            music=(self._music_begin, self._music_end),
                             level=str(self._setting("level")),
                             rest_seconds=self._number_setting("rest_seconds", 0, 60),
                             count_aloud=self._flag("count_aloud"),
@@ -513,7 +522,7 @@ class ExerciseCoachSkill(ConversationalSkill):
         except Stopped:
             pass
         finally:
-            self._music_stop(finish=completed)
+            self._music_end(finish=completed)
             self._end_screen(routine_id)
         history = self._log(routine_id, time.time() - began, completed)
         if completed:
@@ -613,7 +622,6 @@ class ExerciseCoachSkill(ConversationalSkill):
 
     def _do(self, command, utterance):
         c, texts = self._controls, self._texts()
-        breathing = "breathing" in self.routines.get(self._running or "", {})
         if command == "pause":
             c.pause()
         elif command == "resume":
@@ -625,13 +633,14 @@ class ExerciseCoachSkill(ConversationalSkill):
         elif command == "left" and self._coach:
             self.speak(self._coach.left())
         elif command == "music_off":
-            self._music_stop(finish=False)
+            self._choice = None
+            self._music_end(finish=False)
             self.speak(self._say_text(texts, "music_off"))
         elif command in ("music_on", "music_style"):
-            choice = self._style_in(utterance) or (self._music or {}).get("choice") or DEFAULT_MUSIC
-            if self._music:
-                self._music_stop(finish=False)
-            self._music_start(choice, breathing, texts, say_it=True)
+            # from the next exercise: the counting now keeps its own time
+            self._choice = self._style_in(utterance) or self._choice or DEFAULT_MUSIC
+            self._choice_asked = True
+            self.speak(self._say_text(texts, "music_on", name=texts["music"].get(self._choice, self._choice)))
         elif command in ("louder", "quieter"):
             self._music_volume(0.15 if command == "louder" else -0.15, texts)
 

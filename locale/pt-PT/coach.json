@@ -379,7 +379,6 @@
       "A meio!",
       "Já vamos a meio!"
     ],
-    "music_ask": "Quer música: {list}, ou sem música?",
     "music_on": "Música: {name}.",
     "music_off": "Sem música.",
     "music_louder": "Um pouco mais alto.",

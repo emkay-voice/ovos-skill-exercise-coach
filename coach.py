@@ -20,10 +20,11 @@ through which a routine is stopped, paused, skipped or done again.
 
 Timing: a repetition starts on the clock, not after the speech, so the
 counting keeps the pace of the moving picture even when the voice is a
-little slow. With music, `align` moves the start of the counting onto the
-next bar line (and a breath onto the next beat), so the counting is in time
-with the band. The picture is shown again (and so starts again) right when
-the counting starts.
+little slow. The music plays for the exercise itself, not while the coach
+explains it or you rest: after "here we go" it starts with an intro, the
+counting begins on the bar after it (`align` puts it on the bar line, and a
+breath on the beat), and it ends on a last chord when the exercise does.
+The picture moves from the first count, in the same time.
 """
 import random
 import re
@@ -123,7 +124,7 @@ def scaled(amount, level):
 class Coach:
     def __init__(self, texts, exercises, routines, *, say, show, number, controls,
                  level="normal", rest_seconds=5, count_aloud=True, safety_note=True,
-                 clock=time.monotonic, align=None, pick=random.choice):
+                 clock=time.monotonic, align=None, pick=None, music=None):
         """
         Args:
             texts: the language's coach.json.
@@ -134,6 +135,9 @@ class Coach:
                 seconds left of the exercise, step: (number, of how many).
             number: number(n) returns n as a word in the language.
             controls: a Controls.
+            music: (begin, end) - the music for one exercise: begin() starts
+                it with its intro (align then puts the first count after
+                the intro), end() lets it end on a last chord. None: none.
             align: align(t, unit) -> the time on or after t that is on the
                 music's next "bar" or "beat"; None without music.
             pick: chooses one of a phrase's ways of saying it (a list in
@@ -152,7 +156,8 @@ class Coach:
         self.safety_note = safety_note
         self._clock = clock
         self._align = align or (lambda t, unit: t)
-        self._pick = pick
+        self._music_begin, self._music_end = music or (lambda: None, lambda: None)
+        self._pick = pick or (lambda options: random.choice(options))
         self.status = {}          # where we are, for "how many are left?"
 
     # -- small pieces ------------------------------------------------------
@@ -276,13 +281,19 @@ class Coach:
             self.say(self.phrase("times_each_side" if exercise.get("sides") else "times",
                                  count=self._number(amount)))
         sides = [False, True] if exercise.get("sides") else [False]
-        for side, other in enumerate(sides, start=1):
-            self.status["side"] = side
-            image = f"{name}_other.svg" if other else f"{name}.svg"
-            self.say(self.phrase("other_side" if other else "go"))
-            self._count(amount, tempo, image, title, name, step, other)
-            if hold:
-                self.say(self.phrase("relax"))
+        try:
+            for side, other in enumerate(sides, start=1):
+                self.status["side"] = side
+                image = f"{name}_other.svg" if other else f"{name}.svg"
+                self.say(self.phrase("other_side" if other else "go"))
+                if not other:
+                    # the music starts here, with its intro: "one" on the bar after it
+                    self._music_begin()
+                self._count(amount, tempo, image, title, name, step, other)
+                if hold:
+                    self.say(self.phrase("relax"))
+        finally:
+            self._music_end()                  # a last chord; silence while resting
         self.say(self.phrase("cheer"))
 
     def _motion(self, name, other, start):
@@ -317,8 +328,10 @@ class Coach:
                 self.status["done"] = total
                 return
             except Paused:
+                self._music_end()
                 self._show(image, title, name, step=step, paused=True)
                 self.wait_for_resume()
+                self._music_begin()
 
     def _breathing(self, routine, words):
         title = words["name"]
@@ -328,18 +341,24 @@ class Coach:
         rounds = scaled(routine.get("rounds", 4), self.level)
         pattern = routine["breathing"]
         done = 0
-        while done < rounds:
-            self.status = {"breathing": True, "done": done, "total": rounds}
-            try:
-                self._breath_round(pattern, title, (done + 1, rounds))
-                done += 1
-            except Paused:
-                self._show("breathe_rest.svg", title, paused=True)
-                self.wait_for_resume()
-            except Again:
-                continue
-            except Skipped:
-                break
+        self._music_begin()
+        try:
+            while done < rounds:
+                self.status = {"breathing": True, "done": done, "total": rounds}
+                try:
+                    self._breath_round(pattern, title, (done + 1, rounds))
+                    done += 1
+                except Paused:
+                    self._music_end()
+                    self._show("breathe_rest.svg", title, paused=True)
+                    self.wait_for_resume()
+                    self._music_begin()
+                except Again:
+                    continue
+                except Skipped:
+                    break
+        finally:
+            self._music_end()
         self.status = {}
         self.show("breathe_rest.svg", title)
         self.say(words["outro"])

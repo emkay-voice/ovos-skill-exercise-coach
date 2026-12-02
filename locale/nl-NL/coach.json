@@ -380,7 +380,6 @@
       "Halverwege!",
       "De helft is binnen!"
     ],
-    "music_ask": "Wil je er muziek bij: {list}, of geen muziek?",
     "music_on": "Muziek: {name}.",
     "music_off": "Geen muziek meer.",
     "music_louder": "Iets harder.",

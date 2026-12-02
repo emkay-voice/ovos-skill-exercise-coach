@@ -430,7 +430,6 @@
       "Halfway, keep it up!",
       "Half done!"
     ],
-    "music_ask": "Would you like some music with it: {list}, or no music?",
     "music_on": "Music: {name}.",
     "music_off": "No more music.",
     "music_louder": "A bit louder.",

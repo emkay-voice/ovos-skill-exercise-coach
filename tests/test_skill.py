@@ -3,6 +3,8 @@ import base64
 import threading
 import time
 
+import pytest
+
 from ovos_bus_client.message import Message
 
 from ovos_skill_exercise_coach import overlay
@@ -115,35 +117,133 @@ def test_numbers_in_words(skill):
 
 
 def test_music_from_the_jam_band(skill):
-    asked, stopped = [], []
-
-    def band(message):
-        asked.append(message.data)
-        skill.bus.emit(message.response({"ok": True, "bar_start": time.time() + 0.4, "tempo": 120,
-                                         "beats_per_bar": 4}))
-    skill.bus.on("ovos.jamband.background.start", band)
-    skill.bus.on("ovos.jamband.background.stop", lambda m: stopped.append(m.data))
+    """Music for each exercise, not while the coach explains or you rest:
+    after "here we go" the band's intro, "one" after it, a last chord at the
+    end; a new tune each time; steady and quiet under the voice."""
+    calls = _band(skill, mark=True)
     skill.settings["music"] = "piano"
-    skill.settings["cool_down"] = False
     skill.handle_routine(utterance("chair exercises"))
-    assert asked[0]["style"] == "march" and asked[0]["tempo"] == 120 and asked[0]["volume"] == 0.45
-    assert stopped == [{"finish": True, "source": skill.skill_id}]
-    assert "That was the chair workout. Well done!" in skill.said
+    starts = calls["start"]
+    assert len(starts) == 7 and len(calls["stop"]) >= 7
+    first = starts[0]
+    assert first["style"] == "march" and first["tempo"] == 120 and first["volume"] == 0.3
+    assert first["intro"] == 2 and first["steady"] is True and first["tune"] == "any"
+    assert starts[1]["not"] == ["tune1"] and starts[4]["not"] == ["tune2", "tune3", "tune4"]
+    assert all(s["finish"] for s in calls["stop"])
+    said = skill.said
+    go = said.index("Here we go.")
+    assert said[go + 1] == "<music>" and said[go + 2] == "one"
+    # the counting waits for the intro: "one" is on the top, not before
+    assert calls["one_at"] >= calls["top"][0] - 0.01
+    end = said.index("<end>", go)
+    assert said[end + 1] == "Nice!" and said[end + 2] == "Have a little rest."
+    assert said.index("<music>", end) > said.index("Have a little rest.", end)
+    assert "That was the chair workout. Well done!" in said
+
+
+def test_the_coach_chooses_the_music_without_asking(skill):
+    calls = _band(skill)
+    skill.handle_routine(utterance("morning exercises"))      # the setting is "auto"
+    assert calls["start"][0]["style"] == "pop"                # the morning's first: radio gymnastics
+    assert not any("music" in s.lower() for s in skill.said)
+
+
+def test_no_jam_band_no_music_and_no_words(skill):
+    skill.handle_routine(utterance("office break"))
+    assert not any("music" in s.lower() for s in skill.said)
 
 
 def test_no_band_no_music(skill):
     skill.settings["music"] = "funk"
     skill.bus.wait_for_response = lambda *a, **k: None
-    skill.handle_routine(utterance("calm breathing"))
-    assert skill.said[0] == "I couldn't start the music. Is a new version of the jam band installed?"
-    assert any(s.startswith("Notice how calm") for s in skill.said)
+    skill.handle_routine(utterance("chair exercises"))
+    said = [s for s in skill.said if "music" in s]
+    assert said == ["I couldn't start the music. Is a new version of the jam band installed?"]
 
 
 def test_a_band_without_an_instrument_says_so(skill):
     skill.settings["music"] = "funk"
     skill.bus.wait_for_response = lambda *a, **k: Message("", {"ok": False, "error": "no_midi"})
     skill.handle_routine(utterance("calm breathing"))
-    assert skill.said[0] == "The jam band has no instrument to play on, so no music this time."
+    assert "The jam band has no instrument to play on, so no music this time." in skill.said
+
+
+def test_breathing_has_soft_strings(skill):
+    calls = _band(skill)
+    skill.settings["music"] = "jazz"
+    skill.handle_routine(utterance("calm breathing"))
+    assert len(calls["start"]) == 1
+    assert calls["start"][0]["style"] == "pop" and calls["start"][0]["parts"] == ["strings"]
+    assert calls["start"][0]["tempo"] == 60 and "tune" not in calls["start"][0]
+
+
+def test_music_named_in_the_request(skill):
+    calls = _band(skill)
+    skill.settings["music"] = "off"
+    skill.handle_routine(utterance("morning exercises"))
+    assert calls["start"] == []
+    skill.handle_routine(utterance("morning exercises with jazz"))
+    assert calls["start"][0]["style"] == "swing"
+    n = len(calls["start"])
+    skill.settings["music"] = "auto"
+    skill.handle_routine(utterance("morning exercises without music"))
+    assert len(calls["start"]) == n
+
+
+def _band(skill, mark=False):
+    """A jam band on the fake bus: records what it is asked (and, with
+    mark, puts <music> and <end> among what is said)."""
+    calls = {"start": [], "stop": [], "volume": [], "top": []}
+
+    def start(message):
+        calls["start"].append(message.data)
+        now = time.time()
+        bar = 4 * 60.0 / message.data["tempo"]
+        top = now + 0.5 + message.data.get("intro", 0) * bar
+        calls["top"].append(top - now + skill._clock())
+        if mark:
+            skill.said.append("<music>")
+        skill.bus.emit(message.response({"ok": True, "bar_start": now + 0.5, "top_start": top,
+                                         "tempo": message.data["tempo"], "beats_per_bar": 4,
+                                         "tune": f"tune{len(calls['start'])}"}))
+
+    def stop(message):
+        calls["stop"].append(message.data)
+        if mark:
+            skill.said.append("<end>")
+    skill.bus.on("ovos.jamband.background.start", start)
+    skill.bus.on("ovos.jamband.background.stop", stop)
+    skill.bus.on("ovos.jamband.background.volume", lambda m: calls["volume"].append(m.data))
+    skill._band_here = lambda: True
+    skill.settings["cool_down"] = False
+    if mark:
+        say = skill._say
+
+        def said(text, **kw):
+            if text == "one" and "one_at" not in calls:
+                calls["one_at"] = skill._clock()
+            return say(text, **kw)
+        skill._say = said
+    return calls
+
+
+def test_music_by_voice_while_it_runs(skill):
+    calls = _band(skill)
+    skill._running = "chair"
+    skill._volume_now = 0.3
+    assert skill.can_converse(Message("", {"utterances": ["play some jazz"]}))
+    skill.converse(Message("", {"utterances": ["play some jazz"]}))
+    assert skill._choice == "jazz" and skill.said[-1] == "Music: jazz."
+    skill._music_begin()                       # the next exercise
+    assert calls["start"][-1]["style"] == "swing"
+    skill.converse(Message("", {"utterances": ["louder"]}))
+    assert calls["volume"][-1]["volume"] == pytest.approx(0.45)
+    skill.converse(Message("", {"utterances": ["turn off the music"]}))
+    assert skill._music is None and skill._choice is None and calls["stop"][-1]["finish"] is False
+    assert skill.said[-1] == "No more music."
+    skill.converse(Message("", {"utterances": ["music on"]}))
+    assert skill._choice == "piano"
+    skill._running = None
 
 
 def test_converse_while_it_runs(skill):
@@ -168,69 +268,6 @@ def test_stop(skill):
 
 
 # -- music by voice ----------------------------------------------------------
-
-def _band(skill):
-    """A jam band on the fake bus: records what it is asked."""
-    calls = {"start": [], "stop": [], "volume": []}
-
-    def start(message):
-        calls["start"].append(message.data)
-        skill.bus.emit(message.response({"ok": True, "bar_start": time.time() + 0.2,
-                                         "tempo": message.data["tempo"], "beats_per_bar": 4}))
-    skill.bus.on("ovos.jamband.background.start", start)
-    skill.bus.on("ovos.jamband.background.stop", lambda m: calls["stop"].append(m.data))
-    skill.bus.on("ovos.jamband.background.volume", lambda m: calls["volume"].append(m.data))
-    skill._band_here = lambda: True
-    skill.settings["cool_down"] = False
-    return calls
-
-
-def test_asks_about_music_and_plays_what_you_choose(skill):
-    calls = _band(skill)
-    skill.answers.append("funk please")
-    skill.handle_routine(utterance("morning exercises"))
-    assert skill.said[0] == "Would you like some music with it: gymnastics piano, radio gymnastics, funk or jazz, or no music?"
-    assert calls["start"][0]["style"] == "funk"
-
-
-def test_yes_to_music_is_the_gymnastics_piano(skill):
-    calls = _band(skill)
-    skill.answers.append("yes")
-    skill.handle_routine(utterance("morning exercises"))
-    assert calls["start"][0]["style"] == "march"
-
-
-def test_no_music_and_music_in_the_request(skill):
-    calls = _band(skill)
-    skill.answers.append("no thanks")
-    skill.handle_routine(utterance("morning exercises"))
-    assert calls["start"] == []
-    skill.handle_routine(utterance("morning exercises with jazz"))
-    assert calls["start"][0]["style"] == "swing"
-    skill.handle_routine(utterance("morning exercises without music"))
-    assert len(calls["start"]) == 1
-
-
-def test_no_question_without_a_jam_band(skill):
-    skill.handle_routine(utterance("office break"))
-    assert not any("music" in s for s in skill.said)
-
-
-def test_music_by_voice_while_it_runs(skill):
-    calls = _band(skill)
-    skill._running = "chair"
-    assert skill.can_converse(Message("", {"utterances": ["play some jazz"]}))
-    skill.converse(Message("", {"utterances": ["play some jazz"]}))
-    assert calls["start"][-1]["style"] == "swing" and skill.said[-1] == "Music: jazz."
-    skill.converse(Message("", {"utterances": ["louder"]}))
-    assert calls["volume"][-1]["volume"] == 0.6
-    skill.converse(Message("", {"utterances": ["turn off the music"]}))
-    assert skill._music is None and calls["stop"] and skill.said[-1] == "No more music."
-    skill.converse(Message("", {"utterances": ["music on"]}))
-    assert calls["start"][-1]["style"] == "march"
-    skill._music_stop(False)
-    skill._running = None
-
 
 # -- the log, praise, cool down, surprise ------------------------------------
 

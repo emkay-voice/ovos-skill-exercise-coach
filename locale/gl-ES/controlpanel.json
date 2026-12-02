@@ -13,7 +13,6 @@
  "coach.safety.hint": "Dise ao comezo de cada adestramento.",
  "coach.music": "Música",
  "coach.music.hint": "Tócaa a jam band (ovos-skill-jamband), ao ritmo da conta.",
- "coach.music.ask": "Pregúntame cada vez",
  "coach.music.off": "Sen música",
  "coach.music.piano": "Piano de ximnasia, coma antes",
  "coach.music.radio": "Ximnasia de radio",
@@ -50,5 +49,6 @@
  "coach.routine.morning": "Ximnasia da mañá",
  "coach.routine.calm_breathing": "Respiración tranquila",
  "coach.routine.box_breathing": "Respiración cadrada",
- "coach.routine.sleep_breathing": "Respiración catro sete oito"
+ "coach.routine.sleep_breathing": "Respiración catro sete oito",
+ "coach.music.auto": "O adestrador escolle"
 }

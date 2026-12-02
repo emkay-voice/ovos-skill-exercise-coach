@@ -108,12 +108,12 @@
      "name": "music",
      "label": "coach.music",
      "type": "select",
-     "default": "ask",
+     "default": "auto",
      "hint": "coach.music.hint",
      "options": [
       {
-       "value": "ask",
-       "label": "coach.music.ask"
+       "value": "auto",
+       "label": "coach.music.auto"
       },
       {
        "value": "off",
@@ -141,7 +141,7 @@
      "name": "music_volume",
      "label": "coach.music_volume",
      "type": "slider",
-     "default": 45,
+     "default": 30,
      "min": 10,
      "max": 100,
      "step": 5

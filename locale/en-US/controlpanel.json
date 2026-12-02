@@ -28,7 +28,6 @@
  "coach.routine.meta": "About {minutes} min",
  "coach.start": "Start on the device",
  "coach.started": "It's starting on the device.",
- "coach.music.ask": "Ask me each time",
  "coach.cool_down": "Offer calm breathing after a workout",
  "coach.cool_down.hint": "A minute to come down, if you say yes.",
  "coach.reminder": "Daily reminder at",
@@ -50,5 +49,6 @@
  "coach.routine.box_breathing": "Box breathing",
  "coach.routine.sleep_breathing": "Four seven eight breathing",
  "coach.routines": "Workouts",
- "coach.settings": "Settings"
+ "coach.settings": "Settings",
+ "coach.music.auto": "The coach chooses"
 }

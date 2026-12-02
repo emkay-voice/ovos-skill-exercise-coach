@@ -86,8 +86,8 @@ The settings are on the coach's own page in
 | `count_aloud` | true | Count the repetitions (and the seconds of a breath) aloud |
 | `show_pictures` | true | Show the moving pictures on the screen |
 | `safety_note` | true | Say "move gently, and stop if anything hurts" at the start |
-| `music` | `ask` | `ask` (the coach asks before a workout, if the jam band is installed), `off`, `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk` or `jazz` |
-| `music_volume` | 45 | How loud the music is, 10–100 |
+| `music` | `auto` | `auto` (the coach chooses, if the jam band is installed), `off`, `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk` or `jazz` |
+| `music_volume` | 30 | How loud the music is, 10–100; it stays at this level while the coach speaks |
 | `cool_down` | true | Offer a minute of calm breathing after a workout |
 | `reminder_time` | empty | A time like `10:00`: every day then, the coach suggests a routine |
 | `reminder_routine` | `morning` | What it suggests: a routine, or `any` for something different each day |
@@ -101,22 +101,32 @@ latest workouts, and the settings.
 
 ## Music
 
-By default the coach asks before a workout whether you want music, and
-which. You can also say it right away ("chair exercises with jazz"), change it
-while you exercise ("play some funk", "louder", "no music"), or choose it once
-and for all in the settings. With music, the coach asks
-[ovos-skill-jamband](https://github.com/emkay-voice/ovos-skill-jamband) to play
-quietly underneath (`ovos.jamband.background.start`). The band answers with its
-beat grid, and the coach starts every exercise on a bar line and counts on the
-beat: every workout is at 120 beats a minute, and every exercise's tempo is a
-whole number of beats, so the counting, the moving picture and the music go
-together. Breathing gets soft strings at 60, a beat a second. While the coach
-speaks, the MIDI plugin turns the music down. At the end the band finishes on
-a last chord; "stop" stops it at once.
+When [ovos-skill-jamband](https://github.com/emkay-voice/ovos-skill-jamband)
+is installed, the coach puts on music by itself, chosen to fit the workout -
+nobody is asked, since which music is hard to say before you have heard it.
+You can say it right away ("morning exercises with piano", "chair exercises
+with jazz", "... without music"), change it while you exercise ("play some
+funk", "louder", "no music"), or set it once and for all in the settings:
+the old gymnastics piano, radio gymnastics, funk or jazz.
+
+The music plays for the exercise itself. While the coach explains an
+exercise and while you rest it is quiet. After "here we go" the band plays
+an intro, the counting starts on the bar after it ("one"), and when the
+exercise is done the band ends on a last chord. Every exercise gets another
+tune within the style (a well-known melody from the jam band's library), so
+it does not sound the same every time. Every workout is at 120 beats a
+minute and every exercise's tempo is a whole number of beats, so the
+counting, the moving picture and the music go together. Breathing gets soft
+strings at 60, a beat a second.
+
+The music stays low, and it stays at the same level when the coach speaks
+(`ovos.jamband.background.start` with `steady`; ovos-phal-plugin-midi
+0.3.0a3 or newer leaves it alone). The level is the `music_volume` setting.
 
 Without the jam band (or while you are jamming yourself) the coach simply
-works without music. Playing along needs ovos-skill-jamband 0.3.0a5 or newer;
-an older one does not answer, and the coach says so.
+works without music. Playing along this way needs ovos-skill-jamband
+0.3.0a6 or newer; an older one does not answer, and when you asked for
+music the coach says so.
 
 ## The pictures
 

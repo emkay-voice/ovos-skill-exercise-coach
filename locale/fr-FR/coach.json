@@ -377,7 +377,6 @@
       "À mi-chemin !",
       "La moitié !"
     ],
-    "music_ask": "Tu veux de la musique : {list}, ou pas de musique ?",
     "music_on": "Musique : {name}.",
     "music_off": "Plus de musique.",
     "music_louder": "Un peu plus fort.",
