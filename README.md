@@ -90,7 +90,7 @@ The settings are on the coach's own page in
 | `count_aloud` | true | Count the repetitions (and the seconds of a breath) aloud |
 | `show_pictures` | true | Show the moving pictures on the screen |
 | `safety_note` | true | Say "move gently, and stop if anything hurts" at the start |
-| `music` | `auto` | `auto` (the coach chooses, if the jam band is installed), `off`, `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk`, `jazz`, `march` (a brass band), `rock`, `reggae`, `disco`, `blues`, `bossa` or `tango` |
+| `music` | `auto` | `auto` (the coach chooses, if the jam band is installed), `off`, `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk`, `jazz`, `march` (a brass band), `rock`, `reggae`, `disco`, `blues`, `bossa`, `tango`, `waltz`, `viennese_waltz`, `polka`, `chacha`, `salsa`, `rumba`, `country` or `quadrille` |
 | `music_volume` | 30 | How loud the music is, 10–100; it stays at this level while the coach speaks |
 | `cool_down` | true | Offer a minute of calm breathing after a workout |
 | `reminder_time` | empty | A time like `10:00`: every day then, the coach suggests a routine |
@@ -113,7 +113,10 @@ with jazz", "... without music"), change it while you exercise ("play some
 funk", "louder", "no music"), or set it once and for all in the settings:
 the old gymnastics piano, radio gymnastics, funk, jazz, a brass band's
 march, rock, reggae, disco, blues, bossa nova or tango ("morning exercises
-with rock").
+with rock") – or one of the dances the jam band plays for the dance teacher:
+waltz, Viennese waltz, polka, cha-cha, salsa, rumba, country or quadrille
+("chair exercises with a waltz"; ovos-skill-jamband 0.3.0a9 or newer). They
+are all played at the workout's tempo, a waltz with three beats in the bar.
 
 The music plays for the exercise itself. While the coach explains an
 exercise and while you rest it is quiet. After "here we go" the band plays

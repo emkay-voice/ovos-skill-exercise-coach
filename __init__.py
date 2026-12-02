@@ -83,7 +83,19 @@ MUSIC = {
     "blues": ("blues", ["drums", "bass", "piano", "guitar", "organ"]),
     "bossa": ("bossa", ["drums", "bass", "guitar", "piano", "sax"]),
     "tango": ("tango", ["bandoneon", "bass", "piano", "strings"]),
+    # the dances (ovos-skill-jamband 0.3.0a9): played at the workout's tempo like the rest;
+    # the Viennese waltz before the waltz, so "a Viennese waltz" is not taken for a waltz
+    "viennese_waltz": ("viennese_waltz", ["piano", "bass", "strings", "brass", "drums"]),
+    "waltz": ("waltz", ["piano", "bass", "strings", "drums", "sax"]),
+    "polka": ("polka", ["drums", "bass", "bandoneon", "brass", "sax"]),
+    "chacha": ("chacha", ["drums", "bass", "piano", "sax", "strings"]),
+    "salsa": ("salsa", ["drums", "piano", "bass", "brass", "sax"]),
+    "rumba": ("rumba", ["drums", "guitar", "bass", "strings", "piano"]),
+    "country": ("country", ["drums", "bass", "guitar", "piano", "strings"]),
+    "quadrille": ("quadrille", ["piano", "bass", "strings", "sax", "drums"]),
 }
+#: beats in a bar, where it is not four
+BEATS_PER_BAR = {"viennese_waltz": 3, "waltz": 3, "polka": 2, "quadrille": 2}
 DEFAULT_MUSIC = "piano"
 #: the tour plays a few bars of these styles
 TOUR_SAMPLES = ("piano", "funk", "reggae")
@@ -92,10 +104,14 @@ RING_SECONDS = 1.5
 
 #: with the setting "auto" the coach chooses: one of these for the routine
 ROUTINE_MUSIC = {
-    "chair": ("piano", "jazz", "march", "bossa"), "morning": ("radio", "piano", "rock", "march"),
-    "standing": ("radio", "funk", "rock", "disco"), "band": ("funk", "disco", "rock"),
-    "dumbbells": ("funk", "rock", "disco"), "balance": ("piano", "jazz", "bossa", "tango"),
-    "stretching": ("jazz", "bossa", "blues", "reggae"), "office_break": ("jazz", "funk", "reggae", "bossa"),
+    "chair": ("piano", "jazz", "march", "bossa", "waltz", "polka"),
+    "morning": ("radio", "piano", "rock", "march", "polka", "country"),
+    "standing": ("radio", "funk", "rock", "disco", "salsa", "chacha"),
+    "band": ("funk", "disco", "rock", "country", "salsa"),
+    "dumbbells": ("funk", "rock", "disco", "salsa"),
+    "balance": ("piano", "jazz", "bossa", "tango", "waltz", "rumba"),
+    "stretching": ("jazz", "bossa", "blues", "reggae", "rumba", "waltz"),
+    "office_break": ("jazz", "funk", "reggae", "bossa", "chacha", "quadrille"),
 }
 WORKOUT_TEMPO, BREATHING_TEMPO = 120, 60
 BREATHING_MUSIC = ("pop", ["strings"])
@@ -431,7 +447,8 @@ class ExerciseCoachSkill(ConversationalSkill):
         volume = self._volume_now
         data = {"style": style, "parts": parts, "volume": volume, "source": self.skill_id,
                 "tempo": BREATHING_TEMPO if breathing else WORKOUT_TEMPO,
-                "intro": BREATHING_INTRO_BARS if breathing else self._intro_bars(tempo), "steady": True,
+                "intro": BREATHING_INTRO_BARS if breathing else self._intro_bars(tempo, BEATS_PER_BAR.get(choice, 4)),
+                "steady": True,
                 "lang": self.lang}
         if not breathing:
             data.update(self._tune_wish())
@@ -464,10 +481,11 @@ class ExerciseCoachSkill(ConversationalSkill):
         return {"top": top, "beat": beat, "title": str(data.get("title") or ""), "style": style}
 
     @staticmethod
-    def _intro_bars(tempo):
+    def _intro_bars(tempo, beats=4):
         """Bars of intro: room to name the music and count "three, two, one"
-        in the time of a repetition - so "now!" comes with the whole band."""
-        bar = 4 * 60.0 / WORKOUT_TEMPO
+        in the time of a repetition - so "now!" comes with the whole band
+        (bars of `beats` beats: three in a waltz)."""
+        bar = beats * 60.0 / WORKOUT_TEMPO
         need = NAMING_SECONDS + 3 * float(tempo or 1.0)
         return max(INTRO_BARS, math.ceil(need / bar))
 

@@ -162,6 +162,38 @@
       {
        "value": "tango",
        "label": "coach.music.tango"
+      },
+      {
+       "value": "viennese_waltz",
+       "label": "coach.music.viennese_waltz"
+      },
+      {
+       "value": "waltz",
+       "label": "coach.music.waltz"
+      },
+      {
+       "value": "polka",
+       "label": "coach.music.polka"
+      },
+      {
+       "value": "chacha",
+       "label": "coach.music.chacha"
+      },
+      {
+       "value": "salsa",
+       "label": "coach.music.salsa"
+      },
+      {
+       "value": "rumba",
+       "label": "coach.music.rumba"
+      },
+      {
+       "value": "country",
+       "label": "coach.music.country"
+      },
+      {
+       "value": "quadrille",
+       "label": "coach.music.quadrille"
       }
      ]
     },

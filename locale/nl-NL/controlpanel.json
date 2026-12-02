@@ -57,5 +57,13 @@
  "coach.music.disco": "Disco",
  "coach.music.blues": "Blues",
  "coach.music.bossa": "Bossa nova",
- "coach.music.tango": "Tango"
+ "coach.music.tango": "Tango",
+ "coach.music.viennese_waltz": "Weense wals",
+ "coach.music.waltz": "Wals",
+ "coach.music.polka": "Polka",
+ "coach.music.chacha": "Cha-cha-cha",
+ "coach.music.salsa": "Salsa",
+ "coach.music.rumba": "Rumba",
+ "coach.music.country": "Country",
+ "coach.music.quadrille": "Quadrille"
 }

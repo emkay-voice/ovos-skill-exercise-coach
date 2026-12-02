@@ -420,6 +420,14 @@
     "disco": "disco",
     "blues": "blues",
     "bossa": "bossa nova",
-    "tango": "tango"
+    "tango": "tango",
+    "viennese_waltz": "vals vienès",
+    "waltz": "vals",
+    "polka": "polka",
+    "chacha": "txa-txa-txa",
+    "salsa": "salsa",
+    "rumba": "rumba",
+    "country": "country",
+    "quadrille": "quadrilla"
   }
 }

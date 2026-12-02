@@ -418,7 +418,15 @@ def test_panel(skill):
                                           ("chair exercises with a marching band", "march"),
                                           ("chair exercises with gymnastics piano", "march"),
                                           ("office break with bossa nova", "bossa"),
-                                          ("stretching with tango", "tango")])
+                                          ("stretching with tango", "tango"),
+                                          ("chair exercises with a waltz", "waltz"),
+                                          ("chair exercises with a viennese waltz", "viennese_waltz"),
+                                          ("morning exercises with polka", "polka"),
+                                          ("standing workout with salsa", "salsa"),
+                                          ("office break with cha-cha", "chacha"),
+                                          ("stretching with rumba", "rumba"),
+                                          ("morning exercises with country", "country"),
+                                          ("office break with lanciers", "quadrille")])
 def test_every_style_of_the_band(skill, words, style):
     calls = _band(skill)
     skill.handle_routine(utterance(words))
@@ -555,3 +563,13 @@ def test_after_the_last_one_the_figure_is_back_in_its_starting_position(skill):
         _next_frame(skill)
     assert frame(hold, 0.0).split("</svg>")[0] in _picture(skill)            # the starting position
     assert frame(hold, 1.0).split("</svg>")[0] not in _picture(skill)        # not the held one
+
+
+def test_a_waltz_has_three_beats_in_the_bar(skill):
+    """The intro is long enough in bars of three (and two) beats as well."""
+    from ovos_skill_exercise_coach import ExerciseCoachSkill as S
+    assert S._intro_bars(2, 3) == 7 and S._intro_bars(2, 2) == 10 and S._intro_bars(2) == 5
+    calls = _band(skill)
+    skill.settings["music"] = "waltz"
+    skill.handle_routine(utterance("chair exercises"))
+    assert calls["start"][0]["style"] == "waltz" and calls["start"][0]["intro"] == 7
