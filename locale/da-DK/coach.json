@@ -420,7 +420,7 @@
     "left_exercises": "{count} øvelser tilbage efter den her.",
     "left_last": "Det her er den sidste øvelse.",
     "left_breaths": "{count} runder mere.",
-    "no_music": "Jeg kunne ikke starte musikken. Er jambandet installeret?",
+    "no_music": "Jeg kunne ikke starte musikken. Er en ny udgave af jambandet installeret?",
     "last_rep": [
       "Den sidste!",
       "Og den sidste!",
@@ -472,7 +472,8 @@
       "Godt gået!",
       "Rigtig fint.",
       "Flot arbejde!"
-    ]
+    ],
+    "no_instrument": "Jambandet har ikke noget instrument at spille på, så der bliver ingen musik denne gang."
   },
   "music": {
     "piano": "gymnastikklaver",

@@ -115,21 +115,29 @@ speaks, the MIDI plugin turns the music down. At the end the band finishes on
 a last chord; "stop" stops it at once.
 
 Without the jam band (or while you are jamming yourself) the coach simply
-works without music.
+works without music. Playing along needs ovos-skill-jamband 0.3.0a5 or newer;
+an older one does not answer, and the coach says so.
 
 ## The pictures
 
-Every picture is a small animated SVG in `images/`, drawn by
-[`tools/draw.py`](tools/draw.py): a stick figure with Emkay's face, white on
-a dark screen, grey for the chair and the far arm and leg, green for the
-band, blue for breathing. There is no text in them, so every language uses
-the same pictures. A movement takes as long as one repetition (the `tempo` in
-`exercises.json`), and the picture starts again right when the counting
-starts, so the figure and the counting go together.
+Every picture is drawn by [`drawing.py`](drawing.py): a stick figure with
+Emkay's face, white on a dark screen, grey for the chair and the far arm and
+leg, green for the band, blue for breathing. There is no text in them, so
+every language uses the same pictures. A movement takes as long as one
+repetition (the `tempo` in `exercises.json`).
 
 On the OVOS GUI the picture is shown on the system image page
-(`SYSTEM_ImageFrame`) as an SVG data URI, so it works in a browser (Emkay) as
-well as on a device. For any other screen, every step is also sent on the
+(`SYSTEM_ImageFrame`) as an SVG data URI. Not every screen plays an animated
+SVG - the Mark II's screens (ovos-gui-visage, which Emkay uses too, and the
+Qt GUI) show it as a still - so while you exercise the coach sends the
+picture as frames: a new still four times a second, the arms a little higher
+each time, starting on the first number. That way the figure, the counting
+and the music go together on every screen, and the seconds left and the bar
+in the corner count down with it. A pause keeps the frame it was on.
+
+The same pictures as animated SVGs (SMIL) are in `images/`, written by
+[`tools/draw.py`](tools/draw.py), for pages in a browser such as the control
+panel. For any other screen, every step is also sent on the
 message bus:
 
 | Message | Data |

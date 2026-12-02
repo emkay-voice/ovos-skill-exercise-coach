@@ -100,6 +100,9 @@ def skill():
     from ovos_skill_exercise_coach import coach as coach_module_for_pick
     package.random.choice = lambda options: options[0]
     coach_module_for_pick.random.choice = lambda options: options[0]
+    # the moving picture's next frames are kept, not timed: a test runs them
+    s.frames_due = []
+    s._later = lambda seconds, fn, *args: s.frames_due.append((seconds, fn, args))
     # no jam band on the fake bus unless a test brings one: don't wait for it
     s._band_here = lambda: False
 

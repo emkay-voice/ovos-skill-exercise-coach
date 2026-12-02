@@ -265,7 +265,8 @@ class Coach:
                        "sides": 2 if exercise.get("sides") else 1, "side": 1}
         last = len(steps) - 1
         key = "first" if index == 0 else "last" if index == last else "next"
-        self.show(f"{name}.svg", title, name, step=step)
+        # the movement shows while the coach explains it
+        self.show(f"{name}.svg", title, name, step=step, motion=self._motion(name, False, self._clock()))
         self.say(self.phrase(key, name=title))
         for line in ex_words["how"]:
             self.say(line)
@@ -279,14 +280,21 @@ class Coach:
             self.status["side"] = side
             image = f"{name}_other.svg" if other else f"{name}.svg"
             self.say(self.phrase("other_side" if other else "go"))
-            self._count(amount, tempo, image, title, name, step)
+            self._count(amount, tempo, image, title, name, step, other)
             if hold:
                 self.say(self.phrase("relax"))
         self.say(self.phrase("cheer"))
 
-    def _count(self, total, tempo, image, title, name, step):
+    def _motion(self, name, other, start):
+        """What moves on the screen: the exercise, from `start` (the
+        coach's clock), one movement in the time of one repetition."""
+        return {"exercise": name, "mirror": bool(other), "start": start,
+                "tempo": float(self.exercises[name].get("tempo", 2))}
+
+    def _count(self, total, tempo, image, title, name, step, other=False):
         """One number per repetition (or second), on the clock - and on the
-        music's bar line. A pause stops it; "continue" takes it up at the
+        music's bar line. The picture moves in the same time: one movement
+        each number. A pause stops it; "continue" takes it up at the
         repetition it was on."""
         n = 1
         while True:
@@ -294,7 +302,8 @@ class Coach:
                 first = n
                 start = self._align(self._clock(), "bar")
                 self.until(start, counting=True)
-                self.show(image, title, name, countdown=(total - first + 1) * tempo, step=step)
+                self.show(image, title, name, countdown=(total - first + 1) * tempo, step=step,
+                          motion=self._motion(name, other, start))
                 for k in range(first, total + 1):
                     self.until(start + (k - first) * tempo, counting=True)
                     n = k
@@ -341,7 +350,8 @@ class Coach:
                      else f"breathe_{phase}.svg")
             start = self._align(self._clock(), "beat")
             self.until(start, counting=True)
-            self.show(image, title, step=step)
+            self.show(image, title, step=step,
+                      motion={"breath": phase, "seconds": float(seconds), "start": start})
             self.say(self.phrase({"in": "breathe_in", "out": "breathe_out"}.get(phase, phase)),
                      counting=True)
             for n in range(2, int(seconds) + 1):

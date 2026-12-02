@@ -367,7 +367,7 @@
     "left_exercises": "Gero {count} ariketa falta dira.",
     "left_last": "Hau da azken ariketa.",
     "left_breaths": "{count} txanda falta dira.",
-    "no_music": "Ezin izan dut musika jarri. Jam band instalatuta dago?",
+    "no_music": "Ezin izan dut musika jarri. Jam bandaren bertsio berria instalatuta dago?",
     "last_rep": [
       "Azkena!",
       "Eta azkena!"
@@ -396,7 +396,8 @@
       "Oso ondo!",
       "Bikain!",
       "Primeran."
-    ]
+    ],
+    "no_instrument": "Jam bandak ez du jotzeko instrumenturik, beraz oraingoan ez da musikarik egongo."
   },
   "music": {
     "piano": "gimnasia pianoa",

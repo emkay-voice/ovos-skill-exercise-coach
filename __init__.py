@@ -42,11 +42,14 @@ except ImportError:                                  # older ovos-workshop
     from ovos_workshop.skills import OVOSSkill as ConversationalSkill
 
 from .coach import Coach, Controls, Stopped, find_routine, join_list
+from .drawing import breath_frame, frame, is_loop
 
 HERE = Path(__file__).resolve().parent
 IMAGES = HERE / "images"
 BUS = "ovos.exercise_coach."
 STEP_MSG = BUS + "step"
+#: how often a moving picture gets a new frame (seconds)
+FRAME_SECONDS = 0.25
 ENDED_MSG = BUS + "ended"
 WORKOUTS = ("chair", "band", "dumbbells", "balance", "standing", "stretching", "office_break", "morning")
 BREATHING = ("calm_breathing", "box_breathing", "sleep_breathing")
@@ -86,28 +89,48 @@ def _load(name):
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
-def overlay(svg, countdown=None, step=None, paused=False):
+def overlay(svg, left=None, total=None, step=None, paused=False):
     """The picture with what the screen adds on top, all without words: the
-    exercise's number ("3/7"), the seconds left and a bar running out, and
-    two bars for "paused"."""
+    exercise's number ("3/7"), the seconds left (`left` of `total`) and a
+    bar running out, and two bars for "paused". Drawn anew for every frame,
+    so it needs no animation from the screen."""
     extra = ""
     if step:
         extra += (f'<text x="16" y="34" fill="#888" font-size="24" font-family="system-ui,sans-serif">'
                   f'{int(step[0])}/{int(step[1])}</text>')
-    if countdown and not paused:
-        total = int(math.ceil(countdown))
-        extra += (f'<rect x="20" y="388" width="360" height="6" rx="3" fill="#22a7f0">'
-                  f'<animate attributeName="width" values="360;0" dur="{countdown:g}s" fill="freeze"/></rect>')
-        for s in range(total, 0, -1):
-            start = total - s
+    if left is not None and total and not paused:
+        left = min(max(left, 0.0), total)
+        extra += f'<rect x="20" y="388" width="{360 * left / total:.1f}" height="6" rx="3" fill="#22a7f0"/>'
+        if left > 0:
             extra += (f'<text x="384" y="44" text-anchor="end" fill="#fff" font-size="38" '
-                      f'font-family="system-ui,sans-serif" visibility="hidden">{s}'
-                      f'<set attributeName="visibility" to="visible" begin="{start}s" dur="1s"/></text>')
+                      f'font-family="system-ui,sans-serif">{int(math.ceil(left - 1e-6))}</text>')
     if paused:
         extra += ('<g fill="#fff" fill-opacity=".85" stroke="#000" stroke-width="6">'
                   '<rect x="160" y="140" width="30" height="110" rx="8"/>'
                   '<rect x="210" y="140" width="30" height="110" rx="8"/></g>')
     return svg.replace("</svg>", extra + "</svg>")
+
+
+def still(motion, now):
+    """The picture of a movement (see Coach._motion) at `now`, as an SVG
+    without SMIL - or None when there is nothing to move."""
+    if not motion:
+        return None
+    t = max(0.0, now - motion["start"])
+    if "exercise" in motion:
+        return frame(motion["exercise"], t / max(motion["tempo"], 0.1), motion.get("mirror", False))
+    seconds = max(motion["seconds"], 0.1)
+    return breath_frame(motion["breath"], t / seconds, seconds)
+
+
+def moves_at(motion, now):
+    """Does the picture still change after `now`?"""
+    if not motion:
+        return False
+    t = now - motion["start"]
+    if "exercise" in motion:
+        return is_loop(motion["exercise"]) or t < motion["tempo"]
+    return motion["breath"].startswith("hold") or t < motion["seconds"]
 
 
 def week_stats(history, now=None):
@@ -147,7 +170,11 @@ class ExerciseCoachSkill(ConversationalSkill):
         self._controls = Controls()
         self._lock = threading.Lock()
         self._gui_shown = False
-        self._shown = 0
+        self._film = None            # the picture on the screen, and how it moves
+        self._film_id = 0
+        self._film_lock = threading.Lock()
+        self._last_frame = None
+        self._shown_frames = 0
         self._clock = time.monotonic          # the coach's clock (the tests use their own)
         self._music = None                    # what plays: {"choice", "base", "beat", "bar", "volume"}
         super().__init__(*args, **kwargs)
@@ -217,30 +244,74 @@ class ExerciseCoachSkill(ConversationalSkill):
     def _say(self, text):
         self.speak(text, wait=True)
 
-    def _show(self, image, title, exercise=None, countdown=None, step=None, paused=False):
+    def _show(self, image, title, exercise=None, countdown=None, step=None, paused=False, motion=None):
         """Send the step on the bus and show the picture on the screen.
 
         The picture goes to the screen as an SVG data URI, as the system
-        image page takes it. A small comment makes every one new, so the
-        screen starts its movement from the beginning."""
+        image page takes it. Not every screen plays an animated SVG (the
+        Mark II's do not), so a picture that moves is sent as frames: a
+        still, a few times a second (_film), in time with the counting -
+        the same on every screen. A pause keeps the frame it was on."""
         self.bus.emit(Message(STEP_MSG, {"routine": self._running, "exercise": exercise, "image": image,
                                          "title": title, "seconds": countdown,
                                          "step": list(step) if step else None, "paused": paused}))
         self._keep_active()
         if not self._flag("show_pictures"):
             return
-        self._shown += 1
-        svg = overlay((IMAGES / image).read_text(encoding="utf-8"), countdown, step, paused)
-        svg = svg.replace("</svg>", f"<!--{self._shown}--></svg>")
-        self.gui["image"] = "data:image/svg+xml;base64," + base64.b64encode(
-            svg.encode("utf-8")).decode("ascii")
+        now = self._clock()
+        with self._film_lock:
+            last = self._film
+            if paused and last and last.get("motion") and motion is None:
+                motion = dict(last["motion"], frozen=now)
+            self._film_id += 1
+            self._film = {"id": self._film_id, "image": image, "motion": motion, "step": step,
+                          "paused": paused, "total": countdown,
+                          "until": now + countdown if countdown else None}
         self.gui["title"] = title
         self.gui["caption"] = ""
         self.gui["fill"] = "PreserveAspectFit"
         self.gui["background_color"] = "#000000"
+        self._next_frame(self._film_id)
         if not self._gui_shown:
             self.gui.show_page("SYSTEM_ImageFrame", override_idle=True)
             self._gui_shown = True
+
+    def _next_frame(self, film_id):
+        """Draw the film's frame for now, and ask for the next one while it
+        moves. A newer picture (another film) ends this one."""
+        with self._film_lock:
+            film = self._film
+            if not film or film["id"] != film_id:
+                return
+            now = self._clock()
+            motion = film["motion"]
+            at = motion.get("frozen", now) if motion else now
+            svg = still(motion, at) or (IMAGES / film["image"]).read_text(encoding="utf-8")
+            left = film["until"] - now if film["until"] is not None else None
+            svg = overlay(svg, left, film["total"], film["step"], film["paused"])
+            data = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+            more = (not film["paused"] and motion is not None
+                    and (moves_at(motion, now) or (left is not None and left > 0)))
+            if more and film["until"] is not None and left <= 0:
+                more = False
+        if data != self._last_frame:
+            self._last_frame = data
+            self._shown_frames += 1
+            self.gui["image"] = data
+        if more:
+            self._later(FRAME_SECONDS, self._next_frame, film_id)
+
+    def _later(self, seconds, fn, *args):
+        """fn(*args) in `seconds`, beside the coach (on Emkay, on the
+        browser's event loop)."""
+        timer = threading.Timer(seconds, fn, args)
+        timer.daemon = True
+        timer.start()
+
+    def _end_film(self):
+        with self._film_lock:
+            self._film_id += 1
+            self._film = None
 
     def _keep_active(self):
         """What is said goes to the coach first (pause, skip, music...) while it runs."""
@@ -253,8 +324,10 @@ class ExerciseCoachSkill(ConversationalSkill):
 
     def _end_screen(self, routine_id):
         self.bus.emit(Message(ENDED_MSG, {"routine": routine_id}))
+        self._end_film()
         if self._gui_shown:
             self._gui_shown = False
+            self._last_frame = None
             self.gui.release()
 
     # -- music: the jam band plays along -----------------------------------
@@ -319,7 +392,12 @@ class ExerciseCoachSkill(ConversationalSkill):
             "ovos.jamband.background.start.response", timeout=5)
         data = answer.data if answer else {}
         if not data.get("ok"):
-            if data.get("error") != "busy":      # you are jamming: no need to say anything
+            error = data.get("error")
+            if error == "no_midi":                # the band is there, its instrument is not
+                self.speak(self._say_text(texts, "no_instrument"))
+            elif error != "busy":                 # busy: you are jamming, no need to say anything
+                # no answer: no jam band, or one from before it could play
+                # along (it can from 0.3.0a5)
                 self.speak(self._say_text(texts, "no_music"))
             self._music = None
             return False

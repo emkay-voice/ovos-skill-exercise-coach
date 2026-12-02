@@ -27,9 +27,59 @@ def test_routine_by_name_runs_with_pictures(skill):
 
 def test_the_screen_counts_down(skill):
     skill.handle_routine(utterance("chair exercises"))
-    svg = overlay('<svg viewBox="0 0 400 400"></svg>', countdown=6, step=(2, 7))
-    assert ">2/7<" in svg and svg.count('attributeName="visibility"') == 6 and 'dur="6s"' in svg
+    svg = overlay('<svg viewBox="0 0 400 400"></svg>', left=5.2, total=6, step=(2, 7))
+    assert ">2/7<" in svg and ">6</text>" in svg and 'width="312.0"' in svg
+    assert "<animate" not in svg and "<set" not in svg
     assert 'rect x="160"' in overlay("<svg></svg>", step=(1, 2), paused=True)
+
+
+def _picture(skill):
+    return base64.b64decode(skill.gui["image"].split(",", 1)[1]).decode("utf-8")
+
+
+def _next_frame(skill):
+    seconds, fn, args = skill.frames_due.pop(0)
+    skill._clock.t += seconds
+    fn(*args)
+
+
+def test_the_picture_moves_as_frames(skill):
+    """Screens that don't play SVG animation (the Mark II's) still see the
+    arms go up: a new still every quarter second, in time with the count."""
+    skill._clock.t = 10.0
+    skill._show("arm_raise.svg", "Arm raise", "arm_raise", countdown=6, step=(1, 7),
+                motion={"exercise": "arm_raise", "mirror": False, "start": 10.0, "tempo": 3.0})
+    first = _picture(skill)
+    assert "<animate" not in first and ">6</text>" in first
+    seen = {first}
+    while skill._clock.t < 11.5:
+        _next_frame(skill)
+        seen.add(_picture(skill))
+    assert len(seen) == 7 and all("<animate" not in svg for svg in seen)
+    # paused: the frame it was on stays, with the pause bars, and no more frames
+    skill.frames_due.clear()
+    before = _picture(skill)
+    skill._show("arm_raise.svg", "Arm raise", "arm_raise", step=(1, 7), paused=True)
+    assert 'rect x="160"' in _picture(skill) and not skill.frames_due
+    assert before.split("<text")[0] in _picture(skill)
+    # the countdown runs out: the last frame, and then it rests
+    skill._show("arm_raise.svg", "Arm raise", "arm_raise", countdown=1, step=(1, 7),
+                motion={"exercise": "arm_raise", "mirror": False, "start": skill._clock.t, "tempo": 3.0})
+    for _ in range(10):
+        if not skill.frames_due:
+            break
+        _next_frame(skill)
+    assert not skill.frames_due
+
+
+def test_a_newer_picture_ends_the_film(skill):
+    skill._show("arm_raise.svg", "Arm raise", "arm_raise",
+                motion={"exercise": "arm_raise", "mirror": False, "start": 0.0, "tempo": 3.0})
+    old = skill.frames_due.pop(0)
+    skill._show("well_done.svg", "Done")
+    shown = skill.gui["image"]
+    old[1](*old[2])
+    assert skill.gui["image"] == shown and not skill.frames_due
 
 
 def test_general_ask_asks_which(skill):
@@ -85,8 +135,15 @@ def test_no_band_no_music(skill):
     skill.settings["music"] = "funk"
     skill.bus.wait_for_response = lambda *a, **k: None
     skill.handle_routine(utterance("calm breathing"))
-    assert skill.said[0] == "I couldn't start the music. Is the jam band installed?"
+    assert skill.said[0] == "I couldn't start the music. Is a new version of the jam band installed?"
     assert any(s.startswith("Notice how calm") for s in skill.said)
+
+
+def test_a_band_without_an_instrument_says_so(skill):
+    skill.settings["music"] = "funk"
+    skill.bus.wait_for_response = lambda *a, **k: Message("", {"ok": False, "error": "no_midi"})
+    skill.handle_routine(utterance("calm breathing"))
+    assert skill.said[0] == "The jam band has no instrument to play on, so no music this time."
 
 
 def test_converse_while_it_runs(skill):

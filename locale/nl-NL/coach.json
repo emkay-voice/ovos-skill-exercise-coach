@@ -371,7 +371,7 @@
     "left_exercises": "Daarna nog {count} oefeningen.",
     "left_last": "Dit is de laatste oefening.",
     "left_breaths": "Nog {count} rondes.",
-    "no_music": "Ik kon de muziek niet starten. Is de jamband geïnstalleerd?",
+    "no_music": "Ik kon de muziek niet starten. Is er een nieuwe versie van de jamband geïnstalleerd?",
     "last_rep": [
       "De laatste!",
       "En de laatste!"
@@ -400,7 +400,8 @@
       "Goed gedaan!",
       "Top!",
       "Heel goed."
-    ]
+    ],
+    "no_instrument": "De jamband heeft geen instrument om op te spelen, dus deze keer geen muziek."
   },
   "music": {
     "piano": "gymnastiekpiano",

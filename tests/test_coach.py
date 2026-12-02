@@ -44,6 +44,9 @@ def test_counting_keeps_the_pace_of_the_picture(texts, data):
     assert show[0] == "show" and show[2] == "seated_march.svg"
     tempo = exercises["seated_march"]["tempo"]
     assert show[3]["countdown"] == 12 * tempo and show[3]["step"] == (1, 7)
+    # the picture moves from the first count, one movement each number
+    motion = show[3]["motion"]
+    assert motion["start"] == show[1] and motion["exercise"] and motion["tempo"] == tempo
     counts = [e for e in log[start + 2:start + 14] if e[0] == "say"]
     assert [e[2] for e in counts] == [str(n) for n in range(1, 12)] + ["Last one!"]
     times = [e[1] for e in counts]

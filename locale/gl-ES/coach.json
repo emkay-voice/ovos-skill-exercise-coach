@@ -368,7 +368,7 @@
     "left_exercises": "Despois quedan {count} exercicios.",
     "left_last": "Este é o último exercicio.",
     "left_breaths": "Quedan {count} roldas.",
-    "no_music": "Non puiden poñer a música. Está instalada a jam band?",
+    "no_music": "Non puiden poñer a música. Está instalada unha versión nova da jam band?",
     "last_rep": [
       "A última!",
       "E a última!"
@@ -397,7 +397,8 @@
       "Moi ben!",
       "Xenial!",
       "Estupendo."
-    ]
+    ],
+    "no_instrument": "A jam band non ten ningún instrumento para tocar, así que esta vez non hai música."
   },
   "music": {
     "piano": "piano de ximnasia",
