@@ -243,6 +243,6 @@ physiotherapist, and it cannot see you. Move gently, and stop if anything
 hurts or you feel dizzy. If you have a health condition or are unsure which
 exercises suit you, ask your doctor first.
 
-## Licence
+## License
 
-Apache-2.0
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
