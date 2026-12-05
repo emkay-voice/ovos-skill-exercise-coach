@@ -131,7 +131,7 @@ the old gymnastics piano, radio gymnastics, funk, jazz, a brass band's
 march, rock, reggae, disco, blues, bossa nova or tango ("morning exercises
 with rock") – or one of the dances the jam band plays for the dance teacher:
 waltz, Viennese waltz, polka, cha-cha, salsa, rumba, country or quadrille
-("chair exercises with a waltz"; ovos-skill-jamband 0.3.0a9 or newer). They
+("chair exercises with a waltz"; ovos-skill-jamband 0.3.0 or newer). They
 are all played at the workout's tempo, a waltz with three beats in the bar.
 
 The music plays for the exercise itself. While the coach explains an
@@ -149,18 +149,18 @@ the time one of the coach's own themes (in `tunes/`, written for it, in the
 jam band's tune format - "The Emkay march", "Up and hop", "Stretch out",
 "Come on", "Three, two, one", "Slow and steady"), which it brings along to
 the band, and otherwise a well-known melody from the jam band's library (its
-own themes need ovos-skill-jamband 0.3.0a7, the build-up and the name 0.3.0a8). Every workout is at 120 beats a
+own themes, the build-up and the name need ovos-skill-jamband 0.3.0). Every workout is at 120 beats a
 minute and every exercise's tempo is a whole number of beats, so the
 counting, the moving picture and the music go together. Breathing gets soft
 strings at 60, a beat a second.
 
 The music stays low, and it stays at the same level when the coach speaks
 (`ovos.jamband.background.start` with `steady`; ovos-phal-plugin-midi
-0.3.0a3 or newer leaves it alone). The level is the `music_volume` setting.
+0.3.0 or newer leaves it alone). The level is the `music_volume` setting.
 
 Without the jam band (or while you are jamming yourself) the coach simply
 works without music. Playing along this way needs ovos-skill-jamband
-0.3.0a6 or newer; an older one does not answer, and when you asked for
+0.3.0 or newer; an older one does not answer, and when you asked for
 music the coach says so.
 
 ## The pictures
