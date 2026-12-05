@@ -216,7 +216,8 @@ tempo fits the music's beat.
 ## Languages
 
 All of Emkay's languages: English, Danish, German, Spanish, French, Italian,
-Dutch, Portuguese (Portugal and Brazil), Catalan, Galician and Basque. English
+Dutch, Portuguese (Portugal and Brazil), Catalan, Galician, Basque, Swedish and
+Norwegian Bokmål. English
 and Danish are written by hand; the others are machine translations to begin
 with – corrections from people who speak them are very welcome.
 

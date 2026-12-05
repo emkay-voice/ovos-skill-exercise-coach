@@ -1,0 +1,523 @@
+{
+  "routines": {
+    "chair": {
+      "name": "stolgymnastik",
+      "names": [
+        "stolgymnastik",
+        "stolövningar",
+        "stolövning",
+        "övningar på en stol",
+        "övningar på stolen",
+        "sittande övningar",
+        "gymnastik på stolen",
+        "stolträning"
+      ],
+      "needs": "Du behöver en stadig stol utan hjul.",
+      "intro": "Ett lugnt träningsprogram, sittande på en stol. Det tar ungefär fem minuter.",
+      "outro": "Det var stolgymnastiken. Bra jobbat!"
+    },
+    "band": {
+      "name": "gummibandsövningar",
+      "names": [
+        "gummibandsövningar",
+        "gummibandsövning",
+        "gummiband",
+        "träningsband",
+        "gummibandsträning",
+        "övningar med gummiband"
+      ],
+      "needs": "Du behöver en stol och ett träningsband. Håll det så att det är lite spänt, men aldrig så spänt att det gör ont.",
+      "intro": "Styrka för armar, axlar och rygg, medan du sitter ner.",
+      "outro": "Det var gummibandsövningarna. Bra jobbat!"
+    },
+    "balance": {
+      "name": "balansövningar",
+      "names": [
+        "balansövningar",
+        "balansövning",
+        "balansträning",
+        "stående övningar"
+      ],
+      "needs": "Ställ dig bakom en stadig stol och håll i ryggstödet hela tiden.",
+      "intro": "Balans och starka ben, stående vid en stol.",
+      "outro": "Det var balansövningarna. Bra jobbat!"
+    },
+    "dumbbells": {
+      "name": "hantelövningar",
+      "names": [
+        "hantelövningar",
+        "hantlar",
+        "hantel",
+        "träning med vikter",
+        "övningar med vikter",
+        "vattenflaskor"
+      ],
+      "needs": "Du behöver en stol och två lätta hantlar. Två flaskor vatten går också bra.",
+      "intro": "Styrka för armar och axlar, medan du sitter ner.",
+      "outro": "Det var hantelövningarna. Bra jobbat!"
+    },
+    "stretching": {
+      "name": "stretching",
+      "names": [
+        "stretching",
+        "stretchövningar",
+        "töjningsövningar",
+        "nedvarvning"
+      ],
+      "needs": "Du behöver en stol.",
+      "intro": "Lugna stretchövningar. Gå bara så långt att det känns skönt, och kom ihåg att andas.",
+      "outro": "Det var stretchingen. Bra jobbat!"
+    },
+    "office_break": {
+      "name": "kontorspaus",
+      "names": [
+        "kontorspaus",
+        "kontorsövningar",
+        "övningar vid skrivbordet",
+        "skrivbordsövningar",
+        "arbetspaus",
+        "rörelsepaus",
+        "stretchpaus"
+      ],
+      "needs": "",
+      "intro": "En kort paus från stillasittande arbete, precis där du är.",
+      "outro": "Tillbaka till jobbet, lite smidigare. Bra jobbat!"
+    },
+    "standing": {
+      "name": "stående träning",
+      "names": [
+        "stående träning",
+        "träning utan stol",
+        "övningar utan stol",
+        "stående program"
+      ],
+      "needs": "Du behöver lite utrymme och en fri vägg.",
+      "intro": "Träning stående, för ben, armar och balans.",
+      "outro": "Det var den stående träningen. Bra jobbat!"
+    },
+    "morning": {
+      "name": "morgongymnastik",
+      "names": [
+        "morgongymnastik",
+        "morgonträning",
+        "morgonövningar",
+        "vakna övningar",
+        "morgonstretch"
+      ],
+      "needs": "",
+      "intro": "Några minuter för att väcka kroppen.",
+      "outro": "God morgon! Nu är du redo för dagen."
+    },
+    "calm_breathing": {
+      "name": "lugn andning",
+      "names": [
+        "lugn andning",
+        "lugnande andning",
+        "avslappnande andning",
+        "lång utandning"
+      ],
+      "needs": "",
+      "intro": "När du andas ut längre än du andas in blir du lugn. In på fyra, ut på sex.",
+      "outro": "Känn hur lugn du är nu. Bra jobbat."
+    },
+    "box_breathing": {
+      "name": "fyrkantsandning",
+      "names": [
+        "fyrkantsandning",
+        "fyrkant-andning",
+        "fyrkant andning",
+        "boxandning",
+        "box breathing",
+        "lådandning"
+      ],
+      "needs": "",
+      "intro": "Fyra sidor på fyra: in på fyra, håll i fyra, ut på fyra, håll i fyra. Bra för att samla tankarna.",
+      "outro": "Det var fyrkantsandning. Bra jobbat."
+    },
+    "sleep_breathing": {
+      "name": "fyra-sju-åtta-andning",
+      "names": [
+        "4 7 8",
+        "fyra sju åtta",
+        "fyra-sju-åtta",
+        "sömnandning",
+        "andning för att somna"
+      ],
+      "needs": "",
+      "intro": "In på fyra, håll andan i sju, ut på åtta. Ett lugnt sätt att somna. Om det är svårt att hålla andan, håll den bara kortare.",
+      "outro": "Det var fyra-sju-åtta-andning. Sov gott."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "marsch",
+      "how": [
+        "Sitt rak, lite fri från ryggstödet.",
+        "Lyft det ena knät och sedan det andra, som om du marscherar."
+      ]
+    },
+    "arm_raise": {
+      "name": "armarna upp",
+      "how": [
+        "Låt armarna hänga längs sidorna.",
+        "Lyft dem över huvudet och sänk dem igen, långsamt."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "axelryckningar",
+      "how": [
+        "Lyft axlarna upp mot öronen.",
+        "Låt dem sedan sjunka ner, och slappna av."
+      ]
+    },
+    "knee_extension": {
+      "name": "sträckt ben",
+      "how": [
+        "Sträck ut ena benet framför dig, håll det ett ögonblick och sänk det igen."
+      ]
+    },
+    "heel_toe": {
+      "name": "häl och tå",
+      "how": [
+        "Håll fötterna i golvet.",
+        "Lyft tårna och sedan hälarna, växelvis."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "resa sig upp",
+      "how": [
+        "Sitt längst fram på stolen, med fötterna lite isär.",
+        "Luta dig framåt och res dig upp med armarna sträckta framför dig.",
+        "Sätt dig sedan ner igen, långsamt. Använd händerna om du behöver."
+      ]
+    },
+    "band_row": {
+      "name": "rodd",
+      "how": [
+        "Lägg bandet runt fötterna och håll en ände i varje hand.",
+        "Dra händerna bakåt mot revbenen, med armbågarna nära kroppen.",
+        "Låt sedan armarna sträckas fram igen."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "dra isär",
+      "how": [
+        "Håll bandet framför bröstet med båda händerna.",
+        "Dra isär händerna, ut åt sidorna, och tillbaka igen."
+      ]
+    },
+    "band_curl": {
+      "name": "bicepscurl",
+      "how": [
+        "Ställ fötterna mitt på bandet och håll i ändarna.",
+        "Håll armbågarna intill sidorna och böj armarna så att händerna kommer upp till axlarna.",
+        "Sänk dem igen, långsamt."
+      ]
+    },
+    "band_side_raise": {
+      "name": "armlyft åt sidan",
+      "how": [
+        "Ställ fötterna på bandet och håll i ändarna med armarna nere.",
+        "Lyft armarna ut åt sidan, upp till axelhöjd, och ner igen."
+      ]
+    },
+    "heel_raise": {
+      "name": "tåhävningar",
+      "how": [
+        "Håll i stolen.",
+        "Gå upp på tå och sänk hälarna igen, långsamt."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "benet bakåt",
+      "how": [
+        "Håll i stolen och stå rak.",
+        "Lyft ena benet rakt bakåt, utan att luta dig framåt, och sänk det igen."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "benet åt sidan",
+      "how": [
+        "Håll i stolen och stå rak.",
+        "Lyft ena benet ut åt sidan och sänk det igen."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "stå på ett ben",
+      "how": [
+        "Håll i stolen.",
+        "Lyft ena foten från golvet och stå på det andra benet."
+      ]
+    },
+    "db_curl": {
+      "name": "bicepscurl",
+      "how": [
+        "Håll en vikt i varje hand, med armarna nere.",
+        "Håll armbågarna intill sidorna och lyft vikterna upp till axlarna. Sänk dem sedan långsamt igen."
+      ]
+    },
+    "db_press": {
+      "name": "press uppåt",
+      "how": [
+        "Håll vikterna vid axlarna.",
+        "Pressa dem upp över huvudet och sänk dem ner till axlarna igen."
+      ]
+    },
+    "db_side_raise": {
+      "name": "armlyft åt sidan",
+      "how": [
+        "Håll vikterna längs sidorna.",
+        "Lyft armarna ut åt sidan, upp till axelhöjd, och ner igen."
+      ]
+    },
+    "db_front_raise": {
+      "name": "armlyft framåt",
+      "how": [
+        "Håll vikterna längs sidorna.",
+        "Lyft armarna raka framför dig, upp till axelhöjd, och ner igen."
+      ]
+    },
+    "neck_stretch": {
+      "name": "nackstretch",
+      "how": [
+        "Sitt rak, med avslappnade axlar.",
+        "Låt huvudet falla åt ena sidan, med örat ner mot axeln."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "axelstretch",
+      "how": [
+        "För ena armen in över bröstet.",
+        "Håll den varsamt med den andra handen, strax ovanför armbågen."
+      ]
+    },
+    "overhead_reach": {
+      "name": "sträck upp",
+      "how": [
+        "Lyft båda armarna över huvudet och sträck dig upp mot taket."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "baksidan av låret",
+      "how": [
+        "Sitt längst fram på stolen och sträck ut ena benet med hälen i golvet.",
+        "Sitt rak och luta dig lite framåt från höfterna."
+      ]
+    },
+    "calf_stretch": {
+      "name": "vadstretch",
+      "how": [
+        "Håll i stolen.",
+        "Sätt ena foten ett steg bakåt, håll benet rakt och hälen i golvet, och böj det främre knät."
+      ]
+    },
+    "march_in_place": {
+      "name": "marsch på stället",
+      "how": [
+        "Stå rak.",
+        "Lyft knäna växelvis och sving med armarna."
+      ]
+    },
+    "reach_up": {
+      "name": "sträck mot himlen",
+      "how": [
+        "Stå med armarna nere.",
+        "Sträck båda armarna högt upp och ta ner dem igen."
+      ]
+    },
+    "side_bend": {
+      "name": "sidoböjning",
+      "how": [
+        "Stå med fötterna lite isär.",
+        "Sträck ena armen upp över huvudet och luta dig åt sidan, och kom sedan upp igen."
+      ]
+    },
+    "squat": {
+      "name": "knäböj",
+      "how": [
+        "Stå med fötterna lite isär.",
+        "Skjut höfterna bakåt och böj knäna, som om du sätter dig på en stol, och res dig sedan igen."
+      ]
+    },
+    "wall_pushup": {
+      "name": "armhävningar mot väggen",
+      "how": [
+        "Stå en armlängd från en vägg, med händerna på den i axelhöjd.",
+        "Böj armbågarna så att bröstet kommer in mot väggen, och skjut dig tillbaka igen."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Rör dig lugnt, och sluta om något gör ont eller om du blir yr.",
+    "first": "Först: {name}.",
+    "next": "Nu: {name}.",
+    "last": "Och den sista: {name}.",
+    "go": [
+      "Då kör vi.",
+      "Kom igen.",
+      "Då sätter vi igång.",
+      "Och så börjar vi.",
+      "Redo? Då kör vi.",
+      "Nu sätter vi igång."
+    ],
+    "times": "{count} gånger.",
+    "times_each_side": "{count} gånger åt varje sida.",
+    "hold_for": "Håll i {count} sekunder.",
+    "relax": [
+      "Och slappna av.",
+      "Och släpp.",
+      "Slappna av.",
+      "Och vila.",
+      "Bra, och slappna av."
+    ],
+    "other_side": [
+      "Nu den andra sidan.",
+      "Och nu den andra sidan.",
+      "Då tar vi den andra sidan.",
+      "Byt sida.",
+      "Samma sak på den andra sidan."
+    ],
+    "rest": [
+      "Vila ett ögonblick.",
+      "Skaka loss och vila ett ögonblick.",
+      "Andas, och vila lite.",
+      "Ta en liten paus.",
+      "Vila lite, det har du förtjänat.",
+      "En kort paus. Andas lugnt."
+    ],
+    "breathe_in": "Andas in.",
+    "breathe_out": "Andas ut.",
+    "hold_full": "Håll andan.",
+    "hold_empty": "Håll.",
+    "round": "Omgång {count}.",
+    "breathing_start": "Sitt bekvämt, med avslappnade axlar. Då börjar vi.",
+    "stopped": "Okej, då slutar vi här.",
+    "which": "Vad har du lust med? {list}",
+    "which_breathing": "Vilken andningsövning? {list}",
+    "list": "Jag kan guida dig genom {list}.",
+    "or": "eller",
+    "and": "och",
+    "unknown": "Jag uppfattade inte vilken du menade. Fråga bara igen när du är redo.",
+    "busy": "Vi är mitt i ett träningsprogram. Säg stopp om du vill sluta.",
+    "paused": "Paus. Säg fortsätt när du är redo.",
+    "continue": [
+      "Då fortsätter vi.",
+      "Då kör vi vidare.",
+      "Och vidare.",
+      "Då är vi igång igen."
+    ],
+    "skipped": [
+      "Okej, den hoppar vi över.",
+      "Fint, den hoppar vi över.",
+      "Okej, vidare till nästa."
+    ],
+    "again": [
+      "Okej, en gång till.",
+      "Självklart, en gång till.",
+      "Okej, igen."
+    ],
+    "left_reps": "{count} till på den här.",
+    "left_exercises": "{count} övningar kvar efter den här.",
+    "left_last": "Det här är den sista övningen.",
+    "left_breaths": "{count} omgångar till.",
+    "no_music": "Jag kunde inte starta musiken. Är en ny version av jambandet installerad?",
+    "last_rep": [
+      "Den sista!",
+      "Och den sista!",
+      "Den allra sista!",
+      "Sista, snyggt!",
+      "Och så den sista!"
+    ],
+    "halfway": [
+      "Halvvägs!",
+      "Halvvägs, snyggt!",
+      "Halvvägs, det är toppen!",
+      "Redan halvvägs!",
+      "Halvvägs, fortsätt!",
+      "Nu är vi halvvägs!"
+    ],
+    "music_on": "Musik: {name}.",
+    "music_off": "Ingen mer musik.",
+    "music_louder": "Lite högre.",
+    "music_quieter": "Lite lägre.",
+    "week_first": [
+      "Det är din första träning den här veckan.",
+      "Din första träning den här veckan – en bra start!",
+      "Första gången den här veckan. Bra början!"
+    ],
+    "week_count": [
+      "Det är {count} träningar den här veckan.",
+      "Redan {count} träningar den här veckan!",
+      "Nu är du uppe i {count} den här veckan. Snyggt!"
+    ],
+    "streak": [
+      "{count} dagar i rad. Fortsätt så!",
+      "{count} dagar i rad – så ska det se ut!",
+      "Det är {count} dagar i rad. Imponerande!"
+    ],
+    "stats": "Den här veckan har du tränat {count} gånger, ungefär {minutes} minuter.",
+    "stats_none": "Du har inte tränat med mig den här veckan än. Säg bara nu tränar vi när du är redo.",
+    "stats_total": "{count} gånger totalt.",
+    "cooldown_ask": "Ska vi avsluta med en minuts lugn andning?",
+    "surprise": "Vad sägs om {name}?",
+    "reminder": "Dags att röra lite på sig! Ska vi köra {name}?",
+    "ok_later": "Okej, en annan gång.",
+    "cheer": [
+      "Snyggt!",
+      "Bra gjort!",
+      "Toppen!",
+      "Härligt.",
+      "Det var bra.",
+      "Bra jobbat!",
+      "Riktigt fint.",
+      "Snyggt jobbat!"
+    ],
+    "no_instrument": "Jambandet har inget instrument att spela på, så det blir ingen musik den här gången.",
+    "music_intro": [
+      "Gör dig redo – musiken är {name}.",
+      "Gör dig redo medan vi lyssnar på {name}.",
+      "Vi gör oss redo – här är {name}.",
+      "Gör dig redo. Musiken: {name}."
+    ],
+    "now": [
+      "Nu!",
+      "Start!"
+    ],
+    "music_intro_style": [
+      "Gör dig redo – musiken är {name} som {style}.",
+      "Gör dig redo medan vi lyssnar på {name} som {style}.",
+      "Vi gör oss redo – här är {name} som {style}."
+    ],
+    "tour_start": "Jag kan guida dig genom de här träningarna.",
+    "tour_breathing": "Och så finns det andningsövningar.",
+    "tour_music": "Medan du tränar spelar jambandet med, i takt med räkningen – en ny melodi till varje övning. Du kan välja mellan {list}. Här är några exempel:",
+    "tour_no_band": "Om du har jambandet installerat spelas det musik, i takt med räkningen.",
+    "tour_change": "Coachen väljer musiken, eller så säger du det – till exempel: {example}. Allt kan också ställas in i kontrollpanelen. Under tiden kan du säga paus, fortsätt, hoppa över, en gång till, hur många är kvar, högre, lägre eller stopp.",
+    "tour_ask": "Vilken träning vill du göra?",
+    "tour_example": "{morning} med {rock}",
+    "break_title": "Dags för en paus",
+    "break_start": "Starta",
+    "break_later": "Om 10 minuter"
+  },
+  "music": {
+    "piano": "gymnastikpiano",
+    "radio": "radiogymnastik",
+    "funk": "funk",
+    "jazz": "jazz",
+    "march": "marschmusik",
+    "rock": "rock",
+    "reggae": "reggae",
+    "disco": "disco",
+    "blues": "blues",
+    "bossa": "bossa nova",
+    "tango": "tango",
+    "viennese_waltz": "wienervals",
+    "waltz": "vals",
+    "polka": "polka",
+    "chacha": "cha-cha-cha",
+    "salsa": "salsa",
+    "rumba": "rumba",
+    "country": "country",
+    "quadrille": "kadrilj"
+  }
+}

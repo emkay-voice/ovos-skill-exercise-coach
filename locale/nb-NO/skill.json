@@ -1,0 +1,30 @@
+{
+  "skill_id": "ovos-skill-exercise-coach.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-exercise-coach",
+  "package_name": "ovos-skill-exercise-coach",
+  "pip_spec": "ovos-skill-exercise-coach",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Treningscoach",
+  "description": "Øvelser hjemme, guidet med stemmen og med levende bilder: stolgymnastikk, strikk, manualer, balanse, tøying, stående trening, kontorpause, morgengymnastikk og rolig pust - med jambandet som spiller med hvis du vil. Ingen treningssenter nødvendig.",
+  "examples": [
+    "La oss ta stolgymnastikk",
+    "Morgengymnastikk med funk",
+    "Kontorpause",
+    "Overrask meg med en trening",
+    "Hvor mye har jeg trent denne uka?",
+    "Firkantpust"
+  ],
+  "tags": [
+    "breathing",
+    "emkay",
+    "exercise",
+    "fitness",
+    "health",
+    "music",
+    "seniors",
+    "stretching",
+    "wellbeing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png"
+}

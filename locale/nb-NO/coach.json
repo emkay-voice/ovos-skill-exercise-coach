@@ -1,0 +1,523 @@
+{
+  "routines": {
+    "chair": {
+      "name": "stolgymnastikk",
+      "names": [
+        "stolgymnastikk",
+        "stoløvelser",
+        "stoløvelse",
+        "øvelser på en stol",
+        "øvelser på stolen",
+        "sittende øvelser",
+        "gymnastikk på stolen",
+        "stoltrening"
+      ],
+      "needs": "Du trenger en stødig stol uten hjul.",
+      "intro": "Et rolig treningsprogram, sittende på en stol. Det tar omtrent fem minutter.",
+      "outro": "Det var stolgymnastikken. Bra jobbet!"
+    },
+    "band": {
+      "name": "strikkøvelser",
+      "names": [
+        "strikkøvelser",
+        "strikkøvelse",
+        "strikk",
+        "treningsstrikk",
+        "strikktrening",
+        "øvelser med strikk"
+      ],
+      "needs": "Du trenger en stol og en treningsstrikk. Hold den slik at den er litt stram, men aldri så stram at det gjør vondt.",
+      "intro": "Styrke for armer, skuldre og rygg, mens du sitter.",
+      "outro": "Det var strikkøvelsene. Bra jobbet!"
+    },
+    "balance": {
+      "name": "balanseøvelser",
+      "names": [
+        "balanseøvelser",
+        "balanseøvelse",
+        "balansetrening",
+        "stående øvelser"
+      ],
+      "needs": "Still deg bak en stødig stol, og hold i ryggstøet hele tiden.",
+      "intro": "Balanse og sterke bein, stående ved en stol.",
+      "outro": "Det var balanseøvelsene. Bra jobbet!"
+    },
+    "dumbbells": {
+      "name": "manualøvelser",
+      "names": [
+        "manualøvelser",
+        "manualer",
+        "manual",
+        "trening med vekter",
+        "øvelser med vekter",
+        "vannflasker"
+      ],
+      "needs": "Du trenger en stol og to lette manualer. To flasker vann går også fint.",
+      "intro": "Styrke for armer og skuldre, mens du sitter.",
+      "outro": "Det var manualøvelsene. Bra jobbet!"
+    },
+    "stretching": {
+      "name": "tøying",
+      "names": [
+        "tøying",
+        "uttøying",
+        "tøyeøvelser",
+        "nedtrapping"
+      ],
+      "needs": "Du trenger en stol.",
+      "intro": "Rolige tøyeøvelser. Gå bare så langt at det kjennes godt, og husk å puste.",
+      "outro": "Det var tøyingen. Bra jobbet!"
+    },
+    "office_break": {
+      "name": "kontorpause",
+      "names": [
+        "kontorpause",
+        "kontorøvelser",
+        "øvelser ved skrivebordet",
+        "skrivebordsøvelser",
+        "arbeidspause",
+        "bevegelsespause",
+        "tøyepause"
+      ],
+      "needs": "",
+      "intro": "En kort pause fra stillesittende arbeid, akkurat der du er.",
+      "outro": "Tilbake til jobben, litt smidigere. Bra jobbet!"
+    },
+    "standing": {
+      "name": "stående trening",
+      "names": [
+        "stående trening",
+        "trening uten stol",
+        "øvelser uten stol",
+        "stående program"
+      ],
+      "needs": "Du trenger litt plass og en ledig vegg.",
+      "intro": "Trening stående, for bein, armer og balanse.",
+      "outro": "Det var den stående treningen. Bra jobbet!"
+    },
+    "morning": {
+      "name": "morgengymnastikk",
+      "names": [
+        "morgengymnastikk",
+        "morgentrening",
+        "morgenøvelser",
+        "våkn opp øvelser",
+        "morgentøying"
+      ],
+      "needs": "",
+      "intro": "Noen minutter for å vekke kroppen.",
+      "outro": "God morgen! Nå er du klar for dagen."
+    },
+    "calm_breathing": {
+      "name": "rolig pust",
+      "names": [
+        "rolig pust",
+        "beroligende pust",
+        "avslappende pust",
+        "lang utpust"
+      ],
+      "needs": "",
+      "intro": "Når du puster lenger ut enn du puster inn, roer du deg ned. Inn på fire, ut på seks.",
+      "outro": "Kjenn hvor rolig du er nå. Bra jobbet."
+    },
+    "box_breathing": {
+      "name": "firkantpust",
+      "names": [
+        "firkantpust",
+        "firkant-pust",
+        "firkant pust",
+        "bokspust",
+        "box breathing",
+        "kassepust"
+      ],
+      "needs": "",
+      "intro": "Fire sider på fire: inn på fire, hold i fire, ut på fire, hold i fire. Fint for å samle tankene.",
+      "outro": "Det var firkantpust. Bra jobbet."
+    },
+    "sleep_breathing": {
+      "name": "fire-sju-åtte-pust",
+      "names": [
+        "4 7 8",
+        "fire sju åtte",
+        "fire-sju-åtte",
+        "søvnpust",
+        "pust for å sovne"
+      ],
+      "needs": "",
+      "intro": "Inn på fire, hold pusten i sju, ut på åtte. En rolig måte å sovne på. Er det vanskelig å holde pusten, så hold den bare kortere.",
+      "outro": "Det var fire-sju-åtte-pust. Sov godt."
+    }
+  },
+  "exercises": {
+    "seated_march": {
+      "name": "marsj",
+      "how": [
+        "Sitt rett opp, litt fri av ryggstøet.",
+        "Løft det ene kneet, og så det andre, som om du marsjerer."
+      ]
+    },
+    "arm_raise": {
+      "name": "armene opp",
+      "how": [
+        "La armene henge ned langs siden.",
+        "Løft dem opp over hodet, og senk dem igjen, langsomt."
+      ]
+    },
+    "shoulder_shrug": {
+      "name": "skuldertrekk",
+      "how": [
+        "Løft skuldrene opp mot ørene.",
+        "La dem så falle ned, og slapp av."
+      ]
+    },
+    "knee_extension": {
+      "name": "strakt bein",
+      "how": [
+        "Strekk det ene beinet ut foran deg, hold det et øyeblikk, og senk det igjen."
+      ]
+    },
+    "heel_toe": {
+      "name": "hæl og tå",
+      "how": [
+        "Hold føttene i gulvet.",
+        "Løft tærne, og så hælene, annenhver gang."
+      ]
+    },
+    "sit_to_stand": {
+      "name": "reise seg opp",
+      "how": [
+        "Sitt ytterst på stolen, med føttene litt fra hverandre.",
+        "Len deg fram, og reis deg opp med armene strakt fram foran deg.",
+        "Sett deg så ned igjen, langsomt. Bruk hendene hvis du trenger det."
+      ]
+    },
+    "band_row": {
+      "name": "roing",
+      "how": [
+        "Legg strikken rundt føttene, og hold en ende i hver hånd.",
+        "Trekk hendene bakover mot ribbeina, med albuene tett inntil kroppen.",
+        "La så armene strekke seg fram igjen."
+      ]
+    },
+    "band_pull_apart": {
+      "name": "trekk ut til siden",
+      "how": [
+        "Hold strikken foran brystet med begge hender.",
+        "Trekk hendene fra hverandre, ut til sidene, og tilbake igjen."
+      ]
+    },
+    "band_curl": {
+      "name": "bicepscurl",
+      "how": [
+        "Sett føttene midt på strikken, og hold i endene.",
+        "Hold albuene inntil siden, og bøy armene så hendene kommer opp til skuldrene.",
+        "Senk dem igjen, langsomt."
+      ]
+    },
+    "band_side_raise": {
+      "name": "sidehev",
+      "how": [
+        "Sett føttene på strikken, og hold i endene med armene nede.",
+        "Løft armene ut til siden, opp i skulderhøyde, og ned igjen."
+      ]
+    },
+    "heel_raise": {
+      "name": "tåhev",
+      "how": [
+        "Hold i stolen.",
+        "Gå opp på tærne, og senk hælene igjen, langsomt."
+      ]
+    },
+    "back_leg_raise": {
+      "name": "beinet bakover",
+      "how": [
+        "Hold i stolen, og stå rett opp.",
+        "Løft det ene beinet strakt bakover, uten å lene deg fram, og senk det igjen."
+      ]
+    },
+    "side_leg_raise": {
+      "name": "beinet ut til siden",
+      "how": [
+        "Hold i stolen, og stå rett opp.",
+        "Løft det ene beinet ut til siden, og senk det igjen."
+      ]
+    },
+    "one_leg_stand": {
+      "name": "stå på ett bein",
+      "how": [
+        "Hold i stolen.",
+        "Løft den ene foten fra gulvet, og stå på det andre beinet."
+      ]
+    },
+    "db_curl": {
+      "name": "bicepscurl",
+      "how": [
+        "Hold en vekt i hver hånd, med armene nede.",
+        "Hold albuene inntil siden, og løft vektene opp til skuldrene. Senk dem så langsomt igjen."
+      ]
+    },
+    "db_press": {
+      "name": "press opp",
+      "how": [
+        "Hold vektene ved skuldrene.",
+        "Press dem opp over hodet, og senk dem ned til skuldrene igjen."
+      ]
+    },
+    "db_side_raise": {
+      "name": "sidehev",
+      "how": [
+        "Hold vektene ned langs siden.",
+        "Løft armene ut til siden, opp i skulderhøyde, og ned igjen."
+      ]
+    },
+    "db_front_raise": {
+      "name": "fronthev",
+      "how": [
+        "Hold vektene ned langs siden.",
+        "Løft armene strakt fram foran deg, opp i skulderhøyde, og ned igjen."
+      ]
+    },
+    "neck_stretch": {
+      "name": "nakketøying",
+      "how": [
+        "Sitt rett opp, med avslappede skuldre.",
+        "La hodet falle til den ene siden, med øret ned mot skulderen."
+      ]
+    },
+    "shoulder_stretch": {
+      "name": "skuldertøying",
+      "how": [
+        "Før den ene armen inn over brystet.",
+        "Hold den forsiktig med den andre hånden, like over albuen."
+      ]
+    },
+    "overhead_reach": {
+      "name": "strekk opp",
+      "how": [
+        "Løft begge armene opp over hodet, og strekk deg opp mot taket."
+      ]
+    },
+    "hamstring_stretch": {
+      "name": "baksiden av låret",
+      "how": [
+        "Sitt ytterst på stolen, og strekk det ene beinet ut med hælen i gulvet.",
+        "Sitt rett opp, og len deg litt fram fra hoftene."
+      ]
+    },
+    "calf_stretch": {
+      "name": "leggtøying",
+      "how": [
+        "Hold i stolen.",
+        "Sett den ene foten et skritt bakover, hold beinet strakt og hælen i gulvet, og bøy det fremre kneet."
+      ]
+    },
+    "march_in_place": {
+      "name": "marsj på stedet",
+      "how": [
+        "Stå rett opp.",
+        "Løft knærne annenhver gang, og sving med armene."
+      ]
+    },
+    "reach_up": {
+      "name": "strekk mot himmelen",
+      "how": [
+        "Stå med armene nede.",
+        "Strekk begge armene høyt opp, og ta dem ned igjen."
+      ]
+    },
+    "side_bend": {
+      "name": "sidebøy",
+      "how": [
+        "Stå med føttene litt fra hverandre.",
+        "Strekk den ene armen opp over hodet og len deg til siden, og kom så opp igjen."
+      ]
+    },
+    "squat": {
+      "name": "knebøy",
+      "how": [
+        "Stå med føttene litt fra hverandre.",
+        "Skyv hoftene bakover og bøy knærne, som om du setter deg på en stol, og reis deg så igjen."
+      ]
+    },
+    "wall_pushup": {
+      "name": "armhevinger mot veggen",
+      "how": [
+        "Stå en armlengde fra en vegg, med hendene på den i skulderhøyde.",
+        "Bøy albuene så brystet kommer inn mot veggen, og skyv deg tilbake igjen."
+      ]
+    }
+  },
+  "say": {
+    "safety": "Beveg deg rolig, og stopp hvis noe gjør vondt, eller hvis du blir svimmel.",
+    "first": "Først: {name}.",
+    "next": "Nå: {name}.",
+    "last": "Og den siste: {name}.",
+    "go": [
+      "Da kjører vi.",
+      "Kom igjen.",
+      "Da setter vi i gang.",
+      "Og så starter vi.",
+      "Klar? Da kjører vi.",
+      "La oss komme i gang."
+    ],
+    "times": "{count} ganger.",
+    "times_each_side": "{count} ganger til hver side.",
+    "hold_for": "Hold i {count} sekunder.",
+    "relax": [
+      "Og slapp av.",
+      "Og slipp.",
+      "Slapp av.",
+      "Og hvil.",
+      "Bra, og slapp av."
+    ],
+    "other_side": [
+      "Nå den andre siden.",
+      "Og nå den andre siden.",
+      "Da tar vi den andre siden.",
+      "Bytt side.",
+      "Det samme på den andre siden."
+    ],
+    "rest": [
+      "Hvil deg et øyeblikk.",
+      "Rist det av, og hvil et øyeblikk.",
+      "Pust, og hvil deg litt.",
+      "Ta en liten pause.",
+      "Hvil litt, det har du fortjent.",
+      "En kort pause. Pust rolig."
+    ],
+    "breathe_in": "Pust inn.",
+    "breathe_out": "Pust ut.",
+    "hold_full": "Hold pusten.",
+    "hold_empty": "Hold.",
+    "round": "Runde {count}.",
+    "breathing_start": "Sitt godt, med avslappede skuldre. Så begynner vi.",
+    "stopped": "Ok, da stopper vi her.",
+    "which": "Hva har du lyst på? {list}",
+    "which_breathing": "Hvilken pusteøvelse? {list}",
+    "list": "Jeg kan guide deg gjennom {list}.",
+    "or": "eller",
+    "and": "og",
+    "unknown": "Jeg fikk ikke med meg hvilken du mente. Bare spør igjen når du er klar.",
+    "busy": "Vi er midt i et treningsprogram. Si stopp hvis du vil slutte.",
+    "paused": "Pause. Si fortsett når du er klar.",
+    "continue": [
+      "Da fortsetter vi.",
+      "Da kjører vi videre.",
+      "Og videre.",
+      "Da er vi i gang igjen."
+    ],
+    "skipped": [
+      "Ok, den hopper vi over.",
+      "Fint, den hopper vi over.",
+      "Ok, videre til den neste."
+    ],
+    "again": [
+      "Ok, en gang til.",
+      "Selvfølgelig, en gang til.",
+      "Ok, igjen."
+    ],
+    "left_reps": "{count} til på denne.",
+    "left_exercises": "{count} øvelser igjen etter denne.",
+    "left_last": "Dette er den siste øvelsen.",
+    "left_breaths": "{count} runder til.",
+    "no_music": "Jeg fikk ikke startet musikken. Er en ny versjon av jambandet installert?",
+    "last_rep": [
+      "Den siste!",
+      "Og den siste!",
+      "Den aller siste!",
+      "Siste, flott!",
+      "Og så den siste!"
+    ],
+    "halfway": [
+      "Halvveis!",
+      "Halvveis, flott!",
+      "Halvveis, det er supert!",
+      "Allerede halvveis!",
+      "Halvveis, fortsett!",
+      "Nå er vi halvveis!"
+    ],
+    "music_on": "Musikk: {name}.",
+    "music_off": "Ikke mer musikk.",
+    "music_louder": "Litt høyere.",
+    "music_quieter": "Litt lavere.",
+    "week_first": [
+      "Det er din første trening denne uka.",
+      "Din første trening denne uka – en god start!",
+      "Første gang denne uka. Godt begynt!"
+    ],
+    "week_count": [
+      "Det er {count} treninger denne uka.",
+      "Allerede {count} treninger denne uka!",
+      "Nå er du oppe i {count} denne uka. Flott!"
+    ],
+    "streak": [
+      "{count} dager på rad. Fortsett sånn!",
+      "{count} dager på rad – sånn skal det gjøres!",
+      "Det er {count} dager på rad. Imponerende!"
+    ],
+    "stats": "Denne uka har du trent {count} ganger, omtrent {minutes} minutter.",
+    "stats_none": "Du har ikke trent med meg denne uka ennå. Bare si la oss trene når du er klar.",
+    "stats_total": "{count} ganger i alt.",
+    "cooldown_ask": "Skal vi avslutte med et minutt rolig pust?",
+    "surprise": "Hva med {name}?",
+    "reminder": "Tid for å bevege seg litt! Skal vi ta {name}?",
+    "ok_later": "Ok, en annen gang.",
+    "cheer": [
+      "Flott!",
+      "Godt gjort!",
+      "Supert!",
+      "Herlig.",
+      "Det var bra.",
+      "Bra jobbet!",
+      "Veldig fint.",
+      "Flott jobbet!"
+    ],
+    "no_instrument": "Jambandet har ikke noe instrument å spille på, så det blir ingen musikk denne gangen.",
+    "music_intro": [
+      "Gjør deg klar – musikken er {name}.",
+      "Gjør deg klar mens vi hører {name}.",
+      "Vi gjør oss klare – her er {name}.",
+      "Gjør deg klar. Musikken: {name}."
+    ],
+    "now": [
+      "Nå!",
+      "Start!"
+    ],
+    "music_intro_style": [
+      "Gjør deg klar – musikken er {name} som {style}.",
+      "Gjør deg klar mens vi hører {name} som {style}.",
+      "Vi gjør oss klare – her er {name} som {style}."
+    ],
+    "tour_start": "Jeg kan guide deg gjennom disse treningene.",
+    "tour_breathing": "Og så er det pusteøvelser.",
+    "tour_music": "Mens du trener, spiller jambandet med, i takt med tellingen – en ny melodi til hver øvelse. Du kan velge mellom {list}. Her er noen eksempler:",
+    "tour_no_band": "Har du jambandet installert, spilles det musikk, i takt med tellingen.",
+    "tour_change": "Coachen velger musikken, eller så sier du det – for eksempel: {example}. Alt kan også stilles inn i kontrollpanelet. Underveis kan du si pause, fortsett, hopp over, en gang til, hvor mange er igjen, høyere, lavere eller stopp.",
+    "tour_ask": "Hvilken trening vil du gjøre?",
+    "tour_example": "{morning} med {rock}",
+    "break_title": "Tid for en pause",
+    "break_start": "Start",
+    "break_later": "Om 10 minutter"
+  },
+  "music": {
+    "piano": "gymnastikkpiano",
+    "radio": "radiogymnastikk",
+    "funk": "funk",
+    "jazz": "jazz",
+    "march": "marsjmusikk",
+    "rock": "rock",
+    "reggae": "reggae",
+    "disco": "disco",
+    "blues": "blues",
+    "bossa": "bossa nova",
+    "tango": "tango",
+    "viennese_waltz": "wienervals",
+    "waltz": "vals",
+    "polka": "polka",
+    "chacha": "cha-cha-cha",
+    "salsa": "salsa",
+    "rumba": "rumba",
+    "country": "country",
+    "quadrille": "kadrilje"
+  }
+}
