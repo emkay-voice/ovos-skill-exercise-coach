@@ -69,5 +69,7 @@
  "coach.breaks": "Breve pausa mentre lavoro, ogni (minuti)",
  "coach.breaks.hint": "Nei giorni feriali, tra gli orari qui sotto. 45 è un buon inizio; 0 per nessuna pausa. Non quando non sei al dispositivo, se può saperlo.",
  "coach.break_from": "Pause dalle",
- "coach.break_to": "Pause fino alle"
+ "coach.break_to": "Pause fino alle",
+ "exercise-coach.answer_seconds": "Tempo per pensare (secondi)",
+ "exercise-coach.answer_seconds.hint": "Quanto aspetta in silenzio una risposta – ascoltando senza parola di attivazione – prima di un gentile promemoria."
 }

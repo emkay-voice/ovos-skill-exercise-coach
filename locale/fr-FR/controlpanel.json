@@ -69,5 +69,7 @@
  "coach.breaks": "Petite pause pendant que je travaille, toutes les (minutes)",
  "coach.breaks.hint": "En semaine, entre les heures ci-dessous. 45 est un bon début ; 0 pour aucune pause. Pas quand vous n'êtes pas devant l'appareil, s'il peut le savoir.",
  "coach.break_from": "Pauses à partir de",
- "coach.break_to": "Pauses jusqu'à"
+ "coach.break_to": "Pauses jusqu'à",
+ "exercise-coach.answer_seconds": "Temps de réflexion (secondes)",
+ "exercise-coach.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel."
 }

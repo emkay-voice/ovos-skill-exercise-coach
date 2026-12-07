@@ -32,6 +32,7 @@ import time
 from pathlib import Path
 
 from ovos_bus_client.message import Message
+from ovos_patient_listening import PatientListening
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
@@ -221,7 +222,8 @@ def week_stats(history, now=None):
             "last": max((h["when"] for h in done), default=None)}
 
 
-class ExerciseCoachSkill(ConversationalSkill):
+class ExerciseCoachSkill(PatientListening, ConversationalSkill):
+    answer_seconds = 30            # quiet seconds before a reminder (ovos-patient-listening)
 
     @classproperty
     def runtime_requirements(self):
@@ -306,7 +308,7 @@ class ExerciseCoachSkill(ConversationalSkill):
     def _yes(self, texts, question):
         """Ask a yes/no question: True, False, or None (no answer)."""
         self.speak(question, wait=True)
-        answer = self.get_response()
+        answer = self.ask_patiently(reminders=0)   # heard without the wake word (never during the music)
         if not answer:
             return None
         if self.voc_match(answer, "no"):
@@ -627,7 +629,7 @@ class ExerciseCoachSkill(ConversationalSkill):
         """Ask which routine, out of `ids`. None if no answer matched."""
         names = join_list(self._names(texts, ids), texts["say"]["or"])
         self.speak(self._say_text(texts, key, list=names), wait=True)
-        answer = self.get_response()
+        answer = self.ask_patiently(reminders=1)
         return find_routine(answer, texts, among=ids) if answer else None
 
     def _start_from(self, message, ids, key):
@@ -726,7 +728,7 @@ class ExerciseCoachSkill(ConversationalSkill):
             self._tsay(f"{words['name'].capitalize()}: {words['intro']}")
         self._end_tour_screen()             # the face again, to tell about the music
         self._tour_music(texts, tour=True)
-        answer = self.get_response(self._say_text(texts, "tour_ask"))
+        answer = self.ask_patiently(self._say_text(texts, "tour_ask"), reminders=1)
         routine_id = find_routine(answer or "", texts) if answer else None
         if routine_id:
             self._tour_stop.set()

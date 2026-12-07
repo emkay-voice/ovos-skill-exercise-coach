@@ -69,5 +69,7 @@
  "coach.breaks": "Pausa curta mentre treballo, cada (minuts)",
  "coach.breaks.hint": "Els dies feiners, entre les hores de sota. 45 és un bon començament; 0 per no fer pauses. No quan no ets al dispositiu, si ho pot saber.",
  "coach.break_from": "Pauses des de",
- "coach.break_to": "Pauses fins a"
+ "coach.break_to": "Pauses fins a",
+ "exercise-coach.answer_seconds": "Temps per pensar (segons)",
+ "exercise-coach.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable."
 }

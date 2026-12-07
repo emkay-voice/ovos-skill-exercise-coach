@@ -69,5 +69,7 @@
  "coach.breaks": "Pausa curta enquanto trabalho, a cada (minutos)",
  "coach.breaks.hint": "Em dias úteis, entre os horários abaixo. 45 é um bom começo; 0 para nenhuma pausa. Não quando você está longe do dispositivo, se ele puder saber.",
  "coach.break_from": "Pausas a partir das",
- "coach.break_to": "Pausas até as"
+ "coach.break_to": "Pausas até as",
+ "exercise-coach.answer_seconds": "Tempo para pensar (segundos)",
+ "exercise-coach.answer_seconds.hint": "Quanto tempo espera em silêncio por uma resposta – ouvindo sem palavra de ativação – antes de um lembrete gentil."
 }

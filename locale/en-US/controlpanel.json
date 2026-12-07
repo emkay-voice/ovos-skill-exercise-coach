@@ -69,5 +69,7 @@
  "coach.breaks": "Short break while I work, every (minutes)",
  "coach.breaks.hint": "On weekdays, between the times below. 45 is a good start; 0 for no breaks. Not when you are away from the device, if it can tell.",
  "coach.break_from": "Breaks from",
- "coach.break_to": "Breaks until"
+ "coach.break_to": "Breaks until",
+ "exercise-coach.answer_seconds": "Time to think (seconds)",
+ "exercise-coach.answer_seconds.hint": "How long it waits quietly for an answer – listening without the wake word – before a kind reminder."
 }

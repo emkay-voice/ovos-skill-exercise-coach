@@ -69,5 +69,7 @@
  "coach.breaks": "Pausa curta mentres traballo, cada (minutos)",
  "coach.breaks.hint": "Os días laborables, entre as horas de abaixo. 45 é un bo comezo; 0 para non facer pausas. Non cando non estás no dispositivo, se pode sabelo.",
  "coach.break_from": "Pausas desde",
- "coach.break_to": "Pausas ata"
+ "coach.break_to": "Pausas ata",
+ "exercise-coach.answer_seconds": "Tempo para pensar (segundos)",
+ "exercise-coach.answer_seconds.hint": "Canto tempo agarda en silencio unha resposta – escoitando sen palabra de activación – antes dun recordatorio amable."
 }
