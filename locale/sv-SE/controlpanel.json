@@ -69,5 +69,7 @@
  "coach.music.salsa": "Salsa",
  "coach.music.rumba": "Rumba",
  "coach.music.country": "Country",
- "coach.music.quadrille": "Kadrilj"
+ "coach.music.quadrille": "Kadrilj",
+ "exercise-coach.answer_seconds": "Betänketid (sekunder)",
+ "exercise-coach.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse."
 }

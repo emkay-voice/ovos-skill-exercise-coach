@@ -69,5 +69,7 @@
  "coach.breaks": "Kort pause mens jeg arbejder, hvert (minutter)",
  "coach.breaks.hint": "På hverdage, mellem tidspunkterne herunder. 45 er en god start; 0 for ingen pauser. Ikke når du er væk fra enheden, hvis den kan se det.",
  "coach.break_from": "Pauser fra kl.",
- "coach.break_to": "Pauser til kl."
+ "coach.break_to": "Pauser til kl.",
+ "exercise-coach.answer_seconds": "Betænkningstid (sekunder)",
+ "exercise-coach.answer_seconds.hint": "Hvor længe der ventes stille på et svar – og lyttes uden vækkeord – før en venlig påmindelse."
 }

@@ -69,5 +69,7 @@
  "coach.breaks": "Korte pauze tijdens het werk, elke (minuten)",
  "coach.breaks.hint": "Op werkdagen, tussen de tijden hieronder. 45 is een goed begin; 0 voor geen pauzes. Niet als je niet bij het apparaat bent, als het dat kan zien.",
  "coach.break_from": "Pauzes vanaf",
- "coach.break_to": "Pauzes tot"
+ "coach.break_to": "Pauzes tot",
+ "exercise-coach.answer_seconds": "Bedenktijd (seconden)",
+ "exercise-coach.answer_seconds.hint": "Hoe lang er stil op een antwoord wordt gewacht – luisterend zonder activeringswoord – voor een vriendelijke herinnering."
 }

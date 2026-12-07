@@ -307,6 +307,16 @@
      "type": "text",
      "default": "16:00",
      "max_length": 5
+    },
+    {
+     "name": "answer_seconds",
+     "label": "exercise-coach.answer_seconds",
+     "hint": "exercise-coach.answer_seconds.hint",
+     "type": "number",
+     "default": 30,
+     "min": 10,
+     "max": 300,
+     "step": 5
     }
    ],
    "heading": "coach.settings"

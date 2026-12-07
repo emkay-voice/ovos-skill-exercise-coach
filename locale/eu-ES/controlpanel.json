@@ -69,5 +69,7 @@
  "coach.breaks": "Atseden laburra lanean ari naizen bitartean, (minuturo)",
  "coach.breaks.hint": "Lanegunetan, beheko orduen artean. 45 hasiera ona da; 0 atsedenik ez izateko. Ez gailutik kanpo zaudenean, jakin badezake.",
  "coach.break_from": "Atsedenak noiztik",
- "coach.break_to": "Atsedenak noiz arte"
+ "coach.break_to": "Atsedenak noiz arte",
+ "exercise-coach.answer_seconds": "Pentsatzeko denbora (segundoak)",
+ "exercise-coach.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik."
 }

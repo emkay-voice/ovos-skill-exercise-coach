@@ -98,6 +98,9 @@ The settings are on the coach's own page in
 | `break_minutes` | 0 | A short break while you work: every so many minutes (45 is a good start) the coach offers the office break; 0 for none |
 | `break_from`, `break_to` | `08:00`, `16:00` | The breaks come on weekdays between these times |
 
+**Time to think** (`answer_seconds`, 30 seconds): the questions are answered without the
+wake word – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening) – but never while the music plays; then the wake word is the way in.
+
 ## Breaks while you work
 
 With `break_minutes` set, the coach offers the office break every so often on

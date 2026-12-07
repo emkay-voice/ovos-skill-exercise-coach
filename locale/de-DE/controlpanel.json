@@ -69,5 +69,7 @@
  "coach.breaks": "Kurze Pause bei der Arbeit, alle (Minuten)",
  "coach.breaks.hint": "An Werktagen, zwischen den Zeiten unten. 45 ist ein guter Anfang; 0 für keine Pausen. Nicht, wenn du nicht am Gerät bist, sofern es das erkennt.",
  "coach.break_from": "Pausen ab",
- "coach.break_to": "Pausen bis"
+ "coach.break_to": "Pausen bis",
+ "exercise-coach.answer_seconds": "Bedenkzeit (Sekunden)",
+ "exercise-coach.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung."
 }

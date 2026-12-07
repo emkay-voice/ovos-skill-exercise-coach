@@ -638,7 +638,7 @@ def test_a_tap_on_start_starts_and_later_comes_back(skill):
     skill.handle_break()
     skill.handle_attention_action(Message("ovos.attention.action",
                                           {"id": "exercise_coach.break", "action": "later"}))
-    assert later == ["exercise_break_later"]
+    assert [n for n in later if not n.startswith("patient_listening")] == ["exercise_break_later"]
 
 
 def test_no_break_when_you_are_away(skill):
