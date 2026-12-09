@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> Exercise coach
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/icon.png' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> Exercise coach
 
 Guided exercises at home, by voice and with moving pictures. Chair
 exercises, an exercise band, light dumbbells, balance by a chair, stretching,
@@ -15,7 +15,7 @@ time with the counting. Without a screen it is a voice coach.
 [![Build](https://github.com/emkay-voice/ovos-skill-exercise-coach/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-exercise-coach/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-exercise-coach.svg)](https://pypi.org/project/ovos-skill-exercise-coach/)
 
-<p align="center"><img src="docs/exercises.svg" width="760" alt="Stick figures with a round face doing the exercises: marching on a chair, arms up, shoulder shrugs, leg straightening, heels and toes, standing up from a chair, rowing and pulling with a green band, heel raises and leg raises holding on to a chair, and a breathing circle."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-exercise-coach/main/docs/exercises.svg" width="760" alt="Stick figures with a round face doing the exercises: marching on a chair, arms up, shoulder shrugs, leg straightening, heels and toes, standing up from a chair, rowing and pulling with a green band, heel raises and leg raises holding on to a chair, and a breathing circle."></p>
 
 ## Install
 
@@ -168,7 +168,7 @@ music the coach says so.
 
 ## The pictures
 
-Every picture is drawn by [`drawing.py`](drawing.py): a stick figure with
+Every picture is drawn by [`drawing.py`](https://github.com/emkay-voice/ovos-skill-exercise-coach/blob/main/drawing.py): a stick figure with
 Emkay's face, white on a dark screen, grey for the chair and the far arm and
 leg, green for the band, blue for breathing. There is no text in them, so
 every language uses the same pictures. A movement takes as long as one
@@ -188,7 +188,7 @@ and the music go together on every screen, and the seconds left and the bar
 in the corner count down with it. A pause keeps the frame it was on.
 
 The same pictures as animated SVGs (SMIL) are in `images/`, written by
-[`tools/draw.py`](tools/draw.py), for pages in a browser such as the control
+[`tools/draw.py`](https://github.com/emkay-voice/ovos-skill-exercise-coach/blob/main/tools/draw.py), for pages in a browser such as the control
 panel. For any other screen, every step is also sent on the
 message bus:
 
