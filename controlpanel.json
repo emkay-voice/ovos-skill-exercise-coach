@@ -2,8 +2,18 @@
  "controlpanel": 1,
  "id": "exercise-coach",
  "title": "coach.title",
- "group": "everyday",
- "order": 60,
+ "group": "learning",
+ "groups": [
+  {
+   "id": "learning",
+   "title": {
+    "key": "nav.group.learning",
+    "label": "Learning"
+   },
+   "order": 8,
+   "level": "everyday"
+  }
+ ],
  "icon": "controlpanel.svg",
  "pictures": "images",
  "bus": "ovos.exercise_coach.",
