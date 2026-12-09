@@ -1,0 +1,18 @@
+{"utterance": "facciamo un esercizio di respirazione", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "voglio fare un esercizio di respirazione", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "avvia un esercizio di respirazione", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "facciamo ginnastica", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "voglio fare esercizio", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "vorrei fare esercizio", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "quali esercizi conosci", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "quali esercizi sai fare", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "quali esercizi hai", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "che musica c'è per l'allenamento", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "parlami della musica dell'allenamento", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "quali stili musicali posso scegliere", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "quanto mi sono allenato", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "quanto mi sono allenato questa settimana", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "quante volte mi sono allenato questa settimana", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "sorprendimi con un allenamento", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
+{"utterance": "sorprendimi con un esercizio", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
+{"utterance": "sorprendimi con degli esercizi", "lang": "it-IT", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}

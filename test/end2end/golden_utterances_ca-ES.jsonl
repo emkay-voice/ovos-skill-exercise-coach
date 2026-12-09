@@ -1,0 +1,18 @@
+{"utterance": "fem un exercici de respiració", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "vull fer un exercici de respiració", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "fes un exercici de respiració", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "fem exercici", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "vull fer exercici", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "m'agradaria fer exercici", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "quins exercicis coneixes", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "quins exercicis saps", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "quins exercicis tens", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "quina música hi ha per a l'entrenament", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "parla'm de la música de l'entrenament", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "quins estils de música puc triar", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "quant he fet exercici", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "quant he entrenat aquesta setmana", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "quantes vegades he fet exercici aquesta setmana", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "sorprèn-me amb un entrenament", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
+{"utterance": "sorprèn-me amb un exercici", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
+{"utterance": "sorprèn-me amb uns exercicis", "lang": "ca-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}

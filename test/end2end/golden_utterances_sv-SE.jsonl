@@ -1,0 +1,18 @@
+{"utterance": "nu gör vi en andningsövning", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "starta några andningsövningar", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "gör en andningsövning", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "nu tränar vi", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "nu gör vi några övningar", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "nu gör vi lite övningar", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "vilka övningar kan du", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "vilka övningar har du", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "vilka träningsprogram har du", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "vilken musik kan du spela till träningen", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "vilken musik finns det till övningarna", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "berätta om musiken till träningen", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "hur mycket har jag tränat", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "hur mycket har jag tränat den här veckan", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "hur många gånger har jag tränat den här veckan", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "överraska mig med en träning", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
+{"utterance": "överraska mig med en övning", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
+{"utterance": "överraska mig med några övningar", "lang": "sv-SE", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}

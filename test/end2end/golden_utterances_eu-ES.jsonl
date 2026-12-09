@@ -1,0 +1,18 @@
+{"utterance": "egin dezagun arnasketa ariketa bat", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "egin nahi dut arnasketa ariketa bat", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "arnasketa ariketa", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "breathing.intent", "machine_generated": true}
+{"utterance": "egin dezagun ariketa", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "ariketa egin nahi dut", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "egin ariketa nirekin", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "exercise.intent", "machine_generated": true}
+{"utterance": "zer ariketa dakizkizu", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "zer ariketa dituzu", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "zer ariketa ezagutzen dituzu", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "zer musika dago entrenamendurako", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "hitz egidazu entrenamenduko musikari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "zer musika estilo aukera ditzaket", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "music.intent", "machine_generated": true}
+{"utterance": "zenbat ariketa egin dut", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "zenbat entrenatu dut aste honetan", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "zenbat aldiz egin dut ariketa aste honetan", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "stats.intent", "machine_generated": true}
+{"utterance": "harritu nazazu entrenamendu batekin", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
+{"utterance": "eman iezadazu entrenamendu azkar bat", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
+{"utterance": "egin dezagun entrenamendu azkar bat", "lang": "eu-ES", "skill_id": "ovos-skill-exercise-coach.emkay-voice", "intent_label": "surprise.intent", "machine_generated": true}
