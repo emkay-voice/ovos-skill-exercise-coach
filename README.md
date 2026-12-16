@@ -47,6 +47,13 @@ On the screen, the moving picture shows how; in the corners, which exercise
 of how many ("3/7") and the seconds left, with a bar running out along the
 bottom – no words, so it reads the same in every language.
 
+The face cheers you on, with [ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web): happy as an
+exercise starts and when it is done, panting in the last ten seconds of a long one, looking up or down
+in a stretch that goes that way (`look` in exercises.json), waiting while you pause, and proud when the
+routine is finished. Stopping early gets a smile – never a sad face. While the picture fills the screen
+the face is the corner badge, and the expression shows there. Each is an `ovos.face.expression` message
+for a few seconds; a GUI without faces ignores it.
+
 While a routine runs you can say:
 
 | | |
