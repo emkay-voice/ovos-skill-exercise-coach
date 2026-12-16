@@ -124,7 +124,7 @@ def scaled(amount, level):
 class Coach:
     def __init__(self, texts, exercises, routines, *, say, show, number, controls,
                  level="normal", rest_seconds=5, count_aloud=True, safety_note=True,
-                 clock=time.monotonic, align=None, pick=None, music=None):
+                 clock=time.monotonic, align=None, pick=None, music=None, face=None):
         """
         Args:
             texts: the language's coach.json.
@@ -148,6 +148,9 @@ class Coach:
                 on, resting, praise. The exercises themselves (their names,
                 how they are done, how many) are always said the same way,
                 so you know them again.
+            face: face(name, seconds) shows an expression for a moment - happy
+                as an exercise starts and when it is done, panting in the last
+                ten seconds, proud when the routine is finished. None: no face.
         """
         self.texts, self.exercises, self.routines = texts, exercises, routines
         self._say, self._show, self._number = say, show, number
@@ -161,6 +164,7 @@ class Coach:
         self._music_begin, self._music_end = music or (lambda tempo=None: None, lambda: None)
         self._playing = None          # the music now playing ({"top", "beat", "title"}), or None
         self._pick = pick or (lambda options: random.choice(options))
+        self._face = face or (lambda name, seconds=3: None)
         self.status = {}          # where we are, for "how many are left?"
 
     # -- small pieces ------------------------------------------------------
@@ -183,6 +187,7 @@ class Coach:
             self.wait_for_resume()
 
     def wait_for_resume(self):
+        self._face("waiting", 4)
         self._say(self.phrase("paused"))
         while self.controls.paused and not self.controls.stopped:
             self.controls.wait(1.0)
@@ -258,6 +263,7 @@ class Coach:
                     index -= 1
         self.status = {}
         self.show("well_done.svg", words["name"])
+        self._face("proud", 4)                 # for you: the routine is done
         self.say(words["outro"])
 
     def _exercise(self, steps, index):
@@ -290,6 +296,8 @@ class Coach:
                 image = f"{name}_other.svg" if other else f"{name}.svg"
                 # ready: the figure stands in the starting position until "one"
                 self._ready(image, title, name, step, other)
+                if not other:
+                    self._face("happy", 3)     # here we go
                 self.say(self.phrase("other_side" if other else "go"))
                 # the music starts here, with its intro; "now" on the bar after it.
                 # The other side: the music plays on, "three, two, one" to the bar
@@ -299,6 +307,7 @@ class Coach:
                     self.say(self.phrase("relax"))
         finally:
             self._end()                        # a last chord; silence while resting
+        self._face("happy", 3)
         self.say(self.phrase("cheer"))
 
     def _motion(self, name, other, start):
@@ -324,6 +333,7 @@ class Coach:
                     self.until(start + (k - first) * tempo, counting=True)
                     n = k
                     self.status["done"] = k - 1
+                    self._face_at(name, k, total, tempo)
                     if self.count_aloud:
                         last = k == total and total >= 5 and tempo >= 2
                         # "now!" on the first movement, then "two, three ..."
@@ -341,6 +351,21 @@ class Coach:
                 self.wait_for_resume()
                 self._ready(image, title, name, step, other)
                 self._lead_in(self._begin(tempo), tempo, named=False)
+
+    #: the hard part: the face pants from this many seconds before the end
+    HARD_PART = 10
+
+    def _face_at(self, name, k, total, tempo):
+        """The face at repetition (or second) `k`: a look up or down where
+        the exercise says so (exercises.json "look"), on the first; panting
+        as the last ten seconds start - only in an exercise long enough to
+        have a hard part."""
+        look = self.exercises[name].get("look")
+        if k == 1 and look:
+            self._face(f"look-{look}", 3)
+        left = (total - k + 1) * tempo
+        if total * tempo >= 2 * self.HARD_PART and left <= self.HARD_PART < left + tempo:
+            self._face("panting", 4)
 
     def _begin(self, tempo=None):
         """The music, with an intro long enough for its name and "three, two,

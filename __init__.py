@@ -50,6 +50,8 @@ HERE = Path(__file__).resolve().parent
 IMAGES = HERE / "images"
 BUS = "ovos.exercise_coach."
 STEP_MSG = BUS + "step"
+#: the face's expressions (ovos-gui-web draws them; other GUIs ignore the message)
+FACE = "ovos.face.expression"
 #: how often a moving picture gets a new frame (seconds)
 FRAME_SECONDS = 0.25
 ENDED_MSG = BUS + "ended"
@@ -321,6 +323,12 @@ class ExerciseCoachSkill(PatientListening, ConversationalSkill):
 
     def _say(self, text):
         self.speak(text, wait=True)
+
+    def _face(self, name, seconds=3):
+        """The face for a moment: cheering, panting, proud of you. While the
+        coach's own picture fills the screen, the face is the corner badge -
+        the expression shows there too."""
+        self.bus.emit(Message(FACE, {"name": name, "seconds": seconds}))
 
     def _show(self, image, title, exercise=None, countdown=None, step=None, paused=False, motion=None):
         """Send the step on the bus and show the picture on the screen.
@@ -607,7 +615,8 @@ class ExerciseCoachSkill(PatientListening, ConversationalSkill):
                             level=str(self._setting("level")),
                             rest_seconds=self._number_setting("rest_seconds", 0, 60),
                             count_aloud=self._flag("count_aloud"),
-                            safety_note=self._flag("safety_note"))
+                            safety_note=self._flag("safety_note"),
+                            face=self._face)
         began = time.time()
         completed = False
         try:
@@ -1035,6 +1044,7 @@ class ExerciseCoachSkill(PatientListening, ConversationalSkill):
         if self._running is None:
             return False
         self._controls.stop()
+        self._face("happy", 3)            # never sad at someone for stopping
         try:
             self.speak(self._say_text(self._texts(), "stopped"))
         except Exception:
