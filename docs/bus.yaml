@@ -1,0 +1,53 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.attention:
+    when: asks the device to get the user's attention – time for a break, with Start and Later
+    data: '{actions, id, text, title}'
+  ovos.attention.clear:
+    when: takes back a request for attention
+    data: '{id}'
+  ovos.exercise_coach.ended:
+    when: a workout ended – finished or stopped
+    data: routine
+  ovos.exercise_coach.step:
+    when: send the step on the bus and show the picture on the screen
+    data: routine, exercise (none while breathing), image (file name in images/), title, seconds (left of the exercise,
+      when its counting starts), step ([number, of how many]), paused
+  ovos.face.expression:
+    when: 'the face for a moment: cheering, panting, proud of you'
+    data: '{name, seconds}'
+  ovos.jamband.background.start:
+    when: 'the music for one exercise (or a breathing session): from its intro; the counting starts on the bar after
+      it (_align)'
+  ovos.jamband.background.status:
+    when: is the jam band installed?
+  ovos.jamband.background.stop:
+    when: 'the exercise is over: the band ends on a last chord (or at once)'
+    data: '{finish, source}'
+  ovos.jamband.background.volume:
+    when: 'louder or quieter: now, and for the rest of the routine'
+    data: '{volume}'
+  ovos.phal.sensor.get:
+    when: true only when the device's presence sensor says nobody is there
+    data: '{sensor_ids}'
+listens:
+  ovos.attention.action:
+    does: the user tapped Start or Later on the break reminder
+  ovos.exercise_coach.history:
+    does: 'control panel: the workouts done'
+  ovos.exercise_coach.routines:
+    does: 'control panel: the routines, to start one'
+  ovos.exercise_coach.start:
+    does: 'control panel: starts a routine'
+  ovos.exercise_coach.stats:
+    does: 'control panel: this week – how many, how long, the streak'
+  ovos.exercise_coach.stop:
+    does: 'control panel: stops the workout'
+  ovos.jamband.background.start.response:
+    does: 'the jam band''s answer: whether background music started'
+  ovos.jamband.background.status.response:
+    does: the answer to ovos.jamband.background.status, which it asked
+  ovos.phal.sensor.get.response:
+    does: 'the answer: the sensor values asked for'
