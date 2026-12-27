@@ -86,27 +86,47 @@ workout this week, or the third, and how many days in a row.
 
 ## Settings
 
-The settings are on the coach's own page in
-[ovos-control-panel](https://github.com/OpenVoiceOS/ovos-control-panel)
-(`controlpanel.json`), and in the skill's `settings.json`:
+On the coach's own page in [ovos-control-panel](https://github.com/OpenVoiceOS/ovos-control-panel),
+or in the file below.
 
-| Setting | Default | |
+The questions are answered without the wake word – the listener's hybrid mode, through
+[ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening) – but never while the
+music plays; then the wake word is the way in.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-exercise-coach.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
 |---|---|---|
-| `level` | `normal` | `easier`, `normal` or `harder`: fewer or more repetitions, seconds and breaths |
-| `rest_seconds` | 5 | Rest between exercises |
-| `count_aloud` | true | Count the repetitions (and the seconds of a breath) aloud |
-| `show_pictures` | true | Show the moving pictures on the screen |
-| `safety_note` | true | Say "move gently, and stop if anything hurts" at the start |
-| `music` | `auto` | `auto` (the coach chooses, if the jam band is installed), `off`, `piano` (the old gymnastics piano on the radio), `radio` (radio gymnastics, a bit more modern), `funk`, `jazz`, `march` (a brass band), `rock`, `reggae`, `disco`, `blues`, `bossa`, `tango`, `waltz`, `viennese_waltz`, `polka`, `chacha`, `salsa`, `rumba`, `country` or `quadrille` |
-| `music_volume` | 30 | How loud the music is, 10–100; it stays at this level while the coach speaks |
-| `cool_down` | true | Offer a minute of calm breathing after a workout |
-| `reminder_time` | empty | A time like `10:00`: every day then, the coach suggests a routine |
-| `reminder_routine` | `morning` | What it suggests: a routine, or `any` for something different each day |
-| `break_minutes` | 0 | A short break while you work: every so many minutes (45 is a good start) the coach offers the office break; 0 for none |
-| `break_from`, `break_to` | `08:00`, `16:00` | The breaks come on weekdays between these times |
+| `level` | `"normal"` | `"easier"`, `"normal"` or `"harder"`: fewer or more repetitions, seconds and breaths |
+| `rest_seconds` | `5` | Rest between exercises, 0–60 seconds |
+| `music` | `"auto"` | `"auto"` (the coach chooses, if the jam band is installed), `"off"`, `"piano"` (the old gymnastics piano on the radio), `"radio"` (radio gymnastics, a bit more modern), `"funk"`, `"jazz"`, `"march"` (a brass band), `"rock"`, `"reggae"`, `"disco"`, `"blues"`, `"bossa"`, `"tango"`, `"waltz"`, `"viennese_waltz"`, `"polka"`, `"chacha"`, `"salsa"`, `"rumba"`, `"country"` or `"quadrille"` |
+| `music_volume` | `30` | How loud the music is, 10–100; it stays at this level while the coach speaks |
+| `count_aloud` | `true` | Count the repetitions (and the seconds of a breath) aloud |
+| `show_pictures` | `true` | Show the moving pictures on the screen |
+| `safety_note` | `true` | Say "move gently, and stop if anything hurts" at the start |
+| `cool_down` | `true` | Offer a minute of calm breathing after a workout |
+| `reminder_time` | `""` | A time like `"10:00"`: every day then, the coach suggests a routine. `""`: no reminder |
+| `reminder_routine` | `"morning"` | What it suggests: `"any"` for something different each day, or `"chair"`, `"band"`, `"dumbbells"`, `"balance"`, `"standing"`, `"stretching"`, `"office_break"`, `"morning"` |
+| `break_minutes` | `0` | A short break while you work: every so many minutes the coach offers the office break. 45 is a good start; `0` for none |
+| `break_from` | `"08:00"` | The breaks come on weekdays, from this time |
+| `break_to` | `"16:00"` | … until this time |
+| `answer_seconds` | `30` | How long it waits for an answer before a kind reminder, 10–300 seconds |
+| `break_seconds` | `600` | After "I need a break": how long it listens for "ready" before it wants the wake word |
+| `calm` | not set | `true` gives half as long again to answer. Not set, it follows the learner in [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core), if you have it |
 
-**Time to think** (`answer_seconds`, 30 seconds): the questions are answered without the
-wake word – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening) – but never while the music plays; then the wake word is the way in.
+For example, a break every 45 minutes while you work, and jazz to the exercises:
+
+```json
+{
+  "break_minutes": 45,
+  "music": "jazz"
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work from the next workout.
 
 ## Breaks while you work
 
